@@ -13,5 +13,5 @@ The names of classes may change, their intended use probably wont.
         * Taker
             * SendPayment
             * GUITaker
-    * Maker
+    * Maker. Stuff
             * YieldGenerator
