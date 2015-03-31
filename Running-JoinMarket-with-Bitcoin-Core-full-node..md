@@ -16,8 +16,8 @@ Read more about the internal reviewing of market makers here. https://github.com
 
 + Bitcoin Core version 0.10 or above. The import watch-only address feature is required.
 + Fully downloaded and verified blockchain
-+ Run with txindex=1 
-+ json-rpc interface open (with server=1), with rpcuser/rpcpassword in bitcoin.conf
++ Transaction database indexed (with txindex=1)
++ json-rpc interface open (with server=1), with rpcuser/rpcpassword set in bitcoin.conf
 + [wget](https://www.gnu.org/software/wget/). Found on most unixes.
 
 The following notify options are needed, add them on the command line or bitcoin.conf
