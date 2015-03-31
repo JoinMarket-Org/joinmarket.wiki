@@ -21,7 +21,7 @@ Long story short, if you want to earn the highest possible profit, you must run 
 + Fully downloaded and verified blockchain
 + Transaction database indexed (with txindex=1)
 + json-rpc interface open (with server=1), with rpcuser/rpcpassword set in bitcoin.conf
-+ [wget](https://www.gnu.org/software/wget/). Found on most unixes.
++ [wget](https://www.gnu.org/software/wget/). Found on most unices.
 
 The following notify options are needed, add them on the command line or bitcoin.conf
 
