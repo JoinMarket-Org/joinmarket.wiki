@@ -9,8 +9,11 @@ The default method is to use the blockr.io blockchain explorer web API. There ar
 
 If you use JoinMarket to improve privacy, blockr.io is clearly unacceptable.
 
-If you run a yield generator for the purpose of profit, using blockr.io will reduce your response time which may lead to a worse rating by market takers who are your customers.
-Read more about the internal reviewing of market makers here. https://github.com/chris-belcher/joinmarket/issues/57 Long story short, if you want to earn the highest possible profit, you must run a yield generator with Bitcoin Core.
+If you run a yield generator for the purpose of profit, using blockr.io will reduce your response time which will lead to a worse rating by market takers who are your customers, takers will start to avoid you in favour of faster makers.
+
+Read more about the internal reviewing of market makers here. https://github.com/chris-belcher/joinmarket/issues/57
+
+Long story short, if you want to earn the highest possible profit, you must run a yield generator with Bitcoin Core.
 
 ## Requirements
 
