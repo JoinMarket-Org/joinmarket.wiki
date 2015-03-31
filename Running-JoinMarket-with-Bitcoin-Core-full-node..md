@@ -4,7 +4,7 @@ JoinMarket can use different methods to interface with the bitcoin network and t
 
 The default method is to use the blockr.io blockchain explorer web API. There are a few disadvantages to this:
 
-+ Privacy is degraded because a single company knows which addresses are yours and which transactions you broadcast. Blockr.io is owned by Coinbase.com which is bound by law to collect information. They may also collect your information to sell it to advertisers.
++ Privacy is degraded because a single company knows which addresses are yours and which transactions you broadcast. Blockr.io is owned by [Coinbase.com](http://btc.blockr.io/img/blockr_coinbase.jpg) which is bound by law to collect information. They may also collect your information to sell it to advertisers.
 + Resources are wasted and speed reduced by constantly [polling](https://en.wikipedia.org/wiki/Polling_%28computer_science%29) the website.
 
 If you use JoinMarket to improve privacy, blockr.io is clearly unacceptable.
