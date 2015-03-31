@@ -15,6 +15,8 @@ Read more about the internal reviewing of market makers here. https://github.com
 
 Long story short, if you want to earn the highest possible profit, you must run a yield generator with Bitcoin Core.
 
+Your bot will also be immediately notified of new confirmations with Bitcoin Core, allowing your bitcoins to work as hard as possible for you. It can also be made aware of alerts sent by the core developers.
+
 ## Requirements
 
 + Bitcoin Core version 0.10 or above. The import watch-only address feature is required.
