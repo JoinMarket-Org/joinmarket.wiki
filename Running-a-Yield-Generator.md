@@ -1,0 +1,1 @@
+Yield generator is a JoinMarket bot which uses held bitcoins to produce an income.
