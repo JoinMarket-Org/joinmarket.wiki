@@ -1,0 +1,1 @@
+Tumbler is a JoinMarket bot which attempts to completely break the link between addresses. It is used to restore privacy where it has been damaged.
