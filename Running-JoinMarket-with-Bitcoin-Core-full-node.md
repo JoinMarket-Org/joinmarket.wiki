@@ -23,7 +23,7 @@ Your bot will also be immediately notified of new confirmations with Bitcoin Cor
 + Fully downloaded and verified blockchain
 + Transaction database indexed (with txindex=1)
 + json-rpc interface open (with server=1), with rpcuser/rpcpassword set in bitcoin.conf
-+ [wget](https://www.gnu.org/software/wget/). Found on most unices.
++ [wget](https://www.gnu.org/software/wget/). Found on most unix platforms and available for windows.
 
 The following notify options are needed, add them on the command line or bitcoin.conf
 
