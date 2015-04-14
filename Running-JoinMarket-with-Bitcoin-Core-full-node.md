@@ -13,7 +13,7 @@ If you run a yield generator for the purpose of profit, using blockr.io will red
 
 Read more about the internal reviewing of market makers here. https://github.com/chris-belcher/joinmarket/issues/57
 
-Long story short, if you want to earn the highest possible profit, you must run a yield generator with Bitcoin Core.
+**Long story short, if you want to earn the highest possible profit, you must run a yield generator with Bitcoin Core.**
 
 Your bot will also be immediately notified of new confirmations with Bitcoin Core, allowing your bitcoins to work as hard as possible for you. It can also be made aware of alerts sent by the core developers.
 
