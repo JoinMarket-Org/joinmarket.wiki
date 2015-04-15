@@ -21,14 +21,13 @@ Your bot will also be immediately notified of new confirmations with Bitcoin Cor
 
 + Bitcoin Core version 0.10 or above. The import watch-only address feature is required.
 + Fully downloaded and verified blockchain
-+ Transaction database indexed (with txindex=1)
 + json-rpc interface open (with server=1), with rpcuser/rpcpassword set in bitcoin.conf
 + [wget](https://www.gnu.org/software/wget/). Found on most unix platforms and available for windows.
 
 The following notify options are needed, add them on the command line or bitcoin.conf
 
-    -walletnotify="wget --spider -q http://localhost:62602/walletnotify?%s"
-    -alertnotify="wget --spider -q http://localhost:62602/alertnotify?%s"
+    -walletnotify="wget -q --spider --timeout=0.5 --tries=1 http://localhost:62602/walletnotify?%s"
+    -alertnotify="wget -q --spider --timeout=0.5 --tries=1 http://localhost:62602/alertnotify?%s"
 
 In joinmarket.cfg set the blockchain_source parameter. Also set bitcoin_cli_cmd as required. For example
 
