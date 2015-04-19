@@ -34,6 +34,7 @@ The following notify options are needed, add them on the command line or bitcoin
 In joinmarket.cfg set the blockchain_source parameter. Also set bitcoin_cli_cmd as required. For example
 
     blockchain_source = json-rpc
+    bitcoin_cli_cmd = bitcoin-cli -datadir=/media/04740B73740B66B0/dotbitcoin2 --other-args-you-want
 
 ## Running
 
