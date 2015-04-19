@@ -6,6 +6,8 @@ The default method is to use the blockr.io blockchain explorer web API. There ar
 
 + Privacy is degraded because a single company knows which addresses are yours and which transactions you broadcast. Blockr.io is owned by [Coinbase.com](http://btc.blockr.io/img/blockr_coinbase.jpg) which is bound by law to collect information. They may also collect your information to sell it to advertisers.
 + Resources are wasted and speed reduced by constantly [polling](https://en.wikipedia.org/wiki/Polling_%28computer_science%29) the website.
++ Response time is slower as you will not be notified of new blocks straight away.
++ You are not able to hear bitcoin network [alerts](https://en.bitcoin.it/wiki/Alerts)
 
 If you use JoinMarket to improve privacy, blockr.io is clearly unacceptable.
 
@@ -15,7 +17,7 @@ Read more about the internal reviewing of market makers here. https://github.com
 
 **Long story short, if you want to earn the highest possible profit, you must run a yield generator with Bitcoin Core.**
 
-Your bot will also be immediately notified of new confirmations with Bitcoin Core, allowing your bitcoins to work as hard as possible for you. It can also be made aware of alerts sent by the core developers.
+Your bot will be immediately notified of new confirmations with Bitcoin Core, allowing your bitcoins to work as hard as possible for you.
 
 ## Requirements
 
