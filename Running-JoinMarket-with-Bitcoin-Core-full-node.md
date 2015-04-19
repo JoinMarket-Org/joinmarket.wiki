@@ -19,19 +19,20 @@ Read more about the internal reviewing of market makers here. https://github.com
 
 Your bot will be immediately notified of new confirmations with Bitcoin Core, allowing your bitcoins to work as hard as possible for you.
 
-## Requirements
+## Requirements / How-to
+You will need:
 
 + Bitcoin Core version 0.10 or above. The import watch-only address feature is required.
 + Fully downloaded and verified blockchain
 + json-rpc interface open (with server=1), with rpcuser/rpcpassword set in bitcoin.conf
 + [wget](https://www.gnu.org/software/wget/). Found on most unix platforms and available for windows.
 
-The following notify options are needed, add them on the command line or bitcoin.conf
+Add the following notify options on the command line or in bitcoin.conf
 
     -walletnotify="wget -q --spider --timeout=0.5 --tries=1 http://localhost:62602/walletnotify?%s"
     -alertnotify="wget -q --spider --timeout=0.5 --tries=1 http://localhost:62602/alertnotify?%s"
 
-In joinmarket.cfg set the blockchain_source parameter. Also set bitcoin_cli_cmd as required. For example
+In joinmarket.cfg set the blockchain_source parameter to json-rpc. Also set bitcoin_cli_cmd as required. For example
 
     blockchain_source = json-rpc
     bitcoin_cli_cmd = bitcoin-cli -datadir=/media/alternate-hdd/dotbitcoin2 --other-args-you-want
