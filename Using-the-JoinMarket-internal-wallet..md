@@ -3,14 +3,20 @@
 For many JoinMarket applications, like the tumbler, yield generator and patient send payments, an internal wallet is required. The wallet is hierarchical and deterministic, it can be entirely recovered from a single seed. The internal wallet is not required for the Electrum plugin.
 
 ## Contents
-- 1. [Creating a Wallet](#generate)  
-- 2. [Recovering a Wallet from mnemonic](#recover)  
-- 3. [BIP32 wallet structure](#structure)
+- 1. [Creating a Wallet](#generate)
+- 2. [Funding Wallet and Displaying Balance](#funding)
+- 3. [Recovering a Wallet from mnemonic](#recover)  
+- 4. [BIP32 wallet structure](#structure)
 
 <a name="generate" />
 ## Creating a Wallet
 
 blah blah blah
+
+<a name="funding" />
+## Funding Wallet and Displaying Balance
+
+run python walletfile
 
 <a name="recover" />
 ## Recovering a Wallet from mnemonic
