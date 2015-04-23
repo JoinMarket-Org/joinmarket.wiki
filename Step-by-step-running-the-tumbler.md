@@ -12,13 +12,13 @@ Examples of users might be people who bought bitcoins with a very privacy-invadi
 
 1. It will print out an estimate of the time taken, 
 
-    waits in total for 19 blocks and 35.96 minutes
-    estimated time taken 225.96 minutes or 3.77 hours
-    tumble with these tx? (y/n):
+	waits in total for 19 blocks and 35.96 minutes
+	estimated time taken 225.96 minutes or 3.77 hours
+	tumble with these tx? (y/n):
 
 Type 'y' if you're happy to tumble. Bot will then connect to the JoinMarket pit and start doing transactions.
 
 1. When tumbler.py needs another destination address, it will ask
 
-    insert new address: 1JPFmg1RSa2gtzcsow9fBjwdvWPsxcP3eX
+	insert new address: 1JPFmg1RSa2gtzcsow9fBjwdvWPsxcP3eX
 
