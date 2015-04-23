@@ -1,1 +1,34 @@
-Yield generator is a JoinMarket bot which uses held bitcoins to produce an income.
+Yield generator is a JoinMarket bot which does market-making of CoinJoins to produce an income. The bot connects to the JoinMarket trading pit on an IRC channel, announces its offers and waits. Market takers will communicate with it to create a CoinJoin transaction.
+
+## A few words
+First thing to understand is that this is not a bank account with a guaranteed interest rate. You are selling a product, namely coinjoins, and your customers can take it or leave it depending on your offered fee, range of available coinjoining, internet speed, latency and so on. Most of the actual decision-making is done by software bots rather than humans but the same principles apply. The algorithm for market takers remembers yield generators they previously dealt with and avoid those who did not offer a good experience. 
+
+###Things to Avoid
++ Slow, flaky internet connections. CoinJoins require multiple people to take part, if one yield generator times-out or is slow, the entire process is held up or must be restarted. The entire point of a market maker is to offer a deal immediately, without any waiting or hold-ups.
+
+## Requirements / How-to
+You will need:
++ JoinMarket installed.
++ Some bitcoins held by a [JoinMarket wallet](/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet.). The more the better, think how many individual people own 0.01btc and how many own 100btc. It should be obvious which is more scarce and can command the higher fee.
++ A permanently-on computer with a stable internet connection.
++ An IRC nickname for your bot registered with NickServ.
++ **Highly Recommended** A Bitcoin Core full node [configured](chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node) to use JoinMarket.
+
+## Running
+Open the file yield-generator.py in a text editor and edit the configuration. Currently these are the fields.
+
+	txfee = 1000
+	cjfee = '0.002' # 0.2% fee
+	nickname = 'yigen-'+binascii.hexlify(os.urandom(4))
+	nickserv_password = ''
+	minsize = int(1.2 * txfee / float(cjfee)) #minimum size is such that you always net profit at least 20% of the miner fee
+	mix_levels = 5
+
+Meaning of fields:
++ txfee. The yield generators contribution to the miner fee. Too low and your coins may be locked up unconfirmed for some time. Too high and your earnings will be low.
++ cjfee. Your offered coinjoin fee as a fraction of the coinjoin amount. Takers pay this to you.
++ nickname. Your IRC nickname. Registering with NickServ is recommended.
++ nickserv_password. Leave empty to skip registration.
+
+## Modifying the algorithm
+If you are a programmer you could try creating your own algorithm for the yield generator.
