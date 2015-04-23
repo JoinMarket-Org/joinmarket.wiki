@@ -9,7 +9,7 @@ First thing to understand is that this is not a bank account with a guaranteed i
 ## Requirements / How-to
 You will need:
 + JoinMarket installed.
-+ Some bitcoins held by a [JoinMarket wallet](/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet.). The more the better, think how many individual people own 0.01btc and how many own 100btc. It should be obvious which is more scarce and can command the higher fee.
++ Some bitcoins held by a [JoinMarket wallet](/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet). The more the better, think how many individual people own 0.01btc and how many own 100btc. It should be obvious which is more scarce and can command the higher fee.
 + A permanently-on computer with a stable internet connection.
 + An IRC nickname for your bot registered with NickServ.
 + A Bitcoin Core full node [configured](chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node) to use JoinMarket.
