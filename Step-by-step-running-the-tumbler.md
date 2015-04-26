@@ -22,3 +22,82 @@ When tumbler.py needs another destination address, it will ask for a new address
 
 	insert new address: 1JPFmg1RSa2gtzcsow9fBjwdvWPsxcP3eX
 
+## Transaction List
+
+Tumbler will print out a list of transactions it intends to do, carefully look through them to check.
+
+tumbler transaction list
+[{'srcmixdepth': 0,
+  'tx': [{'amount_fraction': 0.16690761108397631,
+          'destination': 'internal',
+          'makercount': 3,
+          'wait': 0.6},
+         {'amount_fraction': 0.20858522879638042,
+          'destination': 'internal',
+          'makercount': 2,
+          'wait': 0.24},
+         {'amount_fraction': 0.1228094525360878,
+          'destination': 'internal',
+          'makercount': 2,
+          'wait': 1.82},
+         {'amount_fraction': 0.37165574977649202,
+          'destination': 'internal',
+          'makercount': 2,
+          'wait': 0.11},
+         {'amount_fraction': 0.13004195780706343,
+          'destination': 'internal',
+          'makercount': 3,
+          'wait': 2.01}]},
+ {'srcmixdepth': 1,
+  'tx': [{'amount_fraction': 0.17961951168167614,
+          'destination': 'internal',
+          'makercount': 3,
+          'wait': 1.25},
+         {'amount_fraction': 0.34597908520497495,
+          'destination': 'internal',
+          'makercount': 4,
+          'wait': 2.56},
+         {'amount_fraction': 0.18015480070784087,
+          'destination': 'internal',
+          'makercount': 2,
+          'wait': 2.31},
+         {'amount_fraction': 0.18923022116479027,
+          'destination': 'internal',
+          'makercount': 2,
+          'wait': 0.28},
+         {'amount_fraction': 0.10501638124071778,
+          'destination': 'mprGzBA9rQk82Ly41TsmpQGa8UPpZb2w8c',
+          'makercount': 3,
+          'wait': 1.25}]},
+ {'srcmixdepth': 2,
+  'tx': [{'amount_fraction': 0.19808511069342036,
+          'destination': 'internal',
+          'makercount': 2,
+          'wait': 0.03},
+         {'amount_fraction': 0.29131168887009173,
+          'destination': 'internal',
+          'makercount': 3,
+          'wait': 0.07},
+         {'amount_fraction': 0.037847453584973274,
+          'destination': 'internal',
+          'makercount': 3,
+          'wait': 0.39},
+         {'amount_fraction': 0.47275574685151467,
+          'destination': 'addrask',
+          'makercount': 3,
+          'wait': 0.45}]},
+ {'srcmixdepth': 3,
+  'tx': [{'amount_fraction': 1.0,
+          'destination': 'addrask',
+          'makercount': 3,
+          'wait': 1.71}]}]
+waits in total for 15 blocks and 15.08 minutes
+estimated time taken 165.08 minutes or 2.75 hours
+
+An explaination of some of the labels.
+
++ **srcmixdepth** The mix depth in the internal wallet from where the coins will be spent from.
++ **amount_fraction** The fraction of the coins in this mix depth to be spent in this transaction. All the fractions in a single **srcmixdepth** will sum to 1.0
++ **destination** Where the coins will go. **'internal'** means the coins are sent to another internal wallet address. A bitcoin address e.g. mprGzBA9rQk82Ly41TsmpQGa8UPpZb2w8c means the coins are sent there. **'addrask'** means the application will ask the user to input a new address.
+**makercount** How many market makers to use in a coinjoin.
++ **wait** How many minutes to wait after a coinjoin transaction has been created, broadcast and mined into a block.
