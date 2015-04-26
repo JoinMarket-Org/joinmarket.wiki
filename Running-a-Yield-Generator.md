@@ -30,5 +30,9 @@ Meaning of fields:
 + nickname. Your IRC nickname. Registering with NickServ is recommended.
 + nickserv_password. Leave empty to skip registration.
 
+When you're ready simply run the yield-generate.py script with the wallet file as argument.
+
+	python yield-generator.py my-wallet-file.json
+
 ## Modifying the algorithm
 If you are a programmer you could try creating your own algorithm for the yield generator.
