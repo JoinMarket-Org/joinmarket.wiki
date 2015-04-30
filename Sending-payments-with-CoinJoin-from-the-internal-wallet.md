@@ -4,11 +4,11 @@ The number of other parties in the CoinJoin can be configured with the -N comman
 
 ## Send Payment
 
-    python sendpayment.py wallet.json 50000000 mprGzBA9rQk82Ly41TsmpQGa8UPpZb2w8c
+    python sendpayment.py wallet.json 500000 mprGzBA9rQk82Ly41TsmpQGa8UPpZb2w8c
 
-Sends 50000000 satoshi (0.5btc) to the address *mprGzBA9rQk82Ly41TsmpQGa8UPpZb2w8c* with the default two other bots from the default zeroth mixing depth from the wallet contained in the file *wallet.json*
+Sends 500000 satoshi (0.005btc) to the address *mprGzBA9rQk82Ly41TsmpQGa8UPpZb2w8c* with the default two other bots from the default zeroth mixing depth from the wallet contained in the file *wallet.json*
 
-    python sendpayment.py -N 5 -m 1 wallet.json 50000000 mprGzBA9rQk82Ly41TsmpQGa8UPpZb2w8c
+    python sendpayment.py -N 5 -m 1 wallet.json 500000 mprGzBA9rQk82Ly41TsmpQGa8UPpZb2w8c
 
 Sends the same amount as before from the first mixing mixing with five other parties.
 
