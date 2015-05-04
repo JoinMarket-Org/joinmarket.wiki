@@ -19,7 +19,7 @@ Open the file yield-generator.py in a text editor and edit the configuration. Cu
 
 	txfee = 1000
 	cjfee = '0.002' # 0.2% fee
-	nickname = 'yigen-'+binascii.hexlify(os.urandom(4))
+	nickname = random_nick()
 	nickserv_password = ''
 	minsize = int(1.2 * txfee / float(cjfee)) #minimum size is such that you always net profit at least 20% of the miner fee
 	mix_levels = 5
