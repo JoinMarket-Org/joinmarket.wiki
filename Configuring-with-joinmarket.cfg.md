@@ -1,0 +1,18 @@
+The joinmarket.cfg file looks like this.
+
+	[BLOCKCHAIN]
+	blockchain_source = blockr
+	#options: blockr, json-rpc, regtest 
+	network = testnet
+	bitcoin_cli_cmd = bitcoin-cli
+	
+	[MESSAGING]
+	host = irc.snoonet.org
+	channel = joinmarket-pit
+	port = 6697
+	usessl = true
+	#More stuff to come
+
+It has simple options for changing the bitcoin network, blockchain source and irc options.
+
+See also: https://github.com/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node
