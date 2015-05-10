@@ -27,10 +27,15 @@ You will need:
 + json-rpc interface open (with server=1), with rpcuser/rpcpassword set in bitcoin.conf
 + [wget](https://www.gnu.org/software/wget/). Found on most unix platforms and available for windows.
 
-Add the following notify options on the command line or in bitcoin.conf
+Add the following notify options on the command line:
 
     -walletnotify="wget -q --spider --timeout=0.5 --tries=1 http://localhost:62602/walletnotify?%s"
     -alertnotify="wget -q --spider --timeout=0.5 --tries=1 http://localhost:62602/alertnotify?%s"
+
+If you wish to configure these options in bitcoin.conf, make sure to leave out the quotes:
+
+    walletnotify=wget -q --spider --timeout=0.5 --tries=1 http://localhost:62602/walletnotify?%s
+    alertnotify=wget -q --spider --timeout=0.5 --tries=1 http://localhost:62602/alertnotify?%s
 
 In joinmarket.cfg set the blockchain_source parameter to json-rpc. Also set bitcoin_cli_cmd as required. For example
 
