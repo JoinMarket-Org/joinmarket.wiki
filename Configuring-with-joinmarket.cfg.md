@@ -3,6 +3,7 @@ The joinmarket.cfg file looks like this.
 	[BLOCKCHAIN]
 	blockchain_source = blockr
 	#options: blockr, json-rpc, regtest 
+	#before using json-rpc read https://github.com/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node
 	network = testnet
 	bitcoin_cli_cmd = bitcoin-cli
 	
@@ -14,5 +15,7 @@ The joinmarket.cfg file looks like this.
 	#More stuff to come
 
 It has simple options for changing the bitcoin network, blockchain source and irc options.
+
+Network can be _mainnet_ or _testnet_
 
 See also: https://github.com/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node
