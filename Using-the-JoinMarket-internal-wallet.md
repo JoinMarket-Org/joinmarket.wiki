@@ -4,7 +4,8 @@ For many JoinMarket applications, like the tumbler, yield generator and patient 
 - 1. [Creating a Wallet](#generate)
 - 2. [Funding Wallet and Displaying Balance](#funding)
 - 3. [Recovering a Wallet from mnemonic](#recover)  
-- 4. [BIP32 wallet structure](#structure)
+- 4. [Recovering Private Keys](#privkeys)
+- 5. [BIP32 wallet structure](#structure)
 
 <a name="generate" />
 ## Creating a Wallet
@@ -64,6 +65,7 @@ In the event of loss of encrypted wallet file, use the 12 word seed to recover b
 	saved to wallet.json
 	$
 
+<a name="privkeys" />
 ## Recovering Private Keys
 In the event of bitcoins stuck in the wallet use the -p command line flag to print out private keys, which can be imported into another wallet.
 
