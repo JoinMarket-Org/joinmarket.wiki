@@ -22,6 +22,8 @@ When tumbler.py needs another destination address, it will ask for a new address
 
 	insert new address: 1JPFmg1RSa2gtzcsow9fBjwdvWPsxcP3eX
 
+Come back later when the bot has finished.
+
 ## Transaction List
 
 Tumbler will print out a list of transactions it intends to do, carefully look through them to check. It also gives you an idea of the time taken.
@@ -101,3 +103,9 @@ An explaination of some of the labels.
 + **destination** Where the coins will go. *'internal'* means the coins are sent to another internal wallet address. A bitcoin address e.g. *mprGzBA9rQk82Ly41TsmpQGa8UPpZb2w8c* means the coins are sent there. *'addrask'* means the application will ask the user to input a new address.
 + **makercount** How many market makers to use in a coinjoin.
 + **wait** How many minutes to wait after a coinjoin transaction has been created, broadcast and mined into a block.
+
+## Parameters
+
+To get a list of parameters, run
+
+    python tumbler.py --help
