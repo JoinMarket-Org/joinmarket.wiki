@@ -12,7 +12,9 @@ The joinmarket.cfg file looks like this.
 	channel = joinmarket-pit
 	port = 6697
 	usessl = true
-	#More stuff to come
+	socks5 = false
+	socks5_host = 127.0.0.1
+	socks5_port = 9150
 
 It has simple options for changing the bitcoin network, blockchain source and irc options.
 
