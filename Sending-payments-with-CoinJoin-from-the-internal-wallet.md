@@ -2,7 +2,7 @@
 
 The number of other parties in the CoinJoin can be configured with the -N command line flag. The mixing depth to spend from is controlled by -m.
 
-You can also choose which orders to pick. By default, sendpayment.py chooses orders randomly (weighted) which increases privacy. The other options are to pick the orders by cheapest (-C) or to pick manually (-P). Manual picking only works when not using sweeping (amount>0).
+You can also choose which orders to pick. By default, sendpayment.py chooses orders randomly (weighted) which increases privacy. The other options are to pick the orders by cheapest (-C) or to pick manually (-P). Manual picking only works when not sweeping.
 
 ## Send Payment
 
