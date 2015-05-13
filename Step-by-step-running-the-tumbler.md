@@ -24,7 +24,7 @@ When tumbler.py needs another destination address, it will ask for a new address
 
 ## Transaction List
 
-Tumbler will print out a list of transactions it intends to do, carefully look through them to check. It also gives you an idea of the timescale.
+Tumbler will print out a list of transactions it intends to do, carefully look through them to check. It also gives you an idea of the time taken.
 
 	tumbler transaction list
 	[{'srcmixdepth': 0,
