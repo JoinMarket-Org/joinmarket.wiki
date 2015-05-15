@@ -1,5 +1,3 @@
-Welcome to the JoinMarket wiki!
-
 ## Start Here / What is JoinMarket ?
 
 The idea behind JoinMarket is that holders of bitcoin will allow their coins to be mixed with in return for a fee. The mixing will happen in coinjoin transactions. They form a kind of smart contract which means your private keys will never leave your computer so there is no risk of loss (barring malware or bug*)
