@@ -98,7 +98,7 @@ Tumbler will print out a list of transactions it intends to do, carefully look t
 
 An explaination of some of the labels.
 
-+ **srcmixdepth** The mix depth in the internal wallet from where the coins will be spent from.
++ **srcmixdepth** The mix depth in the internal wallet from where the coins will be spent from. The change address will stay in the same mix depth, the coinjoin address will be in mixdepth + 1
 + **amount_fraction** The fraction of the coins in this mix depth to be spent in this transaction. All the fractions in a single **srcmixdepth** will sum to 1.0
 + **destination** Where the coins will go. *'internal'* means the coins are sent to another internal wallet address. A bitcoin address e.g. *mprGzBA9rQk82Ly41TsmpQGa8UPpZb2w8c* means the coins are sent there. *'addrask'* means the application will ask the user to input a new address.
 + **makercount** How many market makers to use in a coinjoin.
