@@ -22,6 +22,6 @@ It has simple options for changing the bitcoin network, blockchain source and ir
 
 *bitcoin_cli_cmd* is the cli command to invoke bitcoin-cli. Can add other parameters here too e.g.
 
-    /home/myuser/bitcoin/bitcoin-0.10.0/bin/bitcoin-cli -datadir=/my/path/to/.bitcoin
+    bitcoin_cli_cmd = /home/myuser/bitcoin/bitcoin-0.10.0/bin/bitcoin-cli -datadir=/my/path/to/.bitcoin
 
 See also: https://github.com/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node
