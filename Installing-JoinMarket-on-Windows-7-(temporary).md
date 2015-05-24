@@ -9,7 +9,7 @@ Some or all of this may or may not work for other versions of Windows. It is not
 
 2. Add Python to path via Control Panel -> System -> Advanced Settings -> Environment Variables. Go to the `PATH` variable and add:
 
-    ;C:\Python27
+    `;C:\Python27`
 
 to the end of the string (don't forget the semi-colon).
 Check Python runs. Open a new command prompt by typing `cmd.exe` into the Start menu. Type `python` and you should see something like:
