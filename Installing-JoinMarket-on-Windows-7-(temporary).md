@@ -5,6 +5,8 @@ JoinMarket - installation on Windows.
 
 Some or all of this may or may not work for other versions of Windows. It is not claimed to be in any way comprehensive. Verification of downloads are your own responsibility.
 
+0. Install JoinMarket - go to https://github.com/chris-belcher/joinmarket and click the "Download Zip" button on the right. Unzip it into any location you choose.
+
 1. Install Python from https://www.python.org/ftp/python/2.7.8/python-2.7.8.msi . Run the executable. Use the default choices; Python should then be installed in `C:\Python27`
 
 2. Add Python to path via Control Panel -> System -> Advanced Settings -> Environment Variables. Go to the `PATH` variable and add:`;C:\Python27`
