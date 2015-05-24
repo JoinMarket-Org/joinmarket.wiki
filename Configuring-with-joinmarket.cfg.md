@@ -1,4 +1,4 @@
-The joinmarket.cfg file looks like this.
+The joinmarket.cfg file looks like this. Lines starting with # are comments
 
 	[BLOCKCHAIN]
 	blockchain_source = blockr 
