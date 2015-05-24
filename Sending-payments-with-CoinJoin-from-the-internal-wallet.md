@@ -18,6 +18,10 @@ Setting the amount to zero will cause the bot to sweep. Meaning it will empty th
 
     python sendpayment.py -N 1 wallet.json 0 mprGzBA9rQk82Ly41TsmpQGa8UPpZb2w8c
 
+### Wait Time Parameter
+
+The -w or --wait-time parameter controls how much the bot will wait for orders to arrive. A longer wait time is useful if any liquidity providers are using a lower-latency network like Tor or I2P.
+
 ## Patient Send Payment
 
 Very similar to **sendpayment.py** but will act as a market maker for a given amount of time. If another bot starts a coinjoin, **patientsendpayment.py** will put the desired address as the destination. After the time limit is up, the bot will cancel its order and start a coinjoin with other market makers.
