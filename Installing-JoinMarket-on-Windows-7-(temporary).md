@@ -23,7 +23,7 @@ Check Python runs. Open a new command prompt by typing `cmd.exe` into the Start 
     ```
     python get-pip.py
     ```
-It will install various exe files into `C:\Python27\Scripts`. You'll need to add this directory to your `PATH` variable, which you can do exactly as for `C:\Python27` as you did in (2). Note that for changes to take effect, you should restart your command prompt window. You should now have pip2.7.exe available on the command line.
+It will install various exe files into `C:\Python27\Scripts`. You'll need to add this directory to your `PATH` variable, which you can do exactly as for `C:\Python27` as you did in (3). Note that for changes to take effect, you should restart your command prompt window. You should now have pip2.7.exe available on the command line.
 
 4. You need the numpy package. Get the .whl file for numpy here: www.lfd.uci.edu/~gohlke/pythonlibs/#numpy
 Note, you want the cp27 version. When you have downloaded the whl file, run 
