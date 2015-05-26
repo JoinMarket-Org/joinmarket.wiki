@@ -33,13 +33,8 @@ Note, you want the cp27 version. When you have downloaded the whl file, run
     ```
 and this should complete the install of numpy.
 
-5. Next, you need to install slowaes. Just run `pip2.7.exe install slowaes`
-
 6. Next, you need to find install the dll for libnacl. First go to https://download.libsodium.org/libsodium/releases/ and choose the file libsodium-1.0.2-msvc.zip to download. Unzip anywhere, and then copy the file libsodium.dll from the directory <libsodium-extracted-dir>\Win32\Release\v120\dynamic, and paste it into root joinmarket directory (the same directory where yield-generator.py lives). Then you need to address the Visual C++ 2013 runtime dependency. Do so by going to www.microsoft.com/en-us/download/details.aspx?id=40784 and clicking Download. Choose x86. Once the runtime is installed you should be able to go to the joinmarket directory in your command prompt and type:
     python lib\enc_wrapper.py 
 and get a success message.
-
-7. Next, you need the Python module "socks". Go to sourceforge.net/projects/socksipy and download the zip.
-Take the socks.py module (just that single file) and paste it into the directory `C:\Python27\Lib\site-packages` in your Python installation.
 
 8. Finally it should work! You can try running the scripts `wallet-tool.py` and `yield-generator.py` and `send-payment.py`. Each has a help message to explain the syntax.
