@@ -114,7 +114,7 @@ To get a list of parameters, run
 
 1. The coinjoin amounts are randomly generated. If the bot generates an amount smaller than any market maker's *minimum amount*, your tumbler will not be able to do a coinjoin. Use this command line flag to set a floor on the coinjoin amount.
 
-	  -s MINCJAMOUNT, --mincjamount=MINCJAMOUNT
-	                minimum coinjoin amount in transaction
+		  -s MINCJAMOUNT, --mincjamount=MINCJAMOUNT
+		                minimum coinjoin amount in transaction
 
 1. If your tumbler is ended prematurely or crashes, your coins will either be still in your wallet or some might have been sent to your destination addresses. Run wallet-tool.py to see them. You may have to use the -m flag to see higher mixing depths than the default of 5. You can restart the tumbler from a higher mixing depth than zero if you just want to pick up where you left off.
