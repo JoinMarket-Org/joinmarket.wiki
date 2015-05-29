@@ -36,4 +36,4 @@ Use the --rpcwallet command line flag. The `wallet file` parameter becomes `from
 
     python sendpayment.py --rpcwallet "" 1000000 mjeYBCV8ZNmx5fkDe5f9z4fnroV3FCXgBt
 
-Sends 1000000 satoshi (0.01btc) to the address *mjeYBCV8ZNmx5fkDe5f9z4fnroV3FCXgBt*. It sends from the account "" in the bitcoin core wallet.
+Sends 1000000 satoshi (0.01btc) to the address *mjeYBCV8ZNmx5fkDe5f9z4fnroV3FCXgBt*. It sends from the account "" in the Bitcoin Core wallet. You can modify the number of coinjoin participants with the -N flag. The -m flag is not used as Bitcoin Core wallet does not have the mixing depths concept.
