@@ -1,6 +1,6 @@
 **sendpayment.py** and **patientsendpayment.py** are bots which do CoinJoins to send payments to other addresses. They can send from the [JoinMarket internal wallet](https://github.com/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet) or a Bitcoin Core wallet accessed with json-rpc.
 
-The number of other parties in the CoinJoin can be configured with the -N command line flag. The mixing depth to spend from is controlled by -m.
+The number of other parties in the CoinJoin can be configured with the -N command line flag. When sending from the JoinMarket wallet, the mixing depth to spend from is controlled by -m.
 
 You can also choose which orders to pick. By default, sendpayment.py chooses orders randomly (weighted) which increases privacy. The other options are to pick the orders by cheapest (-C) or to pick manually (-P). Manual picking only works when not sweeping.
 
