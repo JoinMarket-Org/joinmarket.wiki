@@ -4,7 +4,7 @@ Examples of users might be people who bought bitcoins with a very privacy-invadi
 
 ## Quick simple tumbling
 
-First [create a wallet](/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet) and send bitcoins to it.
+First [create a wallet](/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet) and send bitcoins to the zeroth mixing depth.
 
 You will need two or more addresses of your destination. If you use just one address, your enemy could see X amount of bitcoins going in and then just search for an output of similar size to X. Using two or more addresses means you can split up payments into different sizes which together add up to X. The tumbler.py application can be made to ask you for a new address just before it needs to send, giving you the chance to click *Generate New Address* on whatever service you're using and copypaste it in. (Beware: Some services like Bitstamp only allow one new address every 24 hours)
 
