@@ -24,7 +24,7 @@ Run wallet-tool.py with the 'generate' method. Write down the 12 word seed on pa
 
 <a name="funding" />
 ## Funding Wallet and Displaying Balance
-Run wallet-tool.py with the name of your wallet file as first argument. Bitcoins can be sent to the receive addresses. Empty change addresses are hidden by default. Using 'displayall' as the second argument will show all addresses in wallet.
+Run wallet-tool.py with the name of your wallet file as first argument. Bitcoins can be sent to the receive addresses. You should only directly add funds to addresses at the zero depth, that is, m/0/0/0. Empty change addresses are hidden by default. Using 'displayall' as the second argument will show all addresses in wallet.
 
 	$ python wallet-tool.py wallet.json
 	Enter wallet decryption passphrase: 
