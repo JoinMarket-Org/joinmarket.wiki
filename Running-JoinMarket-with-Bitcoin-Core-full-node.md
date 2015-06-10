@@ -37,18 +37,34 @@ If you wish to configure these options in bitcoin.conf, make sure to leave out t
     walletnotify=wget -q --spider --timeout=0.5 --tries=1 http://localhost:62602/walletnotify?%s
     alertnotify=wget -q --spider --timeout=0.5 --tries=1 http://localhost:62602/alertnotify?%s
 
+Example *bitcoin.conf* (change `YourUsername` and `YourPassword` to a secure username and passphrase)
+
+    server=1
+    rpcuser=YourUsername
+    rpcpassword=YourPassword
+
+    # Joinmarket
+    walletnotify=wget -q --spider --timeout=0.5 --tries=1 http://localhost:62602/walletnotify?%s
+    alertnotify=wget -q --spider --timeout=0.5 --tries=1 http://localhost:62602/alertnotify?%s
+
+Note that if you keep your copy of the blockchain in a custom [data directory](https://en.bitcoin.it/wiki/Data_directory) other than the default one (~/.bitcoin on Ubuntu), then the [bitcoin.conf](https://en.bitcoin.it/wiki/Running_Bitcoin#Bitcoin.conf_Configuration_File) file has to be in your *datadir* folder.
+
 In joinmarket.cfg set the blockchain_source parameter to json-rpc. Also set bitcoin_cli_cmd as required. For example
 
     blockchain_source = json-rpc
-    bitcoin_cli_cmd = bitcoin-cli -datadir=/media/alternate-hdd/dotbitcoin2 --other-args-you-want
+    bitcoin_cli_cmd = bitcoin-cli -datadir=/path/to/your/bitcoin/directory
 
 ## Running
 
-With Bitcoin Core running, try using the wallet-tool.py from JoinMarket. First time using a new wallet requires several addresses to be imported. JoinMarket will then exit and Bitcoin Core must be restarted with -rescan.
+With Bitcoin Core running, try using the wallet-tool.py from JoinMarket.
+
+    $ python wallet-tool.py wallet.json
+
+First time using a new wallet requires several addresses to be imported. JoinMarket will then exit and Bitcoin Core must be restarted with -rescan.
 
     [2015/03/31 21:58:24] importing 80 addresses into account joinmarket-wallet-2734ec
     now restart bitcoind with -rescan
 
-Run wallet-tool.py to check all is well. It may take two or three rescans if your wallet has many addresses.
+Run wallet-tool.py again to check all is well. It may take two or three rescans if your wallet has many addresses.
 
 Once the standard wallet-tool output is displayed the Bitcoin Core interface is correctly set up.
