@@ -5,7 +5,6 @@ First thing to understand is that this is not a bank account with a guaranteed i
 
 ###Things to Avoid
 + Not using Bitcoin Core with JoinMarket. Using a web API instead like blockr.io is slower and makes the user experience worse.
-
 + Slow, flaky internet connections. CoinJoins require multiple people to take part, if one yield generator times-out or is slow, the entire process is held up or must be restarted. The entire point of a market maker is to offer a deal immediately, without any waiting or hold-ups.
 + A small range of coinjoin amounts.
 + Not updating often enough. This software is still in the very early stages. Keep an eye out of updates.
