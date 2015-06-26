@@ -17,7 +17,7 @@ You will need:
 + A Bitcoin Core full node [configured](/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node) to use JoinMarket.
 
 ## Running
-Open the file yield-generator.py in a text editor and edit the configuration. Currently these are the fields.
+Open the file yield-generator.py in a text editor and edit the configuration. Currently these are the fields. Most of them can just be left at the default values.
 
 	txfee = 1000
 	cjfee = '0.002' # 0.2% fee
@@ -29,8 +29,8 @@ Open the file yield-generator.py in a text editor and edit the configuration. Cu
 Meaning of fields:
 + txfee. The yield generators contribution to the miner fee. Too low and your coins may be locked up unconfirmed for some time. Too high and your earnings will be low.
 + cjfee. Your offered coinjoin fee as a fraction of the coinjoin amount. Takers pay this to you.
-+ nickname. Your IRC nickname. Registering with NickServ is recommended.
-+ nickserv_password. Leave empty to skip registration.
++ nickname. Your IRC nickname. Leaving as the default random_nick() is fine.
++ nickserv_password. Used if you've registered with NickServ. Leave empty to skip login.
 
 When you're ready simply run the yield-generate.py script with the wallet file as argument.
 
