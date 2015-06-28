@@ -1,0 +1,35 @@
+Here are some small projects that you could get involved in to help JoinMarket.
+
+Sorted by difficulty and time required, within each catagory sorted from most important to least important.
+ 
+Note that this difficulty is my own estimate which will be based on my skills and experience. You may find these projects easier or harder.
+ 
+Easy and hard are relative terms. In actuality very little in JoinMarket is hard from a computer science point of view. All of the project here should be easily do-able by a regular programmer familiar with the codebase.
+
+# Non-Programming
+1. Educate yourself about JoinMarket. Read all the written posts on the bitcointalk thread, subreddit and github issue tracker. Ask questions.
+
+1. Create a logo to represent JoinMarket.
+Probably something along the lines of two hands shaking as if to suggest a deal being made, with the bitcoin logo somehow merging and splitting to allude to coinjoin 
+
+# Easy / Quick
+ 
+1. Use other web APIs as well as blockr.io to sync wallet https://github.com/chris-belcher/joinmarket/issues/64
+1. Gracefully recover when utxo already spent https://github.com/chris-belcher/joinmarket/issues/74
+1. ob-watcher throws http server error when reconnecting https://github.com/chris-belcher/joinmarket/issues/82
+1. Maintaining bitcoin core listaccounts balances https://github.com/chris-belcher/joinmarket/issues/70
+ 
+# Medium
+ 
+1. Recode UTXO selection algorithm https://github.com/chris-belcher/joinmarket/issues/91
+1. Reproduce numpy.random functions https://github.com/chris-belcher/joinmarket/issues/85
+1. Income mode for yield generator https://github.com/chris-belcher/joinmarket/issues/35
+1. Javascript updating for orderbook watcher https://github.com/chris-belcher/joinmarket/issues/67
+1. implement sweep for patientsendpayment https://github.com/chris-belcher/joinmarket/issues/27
+
+# Hard / Long
+ 
+1. Find and chart completed CoinJoins https://github.com/chris-belcher/joinmarket/issues/19
+1. Improve the tumbler script https://github.com/chris-belcher/joinmarket/issues/28
+1. patientsendpayments maker-side algorithm improvement https://github.com/chris-belcher/joinmarket/issues/25
+1. Improved graphing in ob-watcher https://github.com/chris-belcher/joinmarket/issues/18
