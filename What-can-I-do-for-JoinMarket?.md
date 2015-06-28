@@ -1,10 +1,8 @@
-Here are some small projects that you could get involved in to help JoinMarket.
+Here are some projects that would help JoinMarket.
 
 Sorted by difficulty and time required, within each catagory sorted from most important to least important.
- 
-Note that this difficulty is my own estimate which will be based on my skills and experience. You may find these projects easier or harder.
- 
-Easy and hard are relative terms. In actuality very little in JoinMarket is hard from a computer science point of view. All of the project here should be easily do-able by a regular programmer familiar with the codebase.
+
+Note that this difficulty is my own estimate which will be based on my skills and experience. Easy and hard are relative terms, it's actually all quite easy.
 
 # Non-Programming
 1. Educate yourself about JoinMarket. Read all the written posts on the bitcointalk thread, subreddit and github issue tracker. Ask questions.
