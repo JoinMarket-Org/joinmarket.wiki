@@ -13,6 +13,7 @@ Probably something along the lines of two hands shaking as if to suggest a deal 
 # Easy / Quick
  
 1. Use other web APIs as well as blockr.io to sync wallet https://github.com/chris-belcher/joinmarket/issues/64
+1. Other units being displayed in orderbook watcher https://github.com/chris-belcher/joinmarket/issues/114
 1. Gracefully recover when utxo already spent https://github.com/chris-belcher/joinmarket/issues/74
 1. ob-watcher throws http server error when reconnecting https://github.com/chris-belcher/joinmarket/issues/82
 1. Maintaining bitcoin core listaccounts balances https://github.com/chris-belcher/joinmarket/issues/70
