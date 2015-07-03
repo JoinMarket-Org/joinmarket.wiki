@@ -10,6 +10,8 @@ Note that this difficulty is my own estimate which will be based on my skills an
 1. Create a logo to represent JoinMarket.
 Probably something along the lines of two hands shaking as if to suggest a deal being made, with the bitcoin logo somehow merging and splitting to allude to coinjoin 
 
+1. People trust systems more if they think they know how it works. If you're good with graphics, you can help the project by creating an infographic for how it all works. For example how coinjoin transactions in the joinmarket software are communicated, created, checked and signed.
+
 # Easy / Quick
  
 1. Use other web APIs as well as blockr.io to sync wallet https://github.com/chris-belcher/joinmarket/issues/64
