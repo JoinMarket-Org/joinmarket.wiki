@@ -32,10 +32,10 @@ Add the following notify options on the command line:
     -walletnotify="curl -sI --connect-timeout 1 http://localhost:62602/walletnotify?%s"
     -alertnotify="curl -sI --connect-timeout 1 http://localhost:62062/alertnotify?%s"
 
-If you wish to configure these options in bitcoin.conf, make sure to leave out the quotes:
+If you wish to configure these options in bitcoin.conf, make sure to leave out the quotes and leading dash:
 
-    -walletnotify=curl -sI --connect-timeout 1 http://localhost:62602/walletnotify?%s
-    -alertnotify=curl -sI --connect-timeout 1 http://localhost:62062/alertnotify?%s
+    walletnotify=curl -sI --connect-timeout 1 http://localhost:62602/walletnotify?%s
+    alertnotify=curl -sI --connect-timeout 1 http://localhost:62062/alertnotify?%s
 
 Adding the option `-o /dev/null` on linux systems will silence any debugging outputs.
 
@@ -46,8 +46,8 @@ Example *bitcoin.conf* (change `YourUsername` and `YourPassword` to a secure use
     rpcpassword=YourPassword
 
     # Joinmarket
-    -walletnotify=curl -sI --connect-timeout 1 http://localhost:62602/walletnotify?%s
-    -alertnotify=curl -sI --connect-timeout 1 http://localhost:62062/alertnotify?%s
+    walletnotify=curl -sI --connect-timeout 1 http://localhost:62602/walletnotify?%s
+    alertnotify=curl -sI --connect-timeout 1 http://localhost:62062/alertnotify?%s
 
 Note that if you keep your copy of the blockchain in a custom [data directory](https://en.bitcoin.it/wiki/Data_directory) other than the default one (~/.bitcoin on Ubuntu), then the [bitcoin.conf](https://en.bitcoin.it/wiki/Running_Bitcoin#Bitcoin.conf_Configuration_File) file has to be in your *datadir* folder.
 
