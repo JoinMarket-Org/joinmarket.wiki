@@ -18,9 +18,9 @@ No other modifications should be needed. This probably means changing **only** t
 
 2. Start a regtest instance of Bitcoin:
 
-
+```
     /path/to/bitcoin/bitcoind -regtest -daemon -conf=/home/joinmarketeer/bitcoin.conf
-    
+```    
 3. Generate enough blocks to start:
 
 
@@ -37,7 +37,7 @@ There should now be 50 coins in the wallet:
 4. Edit `joinmarket.cfg`. There are several edits to make; here is a sample (I have stripped comments):
 
 
-
+```
     [BLOCKCHAIN]
     blockchain_source = regtest 
     network = testnet
@@ -53,7 +53,7 @@ There should now be 50 coins in the wallet:
     socks5 = false
     socks5_host = localhost
     socks5_port = 9150
-
+```
 
 Notes: first, the network is 'testnet', *not* 'regtest', because regtest uses testnet style bitcoin addresses. The blockchain interface *must* be 'regtest', else you might end up confusing your live joinmarket instance (if you have one).
 
