@@ -7,7 +7,7 @@ The script `regtest.py` in the main joinmarket directory is designed to run auto
 ## Configuration before running
 In this I am assuming that you already have a live instance of joinmarket (e.g. a yield generator) running against a Bitcoin Core instance on your machine; if you don't, then some of these steps may be skipped or simplified.
 
-1. Create a new `bitcoin.conf` file in any arbitrary directory, e.g. `/home/joinmarketeer/bitcoin.conf`
+ 1. Create a new `bitcoin.conf` file in any arbitrary directory, e.g. `/home/joinmarketeer/bitcoin.conf`
 
 Then add or modify these lines for the wallet notification:
 
@@ -16,12 +16,12 @@ Then add or modify these lines for the wallet notification:
 
 No other modifications should be needed. This probably means changing **only** the port number from 62602 to 62612. You can choose any (unused) port not in the range 62602-62611 as this is the range reserved for use by the live joinmarket system.
 
-2. Start a regtest instance of Bitcoin:
+ 2. Start a regtest instance of Bitcoin:
 
 ```
     /path/to/bitcoin/bitcoind -regtest -daemon -conf=/home/joinmarketeer/bitcoin.conf
 ```    
-3. Generate enough blocks to start:
+ 3. Generate enough blocks to start:
 
 
     /path/to/bitcoin/bitcoin-cli -regtest setgenerate true 101
@@ -34,7 +34,7 @@ There should now be 50 coins in the wallet:
 
     /path/to/bitcoin/bitcoin-cli -regtest getbalance
 
-4. Edit `joinmarket.cfg`. There are several edits to make; here is a sample (I have stripped comments):
+ 4. Edit `joinmarket.cfg`. There are several edits to make; here is a sample (I have stripped comments):
 
 
 ```
