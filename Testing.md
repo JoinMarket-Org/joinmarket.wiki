@@ -17,27 +17,27 @@ Then add or modify these lines for the wallet notification:
 No other modifications should be needed. This probably means changing **only** the port number from 62602 to 62612. You can choose any (unused) port not in the range 62602-62611 as this is the range reserved for use by the live joinmarket system.
 2. Start a regtest instance of Bitcoin:
 
-```
+    ```
     /path/to/bitcoin/bitcoind -regtest -daemon -conf=/home/joinmarketeer/bitcoin.conf
-```    
+    ```    
 3. Generate enough blocks to start:
 
-```
+    ```
     /path/to/bitcoin/bitcoin-cli -regtest setgenerate true 101
-```    
+    ```    
 This is explained in the Bitcoin Developer Guide; note the syntax is slightly different if you're running 0.10.2 or higher of Bitcoin:
 
-```
+    ```
     /path/to/bitcoin/bitcoin-cli -regtest generate 101
-```
+    ```
 There should now be 50 coins in the wallet:
 
-```
+    ```
     /path/to/bitcoin/bitcoin-cli -regtest getbalance
-```
+    ```
 4. Edit `joinmarket.cfg`. There are several edits to make; here is a sample (I have stripped comments):
 
-```
+    ```
     [BLOCKCHAIN]
     blockchain_source = regtest 
     network = testnet
@@ -53,7 +53,7 @@ There should now be 50 coins in the wallet:
     socks5 = false
     socks5_host = localhost
     socks5_port = 9150
-```
+    ```
 Notes: first, the network is 'testnet', *not* 'regtest', because regtest uses testnet style bitcoin addresses. The blockchain interface *must* be 'regtest', else you might end up confusing your live joinmarket instance (if you have one).
 
 The 'notify_port' option is an extra one for regtest-ing. It must be set to **the same port that you specified in the walletnotify** in the bitcoin.conf above (see those notes about allowable values).
