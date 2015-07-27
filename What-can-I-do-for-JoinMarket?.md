@@ -12,6 +12,10 @@ Probably something along the lines of two hands shaking as if to suggest a deal 
 
 1. People prefer to trust systems they understand. If you're good with graphics, you can help the project by creating an infographic for how it all works. For example how coinjoin transactions in the joinmarket software are communicated, created, checked and signed.
 
+# Ongoing
+
+1. Test pull requests and comment in the pull request thread. Ask around if you need testnet coins for this (or get them from a faucet)
+
 # Easy / Quick
  
 1. Use other web APIs as well as blockr.io to sync wallet https://github.com/chris-belcher/joinmarket/issues/64
