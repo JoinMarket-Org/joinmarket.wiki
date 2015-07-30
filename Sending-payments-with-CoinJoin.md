@@ -32,7 +32,7 @@ The -w or --wait-time parameter controls how much the bot will wait for orders t
 
 Requires the blockchain source to be [Bitcoin Core with json-rpc](https://github.com/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node). The bot will use RPC commands like `listunspent`, `dumpprivkey` and `getrawchangeaddress` to access the required information.
 
-Use the --rpcwallet command line flag. The `wallet file` parameter becomes `fromaddress` as in the *sendfrom* RPC function.
+Use the --rpcwallet command line flag. The `wallet file` parameter becomes `fromaccount` as in the *sendfrom* RPC function.
 
     python sendpayment.py --rpcwallet "" 1000000 mjeYBCV8ZNmx5fkDe5f9z4fnroV3FCXgBt
 
