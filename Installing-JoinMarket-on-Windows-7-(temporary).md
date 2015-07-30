@@ -3,6 +3,8 @@ JoinMarket - installation on Windows.
 
 **Note**: This guide is for the current version; there will, probably very soon, be a significant simplification - some dependencies will be removed.
 
+This guide describes how to install JoinMarket and its dependencies (python, numpy, libsodium) on Windows.
+
 Some or all of this may or may not work for other versions of Windows however it has been confirmed working on Windows 10 Insider Preview. It is not claimed to be in any way comprehensive. Verification of downloads are your own responsibility.
 
 0. Install JoinMarket - go to https://github.com/chris-belcher/joinmarket and click the "Download Zip" button on the right. Unzip it into any location you choose.
