@@ -1,7 +1,5 @@
 # Testing using the Regtest feature of bitcoin
 
-(Note: this feature is currently awaiting merge, see #162).
-
 The script `regtest.py` in the main joinmarket directory is designed to run automated tests on a simulation of a joinmarket pit. The idea is to use the -regtest flag to bitcoind/bitcoin-cli to set up a local Bitcoin blockchain, populate it with some coins, then create yield generator, sendpayment and other bots which connect to a testing IRC channel and carry out trades with these test coins.
 
 ## Configuration before running
