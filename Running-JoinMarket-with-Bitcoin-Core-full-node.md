@@ -1,8 +1,8 @@
 # Running JoinMarket with Bitcoin Core full node.
 
-JoinMarket can use different methods to interface with the bitcoin network and the blockchain.
+JoinMarket can use different methods to interface with the bitcoin network and the blockchain, which is needed to find the balance of your wallet and broadcast transactions.
 
-The default method is to use the blockr.io blockchain explorer web API. There are a few disadvantages to this:
+The default method is to query the blockr.io blockchain explorer web API. There are a few disadvantages to this:
 
 + Privacy is degraded because a single company knows which addresses are yours and which transactions you broadcast. Blockr.io is owned by [Coinbase.com](http://btc.blockr.io/img/blockr_coinbase.jpg) which is bound by law to collect information. They may also to sell it to advertisers. Historically they have attempted to censor bitcoin user's transactions.
 + Resources are wasted and speed reduced by constantly [polling](https://en.wikipedia.org/wiki/Polling_%28computer_science%29) the website.
@@ -13,7 +13,7 @@ If you use JoinMarket to improve privacy, blockr.io is clearly unacceptable.
 
 If you run a yield generator for the purpose of profit, using blockr.io will reduce your response time which will lead to a worse rating by market takers who are your customers, takers will start to avoid you in favour of faster makers. Bitcoin Core will also enable you to accurately estimate the required miner fee using the estimatefee RPC call, meaning you are less likely to overpay and so unnecessarily increase your costs.
 
-Read more about the internal reviewing of market makers here. https://github.com/chris-belcher/joinmarket/issues/57
+Read more about the internal reviewing of market makers here. https://github.com/chris-belcher/joinmarket/issues/57 (Which is not yet implemented)
 
 **Long story short, if you want to earn the highest possible profit, you must run a yield generator with Bitcoin Core.**
 
@@ -24,22 +24,26 @@ You will need:
 
 + Bitcoin Core version 0.10 or above. The import watch-only address feature is required.
 + Fully downloaded and verified blockchain
-+ json-rpc interface open (with server=1), with rpcuser/rpcpassword set in bitcoin.conf
-+ [cURL](http://curl.haxx.se/). Found on most platforms (linux, windows, etc)
++ The [json-rpc interface](https://en.bitcoin.it/wiki/API_reference_(JSON-RPC)#JSON-RPC) open (with server=1), with rpcuser/rpcpassword set in bitcoin.conf
++ [cURL](http://curl.haxx.se/) installed. Found on most platforms (linux, windows, etc)
 
-Add the following notify options on the command line:
+### Notify Options - Needed so Bitcoin Core can notify JoinMarket of blockchain events
+
+If you're only running the sendpayment.py you can skip this step.
+
+Add the following notify options on the command line when starting bitcoin-qt or bitcoind:
 
     -walletnotify="curl -sI --connect-timeout 1 http://localhost:62602/walletnotify?%s"
     -alertnotify="curl -sI --connect-timeout 1 http://localhost:62062/alertnotify?%s"
 
-If you wish to configure these options in bitcoin.conf, make sure to leave out the quotes and leading dash:
+If you wish to configure these options in [bitcoin.conf](https://en.bitcoin.it/wiki/Running_Bitcoin#Bitcoin.conf_Configuration_File), make sure to leave out the quotes and leading dash:
 
     walletnotify=curl -sI --connect-timeout 1 http://localhost:62602/walletnotify?%s
     alertnotify=curl -sI --connect-timeout 1 http://localhost:62062/alertnotify?%s
 
 Adding the option `-o /dev/null` on linux systems will silence any debugging outputs.
 
-Example *bitcoin.conf* (change `YourUsername` and `YourPassword` to a secure username and passphrase)
+Example [*bitcoin.conf*](https://en.bitcoin.it/wiki/Running_Bitcoin#Bitcoin.conf_Configuration_File) (change `YourUsername` and `YourPassword` to a secure username and passphrase)
 
     server=1
     rpcuser=YourUsername
@@ -56,7 +60,7 @@ In joinmarket.cfg set the blockchain_source parameter to json-rpc. Also set bitc
     blockchain_source = json-rpc
     bitcoin_cli_cmd = bitcoin-cli -datadir=/path/to/your/bitcoin/directory
 
-## Running
+## Running / Checking it works
 
 With Bitcoin Core running, try using the wallet-tool.py from JoinMarket.
 
