@@ -26,7 +26,7 @@ Very similar to **sendpayment.py** but will act as a market maker for a given am
 
 ## Wait Time Parameter
 
-The -w or --wait-time parameter controls how much the bot will wait for orders to arrive. A longer wait time is useful if any liquidity providers are using a lower-latency network like Tor or I2P.
+The -w or --wait-time parameter controls how much the bot will wait for orders to arrive. A longer wait time is useful if any liquidity providers are using a higher-latency network like Tor or I2P.
 
 ## Sending from Bitcoin Core wallet
 
