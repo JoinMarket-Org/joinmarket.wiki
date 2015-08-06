@@ -6,6 +6,7 @@ For many JoinMarket applications, like the tumbler, yield generator and patient 
 - 3. [Recovering a Wallet from mnemonic](#recover)  
 - 4. [Recovering Private Keys](#privkeys)
 - 5. [BIP32 wallet structure](#structure)
+- 6. [What is the Gap Limit](#gaplimit)
 
 <a name="generate" />
 ## Creating a Wallet
@@ -109,3 +110,11 @@ The point of JoinMarket is to improve privacy. Merged transaction inputs are dam
     m/0/n/0/k - kth receive address, for mixing depth n
     m/0/n/1/k - kth change address, for mixing depth n
 
+<a name="gaplimit" />
+## What is the Gap Limit?
+
+With a deterministic wallet you create a sequence of bitcoin addresses from an initial seed. Imagine counting 1, 2, 3, 4, etc.
+
+You can create as many addresses as you like, but not all of them will appear the blockchain. For instance I might create one especially for you to give me 1,000,000 BTC. That is (alas!) probably not going to be used so will likely never appear on the blockchain.
+
+When you are starting JoinMarket it does not know which is the last address used. So you start at the beginning and see what is on the blockchain. Then you look for the next one in the sequence. The gap limit is how many *misses* you accept before you give up and stop looking.
