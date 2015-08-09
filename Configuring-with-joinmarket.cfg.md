@@ -34,4 +34,4 @@ See also: https://github.com/chris-belcher/joinmarket/wiki/Running-JoinMarket-wi
 
 ### Connecting with Tor
 
-You need Tor running locally. Change the host field to the cyberguerrilla onion, enable socks5 and disable ssl.
+You need Tor running locally. Change the host field to the cyberguerrilla onion, enable socks5 and ssl.
