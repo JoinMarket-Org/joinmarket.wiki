@@ -9,8 +9,8 @@ In this I am assuming that you already have a live instance of joinmarket (e.g. 
 
  Then add or modify these lines for the wallet notification:
     ````
-    walletnotify=/usr/bin/wget -q --spider --timeout=0.5 --tries=1 http://localhost:62612/walletnotify?%s
-    alertnotify=/usr/bin/wget -q --spider --timeout=0.5 --tries=1 http://localhost:62612/alertnotify?%s
+    walletnotify=curl -sI --connect-timeout 1 http://localhost:62612/walletnotify?%s
+    alertnotify=curl -sI --connect-timeout 1 http://localhost:62612/alertnotify?%s
     ````
  No other modifications should be needed. This probably means changing **only** the port number from 62602 to 62612. You can choose any (unused) port not in the range 62602-62611 as this is the range reserved for use by the live joinmarket system.
     
