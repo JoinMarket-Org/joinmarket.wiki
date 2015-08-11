@@ -1,5 +1,7 @@
 # Testing the tumbler using the regtest feature of bitcoin
 
+See [pull request 187](https://github.com/chris-belcher/joinmarket/pull/187).
+
 [This page](https://github.com/chris-belcher/joinmarket/wiki/Testing) describes how to run a simpler test script that tests yield-generator.py and sendpayment.py.
 
 Here is described the steps to run the file `tumbler-test.py` instead, which is a bit more difficult. Also note that these tests may take 5-10 minutes or longer (so they are not included in the default build tests).
