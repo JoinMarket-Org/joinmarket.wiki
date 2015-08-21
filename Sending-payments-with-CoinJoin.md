@@ -1,4 +1,6 @@
-**sendpayment.py** and **patientsendpayment.py** are bots which do CoinJoins to send payments to other addresses. They can send from the [JoinMarket internal wallet](https://github.com/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet) or a [Bitcoin Core wallet accessed with json-rpc](https://github.com/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node).
+**sendpayment.py** and **patientsendpayment.py** are bots which create CoinJoins to send payments to other addresses. They can send from the [JoinMarket internal wallet](https://github.com/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet) or a [Bitcoin Core wallet accessed with json-rpc](https://github.com/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node).
+
+A single coinjoin does not provide much unlinkability. If you bought coins from somebody and don't want them to be able to see anything you do with your coins, you're better off using the [tumbler script](https://github.com/chris-belcher/joinmarket/wiki/Step-by-step-running-the-tumbler) instead.
 
 The number of other parties in the CoinJoin can be configured with the -N command line flag. When sending from the JoinMarket wallet, the mixing depth to spend from is controlled by -m.
 
