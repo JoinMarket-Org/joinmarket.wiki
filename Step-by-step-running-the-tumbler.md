@@ -8,6 +8,8 @@ First [create a wallet](/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-inte
 
 You will need two or more addresses of your destination. If you use just one address, your enemy could see X amount of bitcoins going in and then just search for an output of similar size to X. Using two or more addresses means you can split up payments into different sizes which together add up to X. The tumbler.py application can be made to ask you for a new address just before it needs to send, giving you the chance to click *Generate New Address* on whatever service you're using and copypaste it in. (Beware: Some services like Bitstamp only allow one new address every 24 hours)
 
+**Warning: This step is very important. You CANNOT use just a single address and expect good privacy.**
+
 Run tumbler.py with your wallet file and at least one address.
 
 It will print out an estimate of the time taken, 
@@ -98,7 +100,7 @@ Tumbler will print out a list of transactions it intends to do, carefully look t
 
 An explaination of some of the labels.
 
-+ **srcmixdepth** The mix depth in the internal wallet from where the coins will be spent from. The change address will stay in the same mix depth, the coinjoin address will be in mixdepth + 1
++ **srcmixdepth** The *source mix depth*. The mix depth in the internal wallet from where the coins will be spent from. The change address will stay in the same mix depth, the coinjoin address will be in mixdepth + 1
 + **amount_fraction** The fraction of the coins in this mix depth to be spent in this transaction. All the fractions in a single **srcmixdepth** will sum to 1.0
 + **destination** Where the coins will go. *'internal'* means the coins are sent to another internal wallet address. A bitcoin address e.g. *mprGzBA9rQk82Ly41TsmpQGa8UPpZb2w8c* means the coins are sent there. *'addrask'* means the application will ask the user to input a new address.
 + **makercount** How many market makers to use in a coinjoin.
