@@ -27,7 +27,7 @@ You will need:
 + The [json-rpc interface](https://en.bitcoin.it/wiki/API_reference_(JSON-RPC)#JSON-RPC) open (with server=1), with rpcuser/rpcpassword set in bitcoin.conf
 + [cURL](http://curl.haxx.se/) installed. Found on most platforms (linux, windows, etc)
 
-### Notify Options - Needed so Bitcoin Core can notify JoinMarket of blockchain events
+## Notify Options - Needed so Bitcoin Core can notify JoinMarket of blockchain events
 
 If you're only running the sendpayment.py you can skip this step.
 
@@ -41,13 +41,11 @@ If you wish to configure these options in [bitcoin.conf](https://en.bitcoin.it/w
     walletnotify=curl -sI --connect-timeout 1 http://localhost:62602/walletnotify?%s
     alertnotify=curl -sI --connect-timeout 1 http://localhost:62062/alertnotify?%s
 
-Adding the option `-o /dev/null` on linux systems will silence any debugging outputs.
-
 Example [*bitcoin.conf*](https://en.bitcoin.it/wiki/Running_Bitcoin#Bitcoin.conf_Configuration_File) (change `YourUsername` and `YourPassword` to a secure username and passphrase)
 
     server=1
     rpcuser=YourUsername
-    rpcpassword=YourPassword
+    rpcpassword=YourRandomlyGeneratedPassword
 
     # Joinmarket
     walletnotify=curl -sI --connect-timeout 1 http://localhost:62602/walletnotify?%s
@@ -55,7 +53,20 @@ Example [*bitcoin.conf*](https://en.bitcoin.it/wiki/Running_Bitcoin#Bitcoin.conf
 
 Note that if you keep your copy of the blockchain in a custom [data directory](https://en.bitcoin.it/wiki/Data_directory) other than the default one (~/.bitcoin on Ubuntu), then the [bitcoin.conf](https://en.bitcoin.it/wiki/Running_Bitcoin#Bitcoin.conf_Configuration_File) file has to be in your *datadir* folder.
 
-In joinmarket.cfg set the blockchain_source parameter to json-rpc. Also set bitcoin_cli_cmd as required. For example
+## Configuring joinmarket.cjg
+
+In the `joinmarket.cfg` file set the `blockchain_source` parameter to `bitcoin-rpc`. Also set the configuration options required. For example
+
+    rpc_host = localhost
+    rpc_port = 8332
+    rpc_user = YourUsername
+    rpc_password = YourRandomlyGeneratedPassword
+
+Note that the default port for mainnet is 8332 and for testnet is 18332.
+
+### Obsolete option `json-rpc`
+
+The `blockchain_source parameter` can also be `json-rpc` which created a subprocess of `bitcoin-cli` for every RPC call and was therefore inefficent. The code remains for backwards compatibility. To use it set `bitcoin_cli_cmd` as the required command line options. For example
 
     blockchain_source = json-rpc
     bitcoin_cli_cmd = bitcoin-cli -datadir=/path/to/your/bitcoin/directory
@@ -73,7 +84,7 @@ First time using a new wallet requires several addresses to be imported. JoinMar
 
  Bitcoin Core must be restarted with -rescan option.
 
-    $ bitcoind -datadir=/path/to/your/bitcoin/directory -rescan
+    $ bitcoind -datadir=/optional/path/to/your/bitcoin/directory -rescan
 
 Run wallet-tool.py again to check all is well. It may take two or three rescans if your wallet has many addresses.
 
