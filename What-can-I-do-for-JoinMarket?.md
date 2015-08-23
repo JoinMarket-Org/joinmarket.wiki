@@ -14,7 +14,7 @@ Probably something along the lines of two hands shaking as if to suggest a deal 
 
 # Ongoing
 
-1. Test pull requests and comment in the pull request thread. Ask around if you need testnet coins for this (or get them from a faucet)
+1. Test pull requests and comment in the pull request thread. **The importance of testing pull requests cannot be overstated** Ask around if you need testnet coins for this (or get them from a faucet) 
 
 # Easy / Quick
 
