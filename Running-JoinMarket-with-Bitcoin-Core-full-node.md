@@ -34,12 +34,12 @@ If you're only running the sendpayment.py you can skip this step.
 Add the following notify options on the command line when starting bitcoin-qt or bitcoind:
 
     -walletnotify="curl -sI --connect-timeout 1 http://localhost:62602/walletnotify?%s"
-    -alertnotify="curl -sI --connect-timeout 1 http://localhost:62062/alertnotify?%s"
+    -alertnotify="curl -sI --connect-timeout 1 http://localhost:62602/alertnotify?%s"
 
 If you wish to configure these options in [bitcoin.conf](https://en.bitcoin.it/wiki/Running_Bitcoin#Bitcoin.conf_Configuration_File), make sure to leave out the quotes and leading dash:
 
     walletnotify=curl -sI --connect-timeout 1 http://localhost:62602/walletnotify?%s
-    alertnotify=curl -sI --connect-timeout 1 http://localhost:62062/alertnotify?%s
+    alertnotify=curl -sI --connect-timeout 1 http://localhost:62602/alertnotify?%s
 
 Example [*bitcoin.conf*](https://en.bitcoin.it/wiki/Running_Bitcoin#Bitcoin.conf_Configuration_File) (change `YourUsername` and `YourPassword` to a secure username and passphrase)
 
@@ -49,7 +49,7 @@ Example [*bitcoin.conf*](https://en.bitcoin.it/wiki/Running_Bitcoin#Bitcoin.conf
 
     # Joinmarket
     walletnotify=curl -sI --connect-timeout 1 http://localhost:62602/walletnotify?%s
-    alertnotify=curl -sI --connect-timeout 1 http://localhost:62062/alertnotify?%s
+    alertnotify=curl -sI --connect-timeout 1 http://localhost:62602/alertnotify?%s
 
 Note that if you keep your copy of the blockchain in a custom [data directory](https://en.bitcoin.it/wiki/Data_directory) other than the default one (~/.bitcoin on Ubuntu), then the [bitcoin.conf](https://en.bitcoin.it/wiki/Running_Bitcoin#Bitcoin.conf_Configuration_File) file has to be in your *datadir* folder.
 
