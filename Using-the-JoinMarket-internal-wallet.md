@@ -66,6 +66,11 @@ In the event of loss of encrypted wallet file, use the 12 word seed to recover b
 	saved to wallet.json
 	$
 
+### Help! I recovered but some of my money is missing
+Try increasing the gap limit up from its default of 6. This likely happened because you were running a yield-generator bot and somebody (poorly) attempted to DOS you.
+
+	$ python wallet-tool.py -g 50 my-wallet-file.json
+
 <a name="privkeys" />
 ## Recovering Private Keys
 In the event of bitcoins stuck in the wallet use the -p command line flag to print out private keys, which can be imported into another wallet.
