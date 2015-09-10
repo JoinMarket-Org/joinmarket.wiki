@@ -2,11 +2,14 @@ The joinmarket.cfg file looks like this. Lines starting with # are comments
 
 	[BLOCKCHAIN]
 	blockchain_source = blockr 
-	#options: blockr, json-rpc, regtest 
-	#before using json-rpc read https://github.com/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node 
+	#options: blockr, bitcoin-rpc, json-rpc, regtest
+	#for instructions on bitcoin-rpc read https://github.com/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node 
 	network = mainnet
-	bitcoin_cli_cmd = bitcoin-cli
-	
+	rpc_host = localhost
+	rpc_port = 8332
+	rpc_user = bitcoin
+	rpc_password = password
+
 	[MESSAGING]
 	host = irc.cyberguerrilla.org
 	channel = joinmarket-pit
@@ -21,17 +24,22 @@ The joinmarket.cfg file looks like this. Lines starting with # are comments
 	#usessl = true
 	#socks5 = true
 
+	[POLICY]
+	#for dust sweeping, try merge_algorithm = gradual
+	merge_algorithm = default
+
 
 It has simple options for changing the bitcoin network, blockchain source and irc options.
 
 *Network* can be _mainnet_ or _testnet_
 
-*bitcoin_cli_cmd* is the cli command to invoke bitcoin-cli. Can add other parameters here too e.g.
-
-    bitcoin_cli_cmd = /home/myuser/bitcoin/bitcoin-0.10.0/bin/bitcoin-cli -datadir=/my/path/to/.bitcoin
-
+When setting blockchain_source to `bitcoin-rpc` and using the rpc options, read this:
 See also: https://github.com/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node
 
 ### Connecting with Tor
 
 You need Tor running locally. Change the host field to the cyberguerrilla onion, enable socks5 and ssl.
+
+### UTXO Policy
+
+By default JoinMarket bots will choose transaction inputs that maximize your privacy. It will usually will avoid combining many inputs together which provides evidence of common ownership. The downside is that this will produce lots of small-value UTXOs. They will not be dust because they are larger than `DUST_THRESHOLD` but some people find them annoying. If this bothers you use `merge_algorithm = gradual`.
