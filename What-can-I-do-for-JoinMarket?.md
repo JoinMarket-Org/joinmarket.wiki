@@ -5,7 +5,7 @@ Sorted by difficulty and time required, within each catagory sorted from most im
 Note that this difficulty is my own estimate which will be based on my skills and experience. Easy and hard are relative terms, it's actually all quite easy.
 
 # Non-Programming
-1. Donate: `1AZgQZWYRteh6UyF87hwuvyWj73NvWKpL`
+1. Donate to development: `1AZgQZWYRteh6UyF87hwuvyWj73NvWKpL`
 
 1. Educate yourself about JoinMarket. Read all the written posts on the bitcointalk thread, subreddit and github issue tracker. Ask questions. Once you're ready, verify your understanding by making small transactions (with amounts you can afford to lose) and **report problems, including any surprising/unexpected aspects**.
 
