@@ -1,8 +1,8 @@
 Here are some projects that would help JoinMarket.
 
-Sorted by difficulty and time required.
+Sorted by difficulty and time required. Note that this difficulty is my own estimate which will be based on my skills and experience. Easy and hard are relative terms, it's actually all quite easy.
 
-Note that this difficulty is my own estimate which will be based on my skills and experience. Easy and hard are relative terms, it's actually all quite easy.
+Before starting on an issue, it's worth asking around whether anyone else is working on it, and for any advice for the details of how to do it.
 
 # Non-Programming
 1. Donate to development: `1AZgQZWYRteh6UyF87hwuvyWj73NvWKpL`
