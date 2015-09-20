@@ -1,6 +1,6 @@
 Here are some projects that would help JoinMarket.
 
-Sorted by difficulty and time required, within each catagory sorted from most important to least important.
+Sorted by difficulty and time required.
 
 Note that this difficulty is my own estimate which will be based on my skills and experience. Easy and hard are relative terms, it's actually all quite easy.
 
