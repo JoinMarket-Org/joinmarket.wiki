@@ -5,7 +5,7 @@ Sorted by difficulty and time required. Note that this difficulty is my own esti
 Before starting on an issue, it's worth asking around whether anyone else is working on it, and for any advice for the details of how to do it.
 
 # Non-Programming
-1. Donate to development: `1AZgQZWYRteh6UyF87hwuvyWj73NvWKpL`
+1. Donate to development: `1AZgQZWYRteh6UyF87hwuvyWj73NvWKpL`. These are paid out to contributors to the github too.
 
 1. Educate yourself about JoinMarket. Read all the written posts on the bitcointalk thread, subreddit and github issue tracker. Ask questions. Once you're ready, verify your understanding by making small transactions (with amounts you can afford to lose) and **report problems, including any surprising/unexpected aspects**.
 
