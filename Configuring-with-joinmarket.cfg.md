@@ -10,7 +10,7 @@ The joinmarket.cfg file looks like this. Lines starting with # are comments
 	rpc_user = bitcoin
 	rpc_password = password
 	#notify_port = 62602
-	#notify_bind = localhost
+	#notify_host = localhost
 
 	[MESSAGING]
 	host = irc.cyberguerrilla.org
