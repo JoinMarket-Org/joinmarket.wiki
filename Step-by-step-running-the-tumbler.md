@@ -114,6 +114,8 @@ To get a list of parameters, run
 
     python tumbler.py --help
 
+It contains configuration options for various properties like makercount, waiting time, transaction count and so on.
+
 ## Tips / Further
 
 1. The coinjoin amounts are randomly generated. If the bot generates an amount smaller than any market maker's *minimum amount*, your tumbler will not be able to do a coinjoin. Use this command line flag to set a floor on the coinjoin amount.
