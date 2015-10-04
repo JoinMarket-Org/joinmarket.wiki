@@ -28,6 +28,18 @@ When tumbler.py needs another destination address, it will ask for a new address
 
 Come back later when the bot has finished.
 
+### Example: Tumbling into your wallet after buying from an exchange to improve privacy
+
+    python tumbler.py wallet.json 1NY1uz2SpHupJbk5WD9RW3G78NEFUPMXi1 14FEGCh23fYb4UzFKj6JXUQv2jpcexWj9y 166b5ePjsR6pkeA77LbgYhbaTVjFns74Lu 155jvPSRuJoWNETjAXNfgWXVptao4HtHmY 1HCajpvGsMEJU42EAyUMVuQ7y6rCsF8mo7
+
+The addresses are from the Addresses tab in Electrum. After tumbling is done you can spend bitcoins on normal things probably without the exchange collecting data on your purchases. All other parameters are left as default values.
+
+### Example: Tumbling from your wallet into an exchange 
+
+    python tumbler.py wallet.json 1LspBoPAQSFPUtdybkarJCu876JMC4rsXc
+
+The first address is from the exchange. Under default configuration, the bot will ask for two more addresses near the end of the tumble, allowing the user to click `Generate New Deposit Address` and copypaste it in.
+
 ## Transaction List
 
 Tumbler will print out a list of transactions it intends to do, carefully look through them to check. It also gives you an idea of the time taken.
