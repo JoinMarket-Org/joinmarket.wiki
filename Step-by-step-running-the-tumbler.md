@@ -8,7 +8,7 @@ First [create a wallet](/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-inte
 
 You will need two or more addresses of your destination. If you use just one address, your enemy could see X amount of bitcoins going in and then just search for an output of similar size to X. Using two or more addresses means you can split up payments into different sizes which together add up to X. Just make sure you don't then recombine them into one transaction of size X.
 
-The tumbler.py application can be made to ask you for a new address just before it needs to send, giving you the chance to click *Generate New Address* on whatever service you're using and copypaste it in. (Beware: Some services like Bitstamp only allow one new address every 24 hours)
+The tumbler.py application can be made to ask you for a new address just before it needs to send, giving you the chance to click *Generate New Address* on whatever service you're using and copypaste it in. (Beware: Some services like Bitstamp only allow one new address every 24 hours). If you're depositing to a normal bitcoin wallet (for example Electrum) then you can just obtain many addresses and tumbler won't need to ask you for more.
 
 **Warning: This step is very important. You CANNOT use just a single address and expect good privacy.**
 
