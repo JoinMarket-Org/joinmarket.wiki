@@ -25,7 +25,7 @@ Run wallet-tool.py with the 'generate' method. Write down the 12 word seed on pa
 
 <a name="funding" />
 ## Funding Wallet and Displaying Balance
-Run wallet-tool.py with the name of your wallet file as first argument. Bitcoins can be sent to the receive addresses. You should only directly add funds to addresses at the zero depth, that is, m/0/0/0. Empty change addresses are hidden by default. Using 'displayall' as the second argument will show all addresses in wallet.
+Run wallet-tool.py with the name of your wallet file as first argument. Bitcoins should be sent to empty receive addresses. Empty change addresses are hidden by default. Using 'displayall' as the second argument will show all addresses in wallet, including empty used ones.
 
 	$ python wallet-tool.py wallet.json
 	Enter wallet decryption passphrase: 
@@ -106,7 +106,9 @@ In the event of bitcoins stuck in the wallet use the -p command line flag to pri
 ## BIP32 wallet structure
 ### The Mixing Depth Concept
 
-The point of JoinMarket is to improve privacy. Merged transaction inputs are damaging to privacy because they provide evidence of common ownership. Each mixing depth is a different identity,  coins are never merged in the same transaction across mixing depths, but may be merged within mixing depths. Coins move between mixing depths through coinjoins. A change output stays in the same mixing depth. This prevents the situation where a change output is merged with a coinjoin output in a later transaction, which would render the coinjoin easily unmixable.
+The point of JoinMarket is to improve privacy. Merged transaction inputs are damaging to privacy because they provide evidence of common ownership. Each mixing depth is a different identity, coins are never merged in the same transaction across mixing depths, but may be merged within mixing depths. Coins move between mixing depths through coinjoins. A change output stays in the same mixing depth. This prevents the situation where a change output is merged with a coinjoin output in a later transaction, which would render the coinjoin easily unmixable.
+
+An example of the different identities being used is to not leak a lower limit of your wallet balance. Imagine if someone pays you $10 and sees it combined with $1m, they could deduce you own at least that much. If instead those two payments go to different mixing levels then this analysis becomes harder.
 
 ### Structure
     m - generated from seed
