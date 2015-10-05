@@ -71,6 +71,10 @@ Try increasing the gap limit up from its default of 6. This likely happened beca
 
 	$ python wallet-tool.py -g 50 my-wallet-file.json
 
+Another possible cause is you were running the tumbler script and it was stopped halfway through, with your coins currently at mixing depth 8. In that case increase the maximum mixing depth
+
+	$ python wallet-tool.py -m 15 my-wallet-file.json
+
 <a name="privkeys" />
 ## Recovering Private Keys
 In the event of bitcoins stuck in the wallet use the -p command line flag to print out private keys, which can be imported into another wallet.
