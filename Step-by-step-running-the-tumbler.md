@@ -24,19 +24,19 @@ Type 'y' if you're happy to tumble. Bot will then connect to the JoinMarket pit 
 
 When tumbler.py needs another destination address, it will ask for a new address.
 
-	insert new address: 1JPFmg1RSa2gtzcsow9fBjwdvWPsxcP3eX
+	insert new address: 1JPFmg1RJa2gtzcsow9fBjwevWPsxcP3eX
 
 Come back later when the bot has finished.
 
 ### Example: Tumbling into your wallet after buying from an exchange to improve privacy
 
-    python tumbler.py wallet.json 1NY1uz2SpHupJbk5WD9RW3G78NEFUPMXi1 14FEGCh23fYb4UzFKj6JXUQv2jpcexWj9y 166b5ePjsR6pkeA77LbgYhbaTVjFns74Lu 155jvPSRuJoWNETjAXNfgWXVptao4HtHmY 1HCajpvGsMEJU42EAyUMVuQ7y6rCsF8mo7
+    python tumbler.py wallet.json 1NY1qw2SpHupJbk5WD9RW3G78NECVPMXi1 14FEGCh23fYb4sCFKj6JXUQv2jpcBOWj9y 166b5ePjQR6pkeA37LbgYhbaTVBFns74Lu 155jvPSRCJoWNETjAXNfgWaVptaL4HtHmY 1HCajpvGsgeU42EAyUMVuQ7y6rCsF8mo7
 
 The addresses are from the Addresses tab in Electrum. After tumbling is done you can spend bitcoins on normal things probably without the exchange collecting data on your purchases. All other parameters are left as default values.
 
 ### Example: Tumbling from your wallet into an exchange 
 
-    python tumbler.py wallet.json 1LspBoPAQSFPUtdybkarJCu876JMC4rsXc
+    python tumbler.py wallet.json 1LspBoDEcFPUtdybkarJCu893EJMC4rsXc
 
 The first address is from the exchange. Under default configuration, the bot will ask for two more addresses near the end of the tumble, allowing the user to click `Generate New Deposit Address` and copypaste it in.
 
@@ -84,7 +84,7 @@ Tumbler will print out a list of transactions it intends to do, carefully look t
 		  'makercount': 2,
 		  'wait': 0.28},
 		 {'amount_fraction': 0.10501638124071778,
-		  'destination': 'mprGzBA9rQk82Ly41TsmpQGa8UPpZb2w8c',
+		  'destination': '1LspBoDEcFPUtdybkarJCu893EJMC4rsXc',
 		  'makercount': 3,
 		  'wait': 1.25}]},
 	 {'srcmixdepth': 2,
@@ -116,7 +116,7 @@ An explaination of some of the labels.
 
 + **srcmixdepth** The *source mix depth*. The mix depth in the internal wallet from where the coins will be spent from. The change address will stay in the same mix depth, the coinjoin address will be in mixdepth + 1
 + **amount_fraction** The fraction of the coins in this mix depth to be spent in this transaction. All the fractions in a single **srcmixdepth** will sum to 1.0
-+ **destination** Where the coins will go. *'internal'* means the coins are sent to another internal wallet address. A bitcoin address e.g. *mprGzBA9rQk82Ly41TsmpQGa8UPpZb2w8c* means the coins are sent there. *'addrask'* means the application will ask the user to input a new address.
++ **destination** Where the coins will go. *'internal'* means the coins are sent to another internal wallet address. A bitcoin address e.g. *1LspBoDEcFPUtdybkarJCu893EJMC4rsXc* means the coins are sent there. *'addrask'* means the application will ask the user to input a new address.
 + **makercount** How many market makers to use in a coinjoin.
 + **wait** How many minutes to wait after a coinjoin transaction has been created, broadcast and mined into a block.
 
@@ -129,11 +129,6 @@ To get a list of parameters, run
 It contains configuration options for various properties like makercount, waiting time, transaction count and so on.
 
 ## Tips / Further
-
-1. The coinjoin amounts are randomly generated. If the bot generates an amount smaller than any market maker's *minimum amount*, your tumbler will not be able to do a coinjoin. Use this command line flag to set a floor on the coinjoin amount.
-
-		  -s MINCJAMOUNT, --mincjamount=MINCJAMOUNT
-		                minimum coinjoin amount in transaction
 
 1. If your tumbler is ended prematurely or crashes, your coins will either be still in your wallet or some might have been sent to your destination addresses. Run wallet-tool.py to see them. You may have to use the -m flag to see higher mixing depths than the default of 5. You can restart the tumbler from a higher mixing depth than zero if you just want to pick up where you left off.
 
