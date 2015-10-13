@@ -114,7 +114,7 @@ The point of JoinMarket is to improve privacy. Merged transaction inputs are dam
 
 An example of the different identities being used is to not leak a lower limit of your wallet balance. Imagine if someone pays you $10 and sees it combined with $1 million, they could deduce you own at least that much. If instead those two payments go to different mixing levels then this analysis becomes harder. As coins move up the mixing levels via coinjoin, their identity becomes more uncertain. To introduce more uncertainty, have the coins separated by more mixing levels. E.G. A coin in level 0 and a second coin with level 1 will be merged with one set of coinjoins between them, the second coin at level 5 will be merged with 5 sets of coinjoins.
 
-### Structure
+### BIP32 Structure
     m - generated from seed
     m/0 - joinmarket root
     m/0/n - nth mixing depth
