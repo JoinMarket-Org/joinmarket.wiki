@@ -22,6 +22,8 @@ The joinmarket.cfg file looks like this. Lines starting with # are comments
 	socks5_port = 9050
 	#for tor
 	#host = 6dvj6v5imhny3anf.onion
+        #if 6dvj6v5imhny3anf.onion is down, try:
+        #host = a2jutl5hpza43yog.onion
 	#port = 6697
 	#usessl = true
 	#socks5 = true
