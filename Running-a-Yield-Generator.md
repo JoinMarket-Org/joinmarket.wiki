@@ -36,5 +36,11 @@ When you're ready simply run the yield-generate.py script with the wallet file a
 
 	python yield-generator.py my-wallet-file.json
 
+## I deposited X btc into yield generator, why is it only offering Y (< X) btc in the market?
+
+Short answer: privacy
+
+Long answer: https://bitcointalk.org/index.php?topic=919116.msg11465848#msg11465848
+
 ## Modifying the algorithm
 If you are a programmer you could try creating your own algorithm for the yield generator.
