@@ -20,6 +20,7 @@ The first field always starts with the [command prefix](https://github.com/chris
 | absorder | |public or private |
 | orderbook | |public |
 | relorder | |public or private |
+| cancel | |public |
 |fill||private|
 |pubkey||private|
 |auth||private|
@@ -27,6 +28,7 @@ The first field always starts with the [command prefix](https://github.com/chris
 |tx||private|
 |sig||private|
 |error||private|
+|push||private|
 
 Private messages not starting with a command from this list are to be explicitly rejected.
 Public messages not starting with a command from this list are to be ignored.
