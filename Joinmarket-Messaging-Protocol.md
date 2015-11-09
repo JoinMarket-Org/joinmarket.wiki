@@ -36,9 +36,9 @@ The initial command field is followed with zero or more message fields.
 
 Multi-part messages
 ===================
-A message may optionally contain more than one command. The message is first split into sub-messages on the command prefix, then each "sub-message" is treated as a distinct message, applying the rules as listed above.
+An unencrypted message may optionally contain more than one command. The message is first split into sub-messages on the command prefix, then each "sub-message" is treated as a distinct message, applying the rules as listed above.
 
-Note that this is not used for encrypted messages, which are only allowed to send a single command field at the start of the message. It **is** currently used for the `relorder` and `absorder` commands.
+Note that this is not allowed for encrypted messages, which are only allowed to send a single command field at the start of the message. It **is** currently used for the `relorder` and `absorder` commands.
 
 Chunks
 ======
