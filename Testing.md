@@ -22,7 +22,7 @@ In this I am assuming that you already have a live instance of joinmarket (e.g. 
 3. Generate enough blocks to start:
 
     ```
-    /path/to/bitcoin/bitcoin-cli -regtest setgenerate true 101
+    /path/to/bitcoin/bitcoin-cli -regtest generate 101
     ```    
 This is explained in the Bitcoin Developer Guide; note the syntax is slightly different if you're running 0.10.2 or higher of Bitcoin:
 
