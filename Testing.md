@@ -7,8 +7,10 @@ In this I am assuming that you already have a live instance of joinmarket (e.g. 
 
 1. Create a new `bitcoin.conf` file in any arbitrary directory, e.g. `/home/joinmarketeer/bitcoin.conf`
 
- Then add or modify these lines for the wallet notification:
+ Then add or modify these lines for the wallet notification and for rpc access:
     ````
+    rpcuser=bitcoinrpc
+    rpcpassword=123456abcdef
     walletnotify=curl -sI --connect-timeout 1 http://localhost:62612/walletnotify?%s
     alertnotify=curl -sI --connect-timeout 1 http://localhost:62612/alertnotify?%s
     ````
@@ -22,13 +24,10 @@ In this I am assuming that you already have a live instance of joinmarket (e.g. 
 3. Generate enough blocks to start:
 
     ```
-    /path/to/bitcoin/bitcoin-cli -regtest generate 101
+    /path/to/bitcoin/bitcoin-cli -regtest -rpcpassword=123456abcdef generate 101
     ```    
-This is explained in the Bitcoin Developer Guide; note the syntax is slightly different if you're running 0.10.2 or higher of Bitcoin:
+This is explained in the Bitcoin Developer Guide.
 
-    ```
-    /path/to/bitcoin/bitcoin-cli -regtest generate 101
-    ```
 There should now be 50 coins in the wallet:
 
     ```
@@ -39,6 +38,10 @@ There should now be 50 coins in the wallet:
     ```
     [BLOCKCHAIN]
     blockchain_source = regtest 
+    rpchost = localhost
+    rpc_port = 18332
+    rpc_user = bitcoinrpc
+    rpc_password = 123456abcdef
     network = testnet
     bitcoin_cli_cmd = bitcoin-cli
     #only required for regtest simultaneous operation; must not be in range 62602-62611
