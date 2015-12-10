@@ -1,7 +1,5 @@
 # Testing the tumbler using the regtest feature of bitcoin
 
-See [pull request 187](https://github.com/chris-belcher/joinmarket/pull/187).
-
 [This page](https://github.com/chris-belcher/joinmarket/wiki/Testing) describes how to run a simpler test script that tests yield-generator.py and sendpayment.py.
 
 Here is described the steps to run the file `tumbler-test.py` instead, which is a bit more difficult. Also note that these tests may take 5-10 minutes or longer (so they are not included in the default build tests).
@@ -14,6 +12,8 @@ In this I am assuming that you already have a live instance of joinmarket (e.g. 
  Add or modify this line for the wallet notification:
 
     ````
+    rpcuser = bitcoinrpc
+    rpcpassword = 123456abcdef
     walletnotify=/home/joinmarketeer/wnb.sh %s
     ````
 
@@ -30,6 +30,8 @@ In this I am assuming that you already have a live instance of joinmarket (e.g. 
 
 2. Edit blockchaininterface.py:
 
+(Dec 2015 note, this ought not to be necessary any more).
+
  At the end of do_HEAD() function in NotifyRequestHeader, comment out or remove these two lines:
 
     ```
@@ -41,7 +43,7 @@ os.system('curl -sI --connect-timeout 1 http://localhost:' +
     
 3. Start a regtest instance of Bitcoin:
 
- If necessary, shut down any existing regtest instance with `bitcoin-cli -regtest stop` and (highly advised, but be careful!) remove the current regtest blockchain: `rm -rf ~/.bitcoin/regtest` (again, **be careful** !!)
+ If necessary, shut down any existing regtest instance with `bitcoin-cli -regtest -rpcpassword=123456abcdef stop` and (highly advised, but be careful!) remove the current regtest blockchain: `rm -rf ~/.bitcoin/regtest` (again, **be careful** !!)
 
  Then start the regtest chain afresh:
 
@@ -51,25 +53,25 @@ os.system('curl -sI --connect-timeout 1 http://localhost:' +
 4. Generate enough blocks to start:
 
     ```
-    /path/to/bitcoin/bitcoin-cli -regtest setgenerate true 103
+    /path/to/bitcoin/bitcoin-cli -regtest -rpcpassword=123456abcdef generate 101
     ```
     
- This is explained in the Bitcoin Developer Guide; note the syntax is slightly different if you're running 0.10.2 or higher of Bitcoin:
+ This is explained in the Bitcoin Developer Guide.
+
+ There should now be 50 coins in the wallet:
 
     ```
-    /path/to/bitcoin/bitcoin-cli -regtest generate 103
-    ```
-
- There should now be 150 coins in the wallet:
-
-    ```
-    /path/to/bitcoin/bitcoin-cli -regtest getbalance
+    /path/to/bitcoin/bitcoin-cli -regtest -rpcpassword=123456abdcef getbalance
     ```
 5. (Note that this step is exactly as for the `regtest.py` script. Edit `joinmarket.cfg`. There are several edits to make; here is a sample (I have stripped comments):
 
     ```
     [BLOCKCHAIN]
     blockchain_source = regtest 
+    rpc_host = localhost
+    rpc_port = 18332
+    rpc_user = bitcoinrpc
+    rpc_password = 123456abcdef
     network = testnet
     bitcoin_cli_cmd = bitcoin-cli
     #only required for regtest simultaneous operation; must not be in range 62602-62611
@@ -108,4 +110,7 @@ Monitor the IRC channel `#joinmarket-myname-test` or similar to see the bots run
 In case of errors, the bot logs in `joinmarket/logs` may be very useful debugging information (as this is not seen on the terminal).
 
 ## Improving and adding tests
+
+(Edit Dec 2015: the numbers here are slightly changed; the test is now a little richer, with more coins in the wallets and more random. You can change the settings in the flags to the call to tumbler.py).
+
 The initial version only has a test run in a specific configuration: 6 yield generators and one tumbler. Average 4 maker bots per join transaction, mixes from depths 0 through 4, and some other basic settings. Read ``tumbler.py --h`` for details on all the options, and feel free to add extra tests of various configurations.
