@@ -38,7 +38,7 @@ There should now be 50 coins in the wallet:
     ```
     [BLOCKCHAIN]
     blockchain_source = regtest 
-    rpchost = localhost
+    rpc_host = localhost
     rpc_port = 18332
     rpc_user = bitcoinrpc
     rpc_password = 123456abcdef
