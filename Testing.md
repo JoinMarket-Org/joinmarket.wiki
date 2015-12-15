@@ -50,7 +50,7 @@ For tests, we use a locally hosted IRC server (it's ultra lightweight) running o
 
 If you have an IRC client like Xchat you can sanity check that the server is up by connecting there. There are no services running, but you can create channels and try typing messages. Also useful to go to #joinmarket-pit-test so you can watch the tests running.
 
-## Running
+## Running regtest
 This is very simple; simply run the script, from within the `test/` directory:
     ```
     python regtest.py
@@ -65,5 +65,27 @@ As mentioned, you can monitor the IRC channel `#joinmarket-pit-test` on IRC host
 
 In case of errors, the bot logs in `joinmarket/logs` may be very useful debugging information (as this is not seen on the terminal).
 
+##Cleaning up for restart
+If you want to run `regtest.py` again, there isn't anything that needs to be cleaned up before doing so. However, for tidiness' sake, you may want to `cd ../logs;rm *.log` to remove old unwanted log files.
+
+If you are doing a lot of tests, your regtest blockchain might get a bit crowded; generally this needn't be a problem, although I have occasionally seen delays. At least periodically, you'll want to restart your regtest blockchain:
+
+    ```
+    /path/to/bitcoin/bitcoin-cli -regtest -rpcpassword=123456abcdef stop
+    rm -rf /home/joinmarketeer/.bitcoin/regtest #Be EXTREMELY careful!!
+    /path/to/bitcoin/bitcoind -regtest -daemon -conf=/home/joinmarketeer/bitcoin.conf
+    #best to wait a bit
+    /path/to/bitcoin/bitcoin-cli -regtest -rpcpassword=123456abcdef generate 101
+    ```
+
+, with the details varying a bit according to your circumstances.
+
+If you need to restart miniircd, just kill the process and restart the server with the same command as above.
+
+## Wallet tests
+There is currently a `wallet-test.py` script under `joinmarket/test`. It is currently very primitive, only testing password creation/acceptance and seed creation/acceptance. We need a lot more meaningful test functions here. It can be run without any of the above preparations, as it does not use (currently) a blockchain or IRC. Just do `python wallet-test.py`. 
+
+Note that this makes use of the `pexpect` Python module to simulate interactive input on the command line.
+
 ## Improving and adding tests
-The initial version only has a couple of 2 party and 3 party joins. It will be fairly easy to create different scenarios and add new test classes that inherit from python's `unittest.TestCase` class. Notice that `jm_single().bc_interface` is now an instance of `RegtestBitcoinCoreInterface`, which has two special methods `tick_forward_chain`, which instantly creates a new block (and assigns 50 coins to the main wallet), and `grab_coins` which allows you to send coins to any address.
+The current `regtest.py` only has a couple of 2 party and 3 party joins. It will be fairly easy to create different scenarios and add new test classes that inherit from python's `unittest.TestCase` class. Notice that `jm_single().bc_interface` is now an instance of `RegtestBitcoinCoreInterface`, which has two special methods `tick_forward_chain`, which instantly creates a new block (and assigns 50 coins to the main wallet), and `grab_coins` which allows you to send coins to any address.
