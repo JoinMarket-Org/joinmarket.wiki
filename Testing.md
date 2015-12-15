@@ -1,6 +1,6 @@
 # Testing using the Regtest feature of bitcoin
 
-The script `regtest.py` in the main joinmarket directory is designed to run automated tests on a simulation of a joinmarket pit. The idea is to use the -regtest flag to bitcoind/bitcoin-cli to set up a local Bitcoin blockchain, populate it with some coins, then create yield generator, sendpayment and other bots which connect to a testing IRC channel and carry out trades with these test coins.
+The script `regtest.py` in the `joinmarket/test` directory is designed to run automated tests on a simulation of a joinmarket pit. The idea is to use the -regtest flag to bitcoind/bitcoin-cli to set up a local Bitcoin blockchain, populate it with some coins, then create yield generator, sendpayment and other bots which connect to a testing IRC channel and carry out trades with these test coins.
 
 ## Configuration before running
 In this I am assuming that you already have a live instance of joinmarket (e.g. a yield generator) running against a Bitcoin Core instance on your machine; if you don't, then some of these steps may be skipped or simplified.
@@ -26,47 +26,37 @@ In this I am assuming that you already have a live instance of joinmarket (e.g. 
     ```
     /path/to/bitcoin/bitcoin-cli -regtest -rpcpassword=123456abcdef generate 101
     ```    
-This is explained in the Bitcoin Developer Guide.
-
-There should now be 50 coins in the wallet:
+ This is explained in the Bitcoin Developer Guide.
+ 
+ There should now be 50 coins in the wallet:
+    ```
+    /path/to/bitcoin/bitcoin-cli -regtest -rpcpassword=123456abcdef getbalance
+    ```
+4. Change (or create) your joinmarket.cfg file to the one in the test folder (carry this out in the root joinmarket/ folder):
 
     ```
-    /path/to/bitcoin/bitcoin-cli -regtest getbalance
-    ```
-4. Edit `joinmarket.cfg`. There are several edits to make; here is a sample (I have stripped comments):
+    mv test/regtest_joinmarket.cfg joinmarket.cfg
+    ```  
+Some notes on this config file: first, the network is 'testnet', *not* 'regtest', because regtest uses testnet style bitcoin addresses. The blockchain interface *must* be 'regtest', else you might end up confusing your live joinmarket instance (if you have one). The 'notify_port' option is an extra one for regtest-ing. It must be set to **the same port that you specified in the walletnotify** in the bitcoin.conf above (see those notes about allowable values).
+
+## Setting up local IRC
+For tests, we use a locally hosted IRC server (it's ultra lightweight) running on port 6667/6697, a fork of [miniircd](https://github.com/jrosdahl/miniircd.git). Clone the fork, and start the IRC server:
 
     ```
-    [BLOCKCHAIN]
-    blockchain_source = regtest 
-    rpc_host = localhost
-    rpc_port = 18332
-    rpc_user = bitcoinrpc
-    rpc_password = 123456abcdef
-    network = testnet
-    bitcoin_cli_cmd = bitcoin-cli
-    #only required for regtest simultaneous operation; must not be in range 62602-62611
-    notify_port = 62612
-
-    [MESSAGING]
-    host = chat.freenode.net 
-    channel = joinmarket-myname
-    port = 6697
-    usessl = true
-    socks5 = false
-    socks5_host = localhost
-    socks5_port = 9150
+    git clone https://github.com/Joinmarket-org/miniircd.git
+    cd miniircd
+    ./miniircd --daemon --motd=/full/path/to/miniircd/testmotd
     ```
-Notes: first, the network is 'testnet', *not* 'regtest', because regtest uses testnet style bitcoin addresses. The blockchain interface *must* be 'regtest', else you might end up confusing your live joinmarket instance (if you have one).
 
-The 'notify_port' option is an extra one for regtest-ing. It must be set to **the same port that you specified in the walletnotify** in the bitcoin.conf above (see those notes about allowable values).
-
-The IRC server, port and channel name are your choice; needless to say you must change it from the live joinmarket pit! I recommend freenode rather than cyberguerrilla as the latter is very strict about concurrent connections, but there is nothing to stop you using a different IRC server. For channel name, I recommend a convention like `#joinmarket-myname` to avoid conflicts between different testers, but **NOTE** that the *actual* channel name will be in that case `#joinmarket-myname-test` (joinmarket appends -test to a channel name for the test network).
+If you have an IRC client like Xchat you can sanity check that the server is up by connecting there. There are no services running, but you can create channels and try typing messages. Also useful to go to #joinmarket-pit-test so you can watch the tests running.
 
 ## Running
-This is very simple; simply run the script:
-   python regtest.py
+This is very simple; simply run the script, from within the `test/` directory:
+    ```
+    python regtest.py
+    ```
 
-Monitor the IRC channel `#joinmarket-myname-test` or similar to see the bots running. There is also some feedback on the command line. A successful test run will output something like this at the end:
+As mentioned, you can monitor the IRC channel `#joinmarket-pit-test` on IRC host localhost:6667 to see the bots running. There is also some feedback on the command line. A successful test run will output something like this at the end:
 
     ----------------------------------------------------------------------
     Ran 2 tests in 216.593s
@@ -76,4 +66,4 @@ Monitor the IRC channel `#joinmarket-myname-test` or similar to see the bots run
 In case of errors, the bot logs in `joinmarket/logs` may be very useful debugging information (as this is not seen on the terminal).
 
 ## Improving and adding tests
-The initial version only has a couple of 2 party and 3 party joins. It will be fairly easy to create different scenarios and add new test classes that inherit from python's `unittest.TestCase` class. Notice that `common.bc_interface` is now an instance of `RegtestBitcoinCoreInterface`, which has two special methods `tick_forward_chain`, which instantly creates a new block (and assigns 50 coins to the main wallet), and `grab_coins` which allows you to send coins to any address.
+The initial version only has a couple of 2 party and 3 party joins. It will be fairly easy to create different scenarios and add new test classes that inherit from python's `unittest.TestCase` class. Notice that `jm_single().bc_interface` is now an instance of `RegtestBitcoinCoreInterface`, which has two special methods `tick_forward_chain`, which instantly creates a new block (and assigns 50 coins to the main wallet), and `grab_coins` which allows you to send coins to any address.
