@@ -24,6 +24,8 @@ This refers to a new shell script wnb.sh (give it any name you like) which you w
     ```
 Also, don't forget to make the script executable: `chmod 755 /home/joinmarketeer/wnb.sh`
 
+It is useful to go in the logs directory and `tail -f *` to see the progress.
+
 ## Running
 Change directory into the `joinmarket/test` directory. Run the script:
 
