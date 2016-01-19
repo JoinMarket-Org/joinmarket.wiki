@@ -25,31 +25,31 @@ Run wallet-tool.py with the 'generate' method. Write down the 12 word seed on pa
 
 <a name="funding" />
 ## Funding Wallet and Displaying Balance
-Run wallet-tool.py with the name of your wallet file as first argument. Bitcoins should be sent to empty receive addresses. Empty change addresses are hidden by default. Using 'displayall' as the second argument will show all addresses in wallet, including empty used ones.
+Run wallet-tool.py with the name of your wallet file as first argument. Bitcoins should be sent to empty external addresses (sometimes known as receive addresses.) Empty internal addresses (also known as change addresses) are hidden by default. Using 'displayall' as the second argument will show all addresses in wallet, including empty used ones.
 
 	$ python wallet-tool.py wallet.json
 	Enter wallet decryption passphrase: 
 	[2015/04/23 02:04:13] downloading wallet history
 	[2015/04/23 02:04:26] blockr sync_unspent took 2.70895719528sec
 	mixing depth 0 m/0/0/
-	 receive addresses m/0/0/0/
+	 external addresses m/0/0/0/
 	  m/0/0/0/000 1JPFmg1RSa2gtzcsow9fBjwdvWPsxcP3eX  new 0.00000000 btc 
 	  m/0/0/0/001 1AaCpeMit59ExfSvP3M3bTnMkhXgecSPeY  new 0.00000000 btc 
 	  m/0/0/0/002 1NmDrVbtk6kfAYbBVo7Miv8eCYHHefZkjs  new 0.00000000 btc 
 	  m/0/0/0/003 1NKitLXm7FdgbHuENvFXRCxVH32N5XXMQ5  new 0.00000000 btc 
 	  m/0/0/0/004 1EwkvF8SrHLh17LKCNQ9w4u4HY2akuzhx3  new 0.00000000 btc 
 	  m/0/0/0/005 1HkHyB8DbZBNvZYwyAutgedaBSsrNUDt7G  new 0.00000000 btc 
-	 change addresses m/0/0/1/
+	 internal addresses m/0/0/1/
 	for mixdepth=0 balance=0.00000000btc
 	mixing depth 1 m/0/1/
-	 receive addresses m/0/1/0/
+	 external addresses m/0/1/0/
 	  m/0/1/0/000 1LQw8K7V2KQePFVscLKiiH1NU2v6KzwdhW  new 0.00000000 btc 
 	  m/0/1/0/001 1EcZ7w1EEb1UK1qWYT6FMLsbRoizFCfAZ7  new 0.00000000 btc 
 	  m/0/1/0/002 1CV7L2b23sEYNhnu35MP9gbzPAD3j3ofgc  new 0.00000000 btc 
 	  m/0/1/0/003 1DMYRugQNJZRQPcAPAYBcE1p9u15VFTkD9  new 0.00000000 btc 
 	  m/0/1/0/004 1CCnPgGhecXmFz8DrB3Wew9kHT1En53Lq   new 0.00000000 btc 
 	  m/0/1/0/005 1LuwwyEv86BV4miaKVScsFxE4rrKngVt8F  new 0.00000000 btc 
-	 change addresses m/0/1/1/
+	 internal addresses m/0/1/1/
 	for mixdepth=1 balance=0.00000000btc
 	$
 
@@ -84,24 +84,24 @@ In the event of bitcoins stuck in the wallet use the -p command line flag to pri
 	[2015/04/23 02:02:22] downloading wallet history
 	[2015/04/23 02:02:34] blockr sync_unspent took 2.29012322426sec
 	mixing depth 0 m/0/0/
-	 receive addresses m/0/0/0/
+	 external addresses m/0/0/0/
 	  m/0/0/0/000 1JPFmg1RSa2gtzcsow9fBjwdvWPsxcP3eX  new 0.00000000 btc Ky1bG7ba51yUE8rfvTTTUyZr1z4aKJEdfAbUo5iDLoTQK8HSJZNR
 	  m/0/0/0/001 1AaCpeMit59ExfSvP3M3bTnMkhXgecSPeY  new 0.00000000 btc L3eKPoMrHbfK96Lp3jZNJgxzUyqceJ4JwD9dZ8hqLSxp2hrHwnCb
 	  m/0/0/0/002 1NmDrVbtk6kfAYbBVo7Miv8eCYHHefZkjs  new 0.00000000 btc KyUZem3yazQT1hw4tVPP3Z6HG2QJh2hStkYQwpT33PzmhcQFPFPg
 	  m/0/0/0/003 1NKitLXm7FdgbHuENvFXRCxVH32N5XXMQ5  new 0.00000000 btc L3wPhBrxMFZraqBsRqt54uijDDvTtqejgSHJfQqD7pyDbZcq7HGv
 	  m/0/0/0/004 1EwkvF8SrHLh17LKCNQ9w4u4HY2akuzhx3  new 0.00000000 btc Kx95MLcfSgEG3jdXZRS9uTF7aVXMGtGoVF26s4p8g6rMNPrAx5ok
 	  m/0/0/0/005 1HkHyB8DbZBNvZYwyAutgedaBSsrNUDt7G  new 0.00000000 btc L1QezwwFenmEG3kxmrVBBywdNWHVee3PcFqC27CJb1F4ZvaotQcT
-	 change addresses m/0/0/1/
+	 internal addresses m/0/0/1/
 	for mixdepth=0 balance=0.00000000btc
 	mixing depth 1 m/0/1/
-	 receive addresses m/0/1/0/
+	 external addresses m/0/1/0/
 	  m/0/1/0/000 1LQw8K7V2KQePFVscLKiiH1NU2v6KzwdhW  new 0.00000000 btc KyH8CqoqeAthf9HUxGdGQfrkZJoTtneMwbbrYqfiAn5fwSqfkXSz
 	  m/0/1/0/001 1EcZ7w1EEb1UK1qWYT6FMLsbRoizFCfAZ7  new 0.00000000 btc KyZY1p2MHWjVFxk2uePtbaUi64tWDA43AjjRskCMW49bgKypELjG
 	  m/0/1/0/002 1CV7L2b23sEYNhnu35MP9gbzPAD3j3ofgc  new 0.00000000 btc L1pgR97neuXewxhtU58XyWBdByeg6cNPqLjWcwAdKT612GDoCTTC
 	  m/0/1/0/003 1DMYRugQNJZRQPcAPAYBcE1p9u15VFTkD9  new 0.00000000 btc L2ePgHdi5gw31djaLusnWesdMtFoLuJr4ag1sHXc6X9meCZT9ycc
 	  m/0/1/0/004 1CCnPgGhecXmFz8DrB3Wew9kHT1En53Lq   new 0.00000000 btc KyppEz25HyegaAycjwrbUJ4F2B2Cic2BL5GYDtiSrwGqTXoyyrmJ
 	  m/0/1/0/005 1LuwwyEv86BV4miaKVScsFxE4rrKngVt8F  new 0.00000000 btc L4ecJDUNcK8jv7NNynKUbv6XeCbCWkG78LAvLxv6mVcnGmLdCn1X
-	 change addresses m/0/1/1/
+	 internal addresses m/0/1/1/
 	for mixdepth=1 balance=0.00000000btc
 	$
 
@@ -118,8 +118,8 @@ An example of the different identities being used is to not leak a lower limit o
     m - generated from seed
     m/0 - joinmarket root
     m/0/n - nth mixing depth
-    m/0/n/0/k - kth receive address, for mixing depth n
-    m/0/n/1/k - kth change address, for mixing depth n
+    m/0/n/0/k - kth external address, for mixing depth n
+    m/0/n/1/k - kth internal address, for mixing depth n
 
 <a name="gaplimit" />
 ## What is the Gap Limit?
