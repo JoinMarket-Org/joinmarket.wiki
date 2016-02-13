@@ -22,7 +22,7 @@ Exit the Python console by pressing Ctrl+C
 
     python joinmarket\enc_wrapper.py 
 
-and get a success message.
+ and get a success message.
  
 8. Finally it should work! You can try running the scripts `wallet-tool.py` and `yield-generator.py` and `send-payment.py`. Each has a help message to explain the syntax.
 
