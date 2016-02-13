@@ -27,3 +27,12 @@ and get a success message.
 8. Finally it should work! You can try running the scripts `wallet-tool.py` and `yield-generator.py` and `send-payment.py`. Each has a help message to explain the syntax.
 
 In case the Python installer won't add its paths to the environment variable PATH it could be done manually via Control Panel -> System -> Advanced Settings -> Environment Variables. Go to the  PATH  variable and add: `;C:\Python27;C:\Python27\Scripts` to the end of the string (don't forget the semi-colon).
+
+## If you are using bitcoinqt or bitcoind and yield-generator
+
+You will need to download curl from https://curl.haxx.se/download.html.
+Once installed, configure the PATH as it was done just before so the directory containing cURL is in the list.
+Then try to run cURL. (You need to create a new command line prompt for the change to the PATH variable be effective)
+If you have an error which tell you a dll is missing then download and install the VC++ Redistributable for Visual Studio 2015 on https://www.microsoft.com/en-us/download/details.aspx?id=48145 for the corresponding cURL process architecture you downloaded. (x86 or x64)
+
+
