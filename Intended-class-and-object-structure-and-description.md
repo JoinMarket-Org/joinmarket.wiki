@@ -1,5 +1,7 @@
 The names of classes may change, their intended use probably wont.
 
+Note: there is considerable expansion on this in the [docs repo](https://github.com/Joinmarket-Org/JoinMarketDocs). See the high level design document.
+
 * Wallet. Handles the internal HD wallet. Contains methods for generating new addresses and querying data from the blockchain.
 
 * BlockchainInterface. Abstract class for interacting with the blockchain.
