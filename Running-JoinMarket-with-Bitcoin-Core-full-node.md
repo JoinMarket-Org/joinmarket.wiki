@@ -4,7 +4,7 @@ JoinMarket can use different methods to interface with the bitcoin network and t
 
 The default method is to query the blockr.io blockchain explorer web API. There are a few disadvantages to this:
 
-+ Privacy is degraded because a single company knows which addresses are yours and which transactions you broadcast. Blockr.io is owned by [Coinbase.com](http://btc.blockr.io/img/blockr_coinbase.jpg) which is bound by law to collect information. They may also to sell it to advertisers. Historically they have attempted to censor bitcoin user's transactions.
++ Privacy is degraded because a single company knows which addresses are yours and which transactions you broadcast. They are able to unmix all your coinjoins. Blockr.io is owned by [Coinbase.com](http://btc.blockr.io/img/blockr_coinbase.jpg) which is bound by law to collect information. They may also to sell it to advertisers. Historically they have attempted to censor bitcoin user's transactions.
 + Resources are wasted and speed reduced by constantly [polling](https://en.wikipedia.org/wiki/Polling_%28computer_science%29) the website.
 + Response time is slower as you will not be notified of new blocks immediately.
 + You are not able to hear bitcoin network [alerts](https://en.bitcoin.it/wiki/Alerts)
