@@ -1,91 +1,88 @@
-# Testing using the Regtest feature of bitcoin
+NB: this is completely re-written from earlier versions to account for pytest inclusion. Testing has become much simpler to carry out and has much broader coverage, although it still needs a lot more work.
 
-The script `regtest.py` in the `joinmarket/test` directory is designed to run automated tests on a simulation of a joinmarket pit. The idea is to use the -regtest flag to bitcoind/bitcoin-cli to set up a local Bitcoin blockchain, populate it with some coins, then create yield generator, sendpayment and other bots which connect to a testing IRC channel and carry out trades with these test coins.
+###What's needed before starting:
 
-## Configuration before running
-In this I am assuming that you already have a live instance of joinmarket (e.g. a yield generator) running against a Bitcoin Core instance on your machine; if you don't, then some of these steps may be skipped or simplified.
+Pretty much just one thing: an installation of Bitcoin Core (it doesn't have to be running or synchronized, as we only use regtest mode here).
 
-1. Create a new `bitcoin.conf` file in any arbitrary directory, e.g. `/home/joinmarketeer/bitcoin.conf`
+###Running tests
 
- Then add or modify these lines for the wallet notification and for rpc access:
-    ````
-    rpcuser=bitcoinrpc
-    rpcpassword=123456abcdef
-    walletnotify=curl -sI --connect-timeout 1 http://localhost:62612/walletnotify?%s
-    alertnotify=curl -sI --connect-timeout 1 http://localhost:62612/alertnotify?%s
-    ````
- No other modifications should be needed. This probably means changing **only** the port number from 62602 to 62612. You can choose any (unused) port not in the range 62602-62611 as this is the range reserved for use by the live joinmarket system.
-    
-2. Start a regtest instance of Bitcoin:
+The command given in the main README runs a full test suite:
 
-    ```
-    /path/to/bitcoin/bitcoind -regtest -daemon -conf=/home/joinmarketeer/bitcoin.conf
-    ```    
-3. Generate enough blocks to start:
+    PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --btcroot=/path/to/bitcoin/bin/ --btcconf=/path/to/bitcoin.conf --btcpwd=123456abcdef
 
-    ```
-    /path/to/bitcoin/bitcoin-cli -regtest -rpcpassword=123456abcdef generate 101
-    ```    
- This is explained in the Bitcoin Developer Guide.
- 
- There should now be 50 coins in the wallet:
-    ```
-    /path/to/bitcoin/bitcoin-cli -regtest -rpcpassword=123456abcdef getbalance
-    ```
-4. Change (or create) your joinmarket.cfg file to the one in the test folder (carry this out in the root joinmarket/ folder):
+This (or similar) will show the coverage after the run:
 
-    ```
-    mv test/regtest_joinmarket.cfg joinmarket.cfg
-    ```  
-Some notes on this config file: first, the network is 'testnet', *not* 'regtest', because regtest uses testnet style bitcoin addresses. The blockchain interface *must* be 'regtest', else you might end up confusing your live joinmarket instance (if you have one). The 'notify_port' option is an extra one for regtest-ing. It must be set to **the same port that you specified in the walletnotify** in the bitcoin.conf above (see those notes about allowable values).
+    open htmlcov/index.html
 
-## Setting up local IRC
-For tests, we use a locally hosted IRC server (it's ultra lightweight) running on port 6667/6697, a fork of [miniircd](https://github.com/jrosdahl/miniircd.git). Clone the fork, and start the IRC server:
+The tests are based on two key tools: miniircd and Bitcoin regtest. The former is an ultra-lightweight IRC server which is run locally. The latter is Bitcoin's feature to allow testing end-to-end bitcoin transactions and blockchain access again, locally on your own machine, with control over block mining. The current list of tests covers:
 
-    ```
-    git clone https://github.com/Joinmarket-org/miniircd.git
-    cd miniircd
-    ./miniircd --daemon --motd=/full/path/to/miniircd/testmotd
-    ```
+* test_enc_wrapper.py - the libnacl e2e encryption for messages
+* test_bip32.py - the BIP 32 HD wallet key manipulation library
+* test_addresses.py - testing Bitcoin address handling
+* test_regtest.py - an end to end test of sendpayment with yield generators running in the background
+* test_mnemonic.py - testing the old electrum 12 word mnemonic seed generation used in joinmarket
+* test_keys.py
+* test_wallets.py - testing wallet passwords and recovery
+* test_tx_serialize.py - testing bitcoin transaction serialization and deserialization
+* test_keys.py - tests handling of WIF private keys
 
-If you have an IRC client like Xchat you can sanity check that the server is up by connecting there. There are no services running, but you can create channels and try typing messages. Also useful to go to #joinmarket-pit-test so you can watch the tests running.
+* conftest.py - special pytest file used for test setup (in particular, startup/shutdown of bitcoin regtest blockchain and miniircd IRC server)
 
-## Running regtest
-This is very simple; simply run the script, from within the `test/` directory:
-    ```
-    python regtest.py
-    ```
+###Some features of pytest used:
 
-As mentioned, you can monitor the IRC channel `#joinmarket-pit-test` on IRC host localhost:6667 to see the bots running. There is also some feedback on the command line. A successful test run will output something like this at the end:
+The build test in `travis.yml` is basically the command listed above, so according to `pytest` rules it picks up all the test_* modules in the test directory.
 
-    ----------------------------------------------------------------------
-    Ran 2 tests in 216.593s
-    
-    OK
+pytest fixtures can be used for setup/teardown of individual test modules, as opposed to the global setup in `conftest.py`. Mainly this is calling things like `load_program_config`.
 
-In case of errors, the bot logs in `joinmarket/logs` may be very useful debugging information (as this is not seen on the terminal).
+Another very useful feature is test parametrization. For example, from `test_regtest.py`:
 
-##Cleaning up for restart
-If you want to run `regtest.py` again, there isn't anything that needs to be cleaned up before doing so. However, for tidiness' sake, you may want to `cd ../logs;rm *.log` to remove old unwanted log files.
+    @pytest.mark.parametrize(
+    "num_ygs, wallet_structures, mean_amt, mixdepth, sending_amt",
+    [
+        # basic 1sp 2yg
+        (2, [[1, 0, 0, 0, 0]] * 3, 10, 0, 100000000),
+        # 1sp 4yg, 2 mixdepths
+        (4, [[1, 2, 0, 0, 0]] * 5, 4, 1, 1234500),
+        # 1sp 3yg, 2 mixdepths, sweep from depth1
+        (3, [[1, 3, 0, 0, 0]] * 4, 4, 1, 0),
+    ])
 
-If you are doing a lot of tests, your regtest blockchain might get a bit crowded; generally this needn't be a problem, although I have occasionally seen delays. At least periodically, you'll want to restart your regtest blockchain:
+Each tuple in the list is the set of arguments to re-run the test function against. So here we are trying the sendpayment in a few different modes. We can add tons more, but have to consider how long it takes.
 
-    ```
-    /path/to/bitcoin/bitcoin-cli -regtest -rpcpassword=123456abcdef stop
-    rm -rf /home/joinmarketeer/.bitcoin/regtest #Be EXTREMELY careful!!
-    /path/to/bitcoin/bitcoind -regtest -daemon -conf=/home/joinmarketeer/bitcoin.conf
-    #best to wait a bit
-    /path/to/bitcoin/bitcoin-cli -regtest -rpcpassword=123456abcdef generate 101
-    ```
+###Test scripts not included in the build test:
 
-, with the details varying a bit according to your circumstances.
+`test_tumbler.py` has been written but is not currently included in the repo, but I will add it in a branch somewhere. Even the simplest semi-realistic tumbler test takes 5 minutes+ to complete so is probably not practical as part of a build test, hence *not* added to the travis build.
 
-If you need to restart miniircd, just kill the process and restart the server with the same command as above.
+###Tests being worked on or still needed:
 
-## Wallet tests
-There is currently a `wallet-test.py` script under `joinmarket/test`. It is currently very primitive, only testing password creation/acceptance and seed creation/acceptance. We need a lot more meaningful test functions here. It can be run without any of the above preparations, as it does not use (currently) a blockchain or IRC. Just do `python wallet-test.py`. 
+One area badly needing more tests is the `BlockchainInterface` implementations. These are especially tricky as they can't be done against a Bitcoin regtest instance. I currently have a `test_blockr.py` which is covering some features against the testnet version. Finding more sophisticated tests that don't require "real" blockchain access is an open question.
 
-Note that this makes use of the `pexpect` Python module to simulate interactive input on the command line.
+We need more thorough testing of IRC functioning, including PING.
 
-## Improving and adding tests
-The current `regtest.py` only has a couple of 2 party and 3 party joins. It will be fairly easy to create different scenarios and add new test classes that inherit from python's `unittest.TestCase` class. Notice that `jm_single().bc_interface` is now an instance of `RegtestBitcoinCoreInterface`, which has two special methods `tick_forward_chain`, which instantly creates a new block (and assigns 50 coins to the main wallet), and `grab_coins` which allows you to send coins to any address.
+We need more testing of the Joinmarket messaging protocol (e.g. feeding garbage messages to bots).
+
+The Bitcoin code is a tricky point, as we are currently transitioning to full libsecp256k1, however a lot of basic tests have been written.
+
+###Clean up.
+
+If you are doing a lot of tests, your regtest blockchain gets a bit crowded; generally this needn't be a problem, although I have occasionally seen delays and glitches. At least periodically, you'll want to wipe your regtest blockchain:
+
+    rm -rf /home/joinmarketeer/.bitcoin/regtest
+
+Needless to say, be very careful doing this.
+
+###Some useful/not obvious things for test writers
+
+The file `test/commontest.py` contains helper functions, at the moment the only important one is `make_wallets`, which is a convenient way to populate a set of wallets in regtest mode with coins at various mixdepths. See the documentation of the function for details.
+
+A very unobvious point, related to pytest: pytest **does** provide coverage of subprocesses. This is very useful in our case, because bots like `sendpayment` and `yieldgenerator` work on listening loops, so cannot run in the same path of execution. We start up one bot in the main process and other bots with Python's `subprocess` module; but, when shutdown is needed, it must be done "gracefully", otherwise pytest's coverage post-processing won't be able to operate. See these lines in `test_regtest.py`:
+
+    finally:
+        if any(yigen_procs):
+            for ygp in yigen_procs:
+                #NB *GENTLE* shutdown is essential for
+                #test coverage reporting!
+                ygp.send_signal(signal.SIGINT)
+                ygp.wait()
+
+
