@@ -1,6 +1,14 @@
 JoinMarket - installation on Windows.
 ====================================
 
+******
+A quick note on libsecp256k1, will expand/correct this once a new release is out:
+
+You can *hopefully* install the libsecp256k1 on Windows, as long as you have Python and pip (see below) with `pip install secp256k1-transient` - note the "transient", this is different from the binding for Linux/OSX.
+
+If you do, joinmarket should pick it up and won't print a warning message about libsecp256k1.
+******
+
 This guide describes how to install JoinMarket and its dependencies (python, libsodium) on Windows.
 
 Some or all of this may or may not work for other versions of Windows however it has been confirmed working on Windows 10 Insider Preview. It is not claimed to be in any way comprehensive. Verification of downloads are your own responsibility.
