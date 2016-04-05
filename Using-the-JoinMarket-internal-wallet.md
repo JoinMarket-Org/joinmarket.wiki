@@ -6,7 +6,7 @@ For many JoinMarket applications, like the tumbler, yield generator and patient 
 - 3. [Recovering a Wallet from mnemonic](#recover)  
 - 4. [Recovering Private Keys](#privkeys)
 - 5. [Importing External Private Keys](#importprivkeys)
-- 6. [BIP32 wallet structure](#structure)
+- 6. [What is the BIP32 wallet structure](#structure)
 - 7. [What is the Gap Limit](#gaplimit)
 
 <a name="generate" />
@@ -149,7 +149,7 @@ These keys now appear in the wallet in that mixing depth.
 	$
 
 <a name="structure" />
-## BIP32 wallet structure
+## What is the BIP32 wallet structure
 ### The Mixing Depth Concept
 
 The point of JoinMarket is to improve privacy. Merged transaction inputs are damaging to privacy because they provide evidence of common ownership. Each mixing depth is a different identity, coins are never merged in the same transaction across mixing depths, but may be merged within mixing depths. Coins move between mixing depths through coinjoins. A change output stays in the same mixing depth. This prevents the situation where a change output is merged with a coinjoin output in a later transaction, which would render the coinjoin easily unmixable.
