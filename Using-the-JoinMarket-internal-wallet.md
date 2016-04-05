@@ -5,8 +5,9 @@ For many JoinMarket applications, like the tumbler, yield generator and patient 
 - 2. [Funding Wallet and Displaying Balance](#funding)
 - 3. [Recovering a Wallet from mnemonic](#recover)  
 - 4. [Recovering Private Keys](#privkeys)
-- 5. [BIP32 wallet structure](#structure)
-- 6. [What is the Gap Limit](#gaplimit)
+- 5. [Importing External Private Keys](#importprivkeys)
+- 6. [BIP32 wallet structure](#structure)
+- 7. [What is the Gap Limit](#gaplimit)
 
 <a name="generate" />
 ## Creating a Wallet
@@ -105,6 +106,47 @@ In the event of bitcoins stuck in the wallet use the -p command line flag to pri
 	for mixdepth=1 balance=0.00000000btc
 	$
 
+<a name="importprivkeys" />
+## Importing External Private Keys
+
+Individual private keys can be imported into JoinMarket wallets by using the 'importprivkey' method. Multiple private keys are imported by separating them with commas or spaces. Use the '-M' flag to control which mixing depth the private keys are imported into.
+
+Be warned that handling raw private keys like this is dangerous. You should read the warnings and understand the non-intuitive behaviour before using. With [this](https://bitcoin.stackexchange.com/questions/29948/why-doc-says-importing-private-keys-is-so-dangerous) and [this](https://bitcoin.stackexchange.com/questions/18619/why-so-many-warnings-about-importing-private-keys) page.
+
+	$ python wallet-tool.py -M 0 example.json importprivkey
+	2016-04-05 20:45:38,632 [MainThread  ] [DEBUG]  hello joinmarket
+	Enter wallet decryption passphrase: 
+	WARNING: This imported key will not be recoverable with your 12 word mnemonic seed. Make sure you have backups.
+	WARNING: Handling of raw ECDSA bitcoin private keys can lead to non-intuitive behaviour and loss of funds.
+	  Recommended instead is to use the 'sweep' feature of sendpayment.py 
+	Enter private key(s) to import: KzHJDZrSmmwkZKdLNS8L91qGsL9By6b48deaZRExBg4vAiyiBE7V Kxo3mHpUcx6KcLsyGTETh3ZJHEeU73tNCwYM1Yk7MMoTcW4jZ7Mi L3SdjpTu8tGdtht74wwsUX37bqGmr44AoyvZSqvrhTieN2GhbP7e
+	Private key(s) successfully imported
+	$
+
+These keys now appear in the wallet in that mixing depth.
+
+	$ python wallet-tool.py -m 1 -p example.json
+	2016-04-05 21:07:19,671 [MainThread  ] [DEBUG]  hello joinmarket
+	Enter wallet decryption passphrase: 
+	2016-04-05 21:07:21,396 [MainThread  ] [DEBUG]  downloading wallet history
+	2016-04-05 21:07:25,117 [MainThread  ] [DEBUG]  blockr sync_unspent took 1.75068998337sec
+	mixing depth 0 m/0/0/
+	 external addresses m/0/0/0/
+	  m/0/0/0/000 1JPFmg1RSa2gtzcsow9fBjwdvWPsxcP3eX used 0.00000000 btc Ky1bG7ba51yUE8rfvTTTUyZr1z4aKJEdfAbUo5iDLoTQK8HSJZNR
+	  m/0/0/0/001 1AaCpeMit59ExfSvP3M3bTnMkhXgecSPeY  new 0.00000000 btc L3eKPoMrHbfK96Lp3jZNJgxzUyqceJ4JwD9dZ8hqLSxp2hrHwnCb
+	  m/0/0/0/002 1NmDrVbtk6kfAYbBVo7Miv8eCYHHefZkjs  new 0.00000000 btc KyUZem3yazQT1hw4tVPP3Z6HG2QJh2hStkYQwpT33PzmhcQFPFPg
+	  m/0/0/0/003 1NKitLXm7FdgbHuENvFXRCxVH32N5XXMQ5  new 0.00000000 btc L3wPhBrxMFZraqBsRqt54uijDDvTtqejgSHJfQqD7pyDbZcq7HGv
+	  m/0/0/0/004 1EwkvF8SrHLh17LKCNQ9w4u4HY2akuzhx3  new 0.00000000 btc Kx95MLcfSgEG3jdXZRS9uTF7aVXMGtGoVF26s4p8g6rMNPrAx5ok
+	  m/0/0/0/005 1HkHyB8DbZBNvZYwyAutgedaBSsrNUDt7G  new 0.00000000 btc L1QezwwFenmEG3kxmrVBBywdNWHVee3PcFqC27CJb1F4ZvaotQcT
+	  m/0/0/0/006 1126wt4tPVGshr4H81BeNh6MCDJ3oexEJ8  new 0.00000000 btc Kyci24thdfwfLvYFkznPtQyZGxvE37r3VxQYvCxYPBy2WKU3LJui
+	 internal addresses m/0/0/1/
+	 import addresses
+	             19kFHnEXySWKU4M4d7tBMMwrv4VBU9adUf empty 0.00000000 btc KzHJDZrSmmwkZKdLNS8L91qGsL9By6b48deaZRExBg4vAiyiBE7V
+	             1M7wX7oBdYwru7XWLMddZMZRV1uMcqtcJT empty 0.00000000 btc Kxo3mHpUcx6KcLsyGTETh3ZJHEeU73tNCwYM1Yk7MMoTcW4jZ7Mi
+	             1HnhFzdZU43Y375aBFF8zdzTjBHokhuuLK empty 0.00000000 btc L3SdjpTu8tGdtht74wwsUX37bqGmr44AoyvZSqvrhTieN2GhbP7e
+	for mixdepth=0 balance=0.00000000btc
+	total balance = 0.00000000btc
+	$
 
 <a name="structure" />
 ## BIP32 wallet structure
