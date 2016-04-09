@@ -11,6 +11,6 @@ As the risk is very low, the reward will also be low because of competition betw
 - Download the project and look in README.txt for installation instructions
 - [Managing the JoinMarket internal wallet](https://github.com/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet)
 - [Send payments with CoinJoin](https://github.com/chris-belcher/joinmarket/wiki/Sending-payments-with-CoinJoin)
-- [Running a yield generator bot to create an income from held bitcoins](https://github.com/chris-belcher/joinmarket/wiki/Running-a-Yield-Generator)
-- [Using Bitcoin Core for extra speed and privacy. **Highly Recommended!**](https://github.com/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node)
-- [Running the tumbler script, which does repeated coinjoins in an effort to improve privacy](https://github.com/chris-belcher/joinmarket/wiki/Step-by-step-running-the-tumbler)
+- [Run a yield generator bot to create an income from held bitcoins](https://github.com/chris-belcher/joinmarket/wiki/Running-a-Yield-Generator)
+- [Using Bitcoin Core for extra speed, security and privacy. **Highly Recommended!**](https://github.com/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node)
+- [Run the tumbler script, which does repeated coinjoins in an effort to improve privacy](https://github.com/chris-belcher/joinmarket/wiki/Step-by-step-running-the-tumbler)
