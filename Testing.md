@@ -4,6 +4,10 @@ NB: this is completely re-written from earlier versions to account for pytest in
 
 Pretty much just one thing: an installation of Bitcoin Core (it doesn't have to be running or synchronized, as we only use regtest mode here).
 
+You'll need to know the path to your `bitcoind` and `bitcoin-cli` commands (see below), although they will be picked up as default if you miss out the `btcroot` option.
+
+You'll need to do `cp test/regtest_joinmarket.cfg joinmarket.cfg` from the root joinmarket directory. And if necessary, edit the `rpc_password` field in that file, to correspond with what you give for `--btcpwd` in the below (or just use the default given). Then you must also make sure that the same rpcpassword is set in your chosen `bitcoin.conf` file.
+
 ###Running tests
 
 The command given in the main README runs a full test suite (*not* including tumbler - if you remove the "ignore" option it will include this, and take an extra 5-10 minutes):
