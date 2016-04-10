@@ -6,9 +6,9 @@ Pretty much just one thing: an installation of Bitcoin Core (it doesn't have to 
 
 ###Running tests
 
-The command given in the main README runs a full test suite:
+The command given in the main README runs a full test suite (*not* including tumbler - if you remove the "ignore" option it will include this, and take an extra 5-10 minutes):
 
-    PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --btcroot=/path/to/bitcoin/bin/ --btcconf=/path/to/bitcoin.conf --btcpwd=123456abcdef
+    PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --btcroot=/path/to/bitcoin/bin/ --btcconf=/path/to/bitcoin.conf --btcpwd=123456abcdef --ignore test/test_tumbler.py
 
 This (or similar) will show the coverage after the run:
 
@@ -21,9 +21,14 @@ The tests are based on two key tools: miniircd and Bitcoin regtest. The former i
 * test_addresses.py - testing Bitcoin address handling
 * test_regtest.py - an end to end test of sendpayment with yield generators running in the background
 * test_mnemonic.py - testing the old electrum 12 word mnemonic seed generation used in joinmarket
-* test_keys.py
+* test_blockr.py - tests wallet access via the blockr blockchain interface
 * test_wallets.py - testing wallet passwords and recovery
+* test_btc_formatting.py - some tests of data parsing for Bitcoin
+* test_donations.py - testing the special reusable pubkey ("stealth") style payments for tumbler donations
+* test_ecc_signing.py - test ECDSA signatures with RFC6979 against test vectors
+* test_tumbler.py - test of the tumbler bot
 * test_tx_serialize.py - testing bitcoin transaction serialization and deserialization
+* test_tx_creation.py - test correct complete construction of various Bitcoin transactions
 * test_keys.py - tests handling of WIF private keys
 
 * conftest.py - special pytest file used for test setup (in particular, startup/shutdown of bitcoin regtest blockchain and miniircd IRC server)
