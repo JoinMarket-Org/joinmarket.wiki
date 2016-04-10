@@ -66,8 +66,6 @@ We need more thorough testing of IRC functioning, including PING.
 
 We need more testing of the Joinmarket messaging protocol (e.g. feeding garbage messages to bots).
 
-The Bitcoin code is a tricky point, as we are currently transitioning to full libsecp256k1, however a lot of basic tests have been written.
-
 ###Clean up.
 
 If you are doing a lot of tests, your regtest blockchain gets a bit crowded; generally this needn't be a problem, although I have occasionally seen delays and glitches. At least periodically, you'll want to wipe your regtest blockchain:
