@@ -56,11 +56,11 @@ Each tuple in the list is the set of arguments to re-run the test function again
 
 ###Test scripts not included in the build test:
 
-`test_tumbler.py` has been written but is not currently included in the repo, but I will add it in a branch somewhere. Even the simplest semi-realistic tumbler test takes 5 minutes+ to complete so is probably not practical as part of a build test, hence *not* added to the travis build.
+`test_tumbler.py` - even the simplest semi-realistic tumbler test takes 5 minutes+ to complete so is probably not practical as part of a build test, hence *not* added to the travis build.
 
 ###Tests being worked on or still needed:
 
-One area badly needing more tests is the `BlockchainInterface` implementations. These are especially tricky as they can't be done against a Bitcoin regtest instance. I currently have a `test_blockr.py` which is covering some features against the testnet version. Finding more sophisticated tests that don't require "real" blockchain access is an open question.
+One area badly needing more tests is the `BlockchainInterface` implementations. These are especially tricky as they can't be done against a Bitcoin regtest instance. There is currently `test_blockr.py` which is covering some features against the testnet version. Finding more sophisticated tests that don't require "real" blockchain access is an open question.
 
 We need more thorough testing of IRC functioning, including PING.
 
