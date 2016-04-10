@@ -6,7 +6,14 @@ Pretty much just one thing: an installation of Bitcoin Core (it doesn't have to 
 
 You'll need to know the path to your `bitcoind` and `bitcoin-cli` commands (see below), although they will be picked up as default if you miss out the `btcroot` option.
 
-You'll need to do `cp test/regtest_joinmarket.cfg joinmarket.cfg` from the root joinmarket directory. And if necessary, edit the `rpc_password` field in that file, to correspond with what you give for `--btcpwd` in the below (or just use the default given). Then you must also make sure that the same rpcpassword is set in your chosen `bitcoin.conf` file.
+You'll need to do `cp test/regtest_joinmarket.cfg joinmarket.cfg` from the root joinmarket directory. And if necessary, edit the `rpc_password` field in that file, to correspond with what you give for `--btcpwd` in the below (or just use the default given). Then you must also make sure that the same rpcpassword is set in your chosen `bitcoin.conf` file. You'll almost certainly want an independent `bitcoin.conf` kept in a separate location for the tests, in which you only really need to set the `rpcuser` and `rpcpassword` options:
+
+```
+rpcuser=bitcoinrpc
+rpcpassword=123456abcdef
+walletnotify=curl -sI --connect-timeout 0.1 http://localhost:62612/walletnotify?%s
+alertnotify=/usr/bin/wget -q --spider --timeout=0.5 --tries=1 http://localhost:62612/alertnotify?%s
+```
 
 ###Running tests
 
