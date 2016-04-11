@@ -44,6 +44,12 @@ The tests are based on two key tools: miniircd and Bitcoin regtest. The former i
 
 * conftest.py - special pytest file used for test setup (in particular, startup/shutdown of bitcoin regtest blockchain and miniircd IRC server)
 
+###Running tests for the legacy non-libsecp256k1 code
+
+A couple of tests don't support the old version of the code (it's either too much hassle or pointless to adjust them). So use `--ignore` like this to run the test suite in that case:
+
+    PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --btcroot=/path/to/bitcoin/bin/ --btcconf=/path/to/bitcoin.conf --btcpwd=123456abcdef --ignore test/test_tumbler.py --ignore test/test_ecc_signing.py --ignore test/test_tx_creation.py
+
 ###Some features of pytest used:
 
 The build test in `travis.yml` is basically the command listed above, so according to `pytest` rules it picks up all the test_* modules in the test directory.
@@ -73,9 +79,9 @@ Each tuple in the list is the set of arguments to re-run the test function again
 
 One area badly needing more tests is the `BlockchainInterface` implementations. These are especially tricky as they can't be done against a Bitcoin regtest instance. There is currently `test_blockr.py` which is covering some features against the testnet version. Finding more sophisticated tests that don't require "real" blockchain access is an open question.
 
-We need more thorough testing of IRC functioning, including PING.
+We need more thorough testing of IRC functioning (see `test_irc_messaging.py`), although a lot has been done.
 
-We need more testing of the Joinmarket messaging protocol (e.g. feeding garbage messages to bots).
+Related (and more important architecturally), we need more testing of the Joinmarket messaging protocol (e.g. feeding garbage messages to bots). There is some of that in the above mentioned test script.
 
 ###Clean up.
 
