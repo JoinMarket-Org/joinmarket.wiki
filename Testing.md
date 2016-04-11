@@ -25,6 +25,12 @@ This (or similar) will show the coverage after the run:
 
     open htmlcov/index.html
 
+Since a full test suite takes several minutes, you may want to just run individual tests (such as one you write); in that case, just do:
+
+    PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --btcroot=/path/to/bitcoin/bin/ --btcconf=/path/to/bitcoin.conf --btcpwd=123456abcdef test/test_mytest.py
+
+Note the `pytest` convention: test modules should start with test_* and test functions in test modules, likewise.
+
 The tests are based on two key tools: miniircd and Bitcoin regtest. The former is an ultra-lightweight IRC server which is run locally. The latter is Bitcoin's feature to allow testing end-to-end bitcoin transactions and blockchain access again, locally on your own machine, with control over block mining. The current list of tests covers:
 
 * test_enc_wrapper.py - the libnacl e2e encryption for messages
@@ -43,6 +49,8 @@ The tests are based on two key tools: miniircd and Bitcoin regtest. The former i
 * test_keys.py - tests handling of WIF private keys
 
 * conftest.py - special pytest file used for test setup (in particular, startup/shutdown of bitcoin regtest blockchain and miniircd IRC server)
+
+A number of test vectors are stored in *.json files in the test/ directory also.
 
 ###Running tests for the legacy non-libsecp256k1 code
 
