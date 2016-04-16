@@ -82,11 +82,14 @@ With Bitcoin Core running, try using the wallet-tool.py from JoinMarket.
 First time using a new wallet requires several addresses to be imported. JoinMarket will then exit with the following message:
 
     [2015/03/31 21:58:24] importing 80 addresses into account joinmarket-wallet-2734ec
-    now restart bitcoind with -rescan
+    restart Bitcoin Core with -rescan if you're recovering an existing wallet from backup seed
+     otherwise just restart this joinmarket script
 
- Bitcoin Core must be restarted with -rescan option.
+If you're using an entirely new wallet, you can just run the wallet-tool.py command line again.
 
-    $ bitcoind -datadir=/optional/path/to/your/bitcoin/directory -rescan
+If you're recovering an old wallet then Bitcoin Core must be restarted with -rescan option.
+
+    $ bitcoind -rescan
 
 Run wallet-tool.py again to check all is well. It may take two or three rescans if your wallet has many addresses.
 
