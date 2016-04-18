@@ -27,7 +27,7 @@ You will need:
 + Bitcoin Core version 0.10 or above. The import watch-only address feature is required.
 + Fully downloaded and verified blockchain
 + The [json-rpc interface](https://en.bitcoin.it/wiki/API_reference_(JSON-RPC)#JSON-RPC) open (with server=1), with rpcuser/rpcpassword set in bitcoin.conf
-+ [cURL](http://curl.haxx.se/) installed. Found on most platforms (linux, windows, etc). On Windows simply unzip it to joinmarket's lib directory.
++ [cURL](http://curl.haxx.se/) installed. Found on most platforms (linux, windows, etc) and easy to install if not there.
 
 ## Notify Options - Needed so Bitcoin Core can notify JoinMarket of blockchain events
 
