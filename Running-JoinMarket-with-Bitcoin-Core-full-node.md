@@ -97,7 +97,7 @@ Once the standard wallet-tool output is displayed the Bitcoin Core interface is 
 
 ## Tips and Tricks to Running Bitcoin Core
 
-* Bandwidth consumption can be reduced using this guide: https://bitcoin.org/en/full-node#configuration-tuning
+* Bandwidth consumption can be reduced using this guide: https://bitcoin.org/en/full-node#reduce-traffic
 
 * If using Bitcoin Core v0.12 or above, blockchain pruning can be enabled using. Long story short you enable it by adding `prune=550` to `bitcoin.conf`. Read the release notes [here](https://bitcoin.org/en/release/v0.11.0#block-file-pruning) and [here](https://bitcoin.org/en/release/v0.12.0#wallet-pruning) to better understand the idea. Also [this github issue](https://github.com/JoinMarket-Org/joinmarket/issues/431) about using pruning with JoinMarket.
 
