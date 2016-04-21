@@ -5,9 +5,10 @@ For many JoinMarket applications, like the tumbler, yield generator and patient 
 - 2. [Funding Wallet and Displaying Balance](#funding)
 - 3. [Recovering a Wallet from mnemonic](#recover)  
 - 4. [Recovering Private Keys](#privkeys)
-- 5. [Importing External Private Keys](#importprivkeys)
-- 6. [What is the BIP32 wallet structure](#structure)
-- 7. [What is the Gap Limit](#gaplimit)
+- 5. [Wallet History](#history)
+- 6. [Importing External Private Keys](#importprivkeys)
+- 7. [What is the BIP32 wallet structure](#structure)
+- 8. [What is the Gap Limit](#gaplimit)
 
 <a name="generate" />
 ## Creating a Wallet
@@ -105,6 +106,28 @@ In the event of bitcoins stuck in the wallet use the -p command line flag to pri
 	 internal addresses m/0/1/1/
 	for mixdepth=1 balance=0.00000000btc
 	$
+
+<a name="history" />
+## Wallet History
+The wallet transaction history can be displayed. Requires [running with a Bitcoin full node](https://github.com/JoinMarket-Org/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node). Prints a summary for every transaction. If you have numpy/scipy installed it also calculates the effective interest rate you achieved as if your yield-generator was a savings account.
+
+	$ python wallet-tool.py wallet.json history
+
+	 tx# timestamp type amount/btc balance-change/btc balance/btc coinjoin-n total-fees utxo-count mixdepth-from mixdepth-to
+	   0 2016-04-20 21:37 deposit     0.15000000 +0.15000000 0.15000000  # #             1  #  0
+	   1 2016-04-20 22:22 cj internal 0.02115585 +0.00006341 0.15006341  3 #             2  0  1
+	   2 2016-04-20 23:27 cj internal 0.15046475 +0.00021085 0.15027426  4 #             3  0  1
+	   3 2016-04-21 23:45 cj internal 0.01209051 +0.00003159 0.15030585  5 #             4  0  1
+	   4 2016-04-21 00:07 cj internal 0.03120432 +0.00006307 0.15036892  3 #             5  1  2
+	   5 2016-04-21 00:07 cj internal 0.05538475 +0.00017932 0.15054824  4 #             6  1  2
+	     2016-04-21 18:55 best block is 000000000000000005009c707b2427224c784c6224a5c44ee449d93b727739e7
+	continuously compounded equivalent annual interest rate = 0.459494243045 %
+	(as if yield generator was a bank account)
+	$ 
+
+You can create a csv file for opening with spreadsheet software:
+
+	$ python wallet-tool.py --csv wallet.json history > history.csv
 
 <a name="importprivkeys" />
 ## Importing External Private Keys
