@@ -7,7 +7,10 @@ Because of the fee paid, owners of bitcoin will be able to earn an income using 
 
 As the risk is very low, the reward will also be low because of competition between fee-earners. It means that you will be eventually able to do a coinjoin very cheaply. We already see that holders of bitcoin are willing to earn very small amounts per day by lending on the bitfinex exchange, and that contains a substantial risk that bitfinex will go disappear.
 
-## How To Install
+## Packaged Binary
+Downloading and running [Joinmarket-Qt](https://github.com/JoinMarket-Org/JMBinary) is the easiest way to create coinjoins right now.
+
+## How To Install From Source
 - Download the project and look in README.txt for installation instructions
 - [Managing the JoinMarket internal wallet](https://github.com/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet)
 - [Send payments with CoinJoin](https://github.com/chris-belcher/joinmarket/wiki/Sending-payments-with-CoinJoin)
