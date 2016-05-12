@@ -6,20 +6,20 @@ Here is the result of experiments done on a new TAILS 1.7.8 instance.
 
     sudo apt-get upgrade
 
-- required to install packages on a fresh TAILS instance.
+required to install packages on a fresh TAILS instance.
 
     sudo apt-get install build-essential automake libtool pkg-config libffi5 libffi-dev python-dev
 
-- development dependencies required to do the building of the underlying libsecp256k1 dynamic library (and make the Python binding)
+development dependencies required to do the building of the underlying libsecp256k1 dynamic library (and make the Python binding)
 
     torify curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
     sudo torify python get-pip.py
 
-- recommended way to update pip. However something is slightly "off" about the permissions after doing this (see chmod command below). Note that I tried to do this part without sudo and it doesn't work.
+recommended way to update pip. However something is slightly "off" about the permissions after doing this (see chmod command below). Note that I tried to do this part without sudo and it doesn't work.
 
     sudo torify pip install secp256k1
 
-- this part does the actual build and installs the Python binding in `/usr/local/lib/python2.7/dist-packages`. Again, sudo is needed.
+this part does the actual build and installs the Python binding in `/usr/local/lib/python2.7/dist-packages`. Again, sudo is needed.
 
     sudo chmod -R ugo+rX /usr/local/lib/python2.7/dist-packages/
 
