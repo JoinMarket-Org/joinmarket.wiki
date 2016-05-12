@@ -1,1 +1,0 @@
-Out of date/redundant; will probably delete. See the "Testing" page.
