@@ -39,7 +39,7 @@ Exit the Python console with `exit()` or by pressing Ctrl+C
 
  Next, you can either make sure `C:\MinGW\bin` is added to your `PATH` variable, or you can simply copy `libgcc_s_dw2-1.dll` into your local joinmarket folder, as described for libsodium.
 
- Sanity check: start `python` at a command prompt, and type:
+ Sanity check: start `python` at a command prompt (in your joinmarket folder, so the dll gets picked up, if you copied it there), and type:
 
     ```
     >>> import secp256k1
