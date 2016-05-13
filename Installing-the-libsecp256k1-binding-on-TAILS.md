@@ -8,7 +8,7 @@ Latest TAILS is 2.3. Tests have been done on 2.3 and 1.7.8. It's recommended to 
 
 Here is the result of experiments done on a new TAILS 2.3 instance.
 
-    sudo apt-get upgrade
+    sudo apt-get update
 
 required to install packages on a fresh TAILS instance.
 
@@ -30,7 +30,7 @@ After this, `secp256k1` should be available: to check, type `python` (as `amnesi
 
 Here is the result of experiments done on a new TAILS 1.7.8 instance.
 
-    sudo apt-get upgrade
+    sudo apt-get update
 
 required to install packages on a fresh TAILS instance.
 
