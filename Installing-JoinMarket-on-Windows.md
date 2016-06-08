@@ -57,7 +57,7 @@ Exit the Python console with `exit()` or by pressing Ctrl+C
 
  and get a success message.
  
-8. Finally it should work! You can try running the scripts `wallet-tool.py` and `yield-generator.py` and `sendpayment.py`. Each has a help message to explain the syntax.
+8. Finally it should work! You can try running the scripts `wallet-tool.py` and `yield-generator-[basic, mixdepth,..].py` and `sendpayment.py`. Each has a help message to explain the syntax.
 
 In case the Python installer won't add its paths to the environment variable PATH it could be done manually via Control Panel -> System -> Advanced Settings -> Environment Variables. Go to the  PATH  variable and add: `;C:\Python27;C:\Python27\Scripts` to the end of the string (don't forget the semi-colon).
 
