@@ -5,7 +5,7 @@ The idea behind JoinMarket is that holders of bitcoin will allow their coins to 
 **Put simply, JoinMarket allows you to improve the privacy of your bitcoin transactions for low fees in a decentralized fashion**
 Because of the fee paid, owners of bitcoin will be able to earn an income using JoinMarket.
 
-As the risk is very low, the reward will also be low because of competition between fee-earners. It means that you will be eventually able to do a coinjoin very cheaply. We already see that holders of bitcoin are willing to earn very small amounts per day by lending on the bitfinex exchange, and that contains a substantial risk that bitfinex will go disappear.
+As the risk is very low, the reward will also be low because of competition between fee-earners. It means that you will be eventually able to do a coinjoin very cheaply. We already see that holders of bitcoin are willing to earn very small amounts per day by lending on the bitfinex exchange, and that runs the risk that bitfinex will go the way of MtGox and others.
 
 ## Packaged Binary
 Downloading and running [Joinmarket-Qt](https://github.com/JoinMarket-Org/JMBinary) is the easiest way to create coinjoins right now.
