@@ -17,7 +17,7 @@ You will need:
 + A Bitcoin Core full node [configured](/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node) to use JoinMarket.
 
 ## Running
-Open the file yield-generator.py in a text editor and edit the configuration. Currently these are the fields. Most of them can just be left at the default values.
+Open one of the files called yield-generator-*.py in a text editor and edit the configuration. Currently these are the fields. Most of them can just be left at the default values.
 
 	txfee = 1000
 	cjfee = '0.002' # 0.2% fee
