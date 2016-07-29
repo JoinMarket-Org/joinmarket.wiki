@@ -3,12 +3,13 @@ For many JoinMarket applications, like the tumbler, yield generator and patient 
 ## Contents
 - 1. [Creating a Wallet](#generate)
 - 2. [Funding Wallet and Displaying Balance](#funding)
-- 3. [Recovering a Wallet from mnemonic](#recover)  
-- 4. [Recovering Private Keys](#privkeys)
-- 5. [Wallet History](#history)
-- 6. [Importing External Private Keys](#importprivkeys)
-- 7. [What is the BIP32 wallet structure](#structure)
-- 8. [What is the Gap Limit](#gaplimit)
+- 3. [Recovering a Wallet from mnemonic](#recover)
+- 4. [Recovering Mnemonic from a Wallet](#mnemonic)
+- 5. [Recovering Private Keys](#privkeys)
+- 6. [Wallet History](#history)
+- 7. [Importing External Private Keys](#importprivkeys)
+- 8. [What is the BIP32 wallet structure](#structure)
+- 9. [What is the Gap Limit](#gaplimit)
 
 <a name="generate" />
 ## Creating a Wallet
@@ -76,6 +77,12 @@ Try increasing the gap limit up from its default of 6. This likely happened beca
 Another possible cause is you were running the tumbler script and it was stopped halfway through, with your coins currently at mixing depth 8. In that case increase the maximum mixing depth
 
 	$ python wallet-tool.py -m 15 my-wallet-file.json
+
+<a name="mnemonic" />
+## Recovering a Wallet's Mnemonic Phrase
+The `showseed` command will display the mnemonic for an existing wallet file, in case you've forgotten it. **It is highly recommended to keep a written backup of this phrase, lest you forget it!**
+
+	$ python wallet-tool.py wallet.json showseed
 
 <a name="privkeys" />
 ## Recovering Private Keys
