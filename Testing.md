@@ -19,7 +19,7 @@ alertnotify=/usr/bin/wget -q --spider --timeout=0.5 --tries=1 http://localhost:6
 
 The command given in the main README runs a full test suite (*not* including tumbler - if you remove the "ignore" option it will include this, and take an extra 5-10 minutes):
 
-    PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --btcroot=/path/to/bitcoin/bin/ --btcconf=/path/to/bitcoin.conf --btcpwd=123456abcdef --ignore test/test_tumbler.py
+    PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --btcroot=/path/to/bitcoin/bin/ --btcconf=/path/to/bitcoin.conf --btcpwd=123456abcdef --nirc=2 --ignore test/test_tumbler.py
 
 This (or similar) will show the coverage after the run:
 
@@ -27,7 +27,7 @@ This (or similar) will show the coverage after the run:
 
 Since a full test suite takes several minutes, you may want to just run individual tests (such as one you write); in that case, just do:
 
-    PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --btcroot=/path/to/bitcoin/bin/ --btcconf=/path/to/bitcoin.conf --btcpwd=123456abcdef test/test_mytest.py
+    PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --btcroot=/path/to/bitcoin/bin/ --btcconf=/path/to/bitcoin.conf --btcpwd=123456abcdef --nirc=2 test/test_mytest.py
 
 Note the `pytest` convention: test modules should start with test_* and test functions in test modules, likewise.
 
@@ -56,7 +56,7 @@ A number of test vectors are stored in *.json files in the test/ directory also.
 
 A couple of tests don't support the old version of the code (it's either too much hassle or pointless to adjust them). So use `--ignore` like this to run the test suite in that case:
 
-    PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --btcroot=/path/to/bitcoin/bin/ --btcconf=/path/to/bitcoin.conf --btcpwd=123456abcdef --ignore test/test_tumbler.py --ignore test/test_ecc_signing.py --ignore test/test_tx_creation.py
+    PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --btcroot=/path/to/bitcoin/bin/ --btcconf=/path/to/bitcoin.conf --btcpwd=123456abcdef --nirc=2 --ignore test/test_tumbler.py --ignore test/test_ecc_signing.py --ignore test/test_tx_creation.py
 
 ###Some features of pytest used:
 
