@@ -14,10 +14,11 @@ You will need to:
 + Install JoinMarket.
 + [Create and name a Joinmarket wallet](/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet) using the command:
 `python wallet-tool.py generate`
-+ List the addresses (/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet#funding) held in t nehiswly created Joinmarket wallet using the command `python wallet-tool.py yournewwallet.json` where "yournnewallet" is the name of the wallet you just created. Note a bitcoin address in the 0th level.
++ List the addresses (/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet#funding) held in this newly created Joinmarket wallet using the command `python wallet-tool.py yournewwallet.json` where "yournnewallet" is the name of the wallet you just created. Note a bitcoin address in the 0th level.
 + Send some Bitcoins to the address you noted. The more the better, as larger wallets are more scarce and can command a higher fee.
-+ [Configure a Bitcoin full node](/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node) to use Joinmarket
-+ Run a variant of yield-generator.py on a permanently-on computer with a stable internet connection.
++ [Configure a Bitcoin full node](/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node) to use Joinmarket.
++ Edit the yield-generator-*.py variant of your choice for your desired fees, then run this variant yield-generator.py on a permanently-on computer with a stable internet connection.
++ Wait and be patient.
 
 ## Running
 Open one of the files called yield-generator-*.py in a text editor and edit the configuration. Currently these are the fields. Most of them can just be left at the default values.
