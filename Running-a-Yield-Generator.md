@@ -10,11 +10,14 @@ First thing to understand is that this is not a bank account with a guaranteed i
 + Not updating often enough. This software is still in the very early stages. Keep an eye out of updates.
 
 ## Requirements / How-to
-You will need:
-+ JoinMarket installed.
-+ Some bitcoins held by a [JoinMarket wallet](/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet). The more the better, think how many individual people own 0.01btc and how many own 100btc. It should be obvious which is more scarce and can command the higher fee.
-+ A permanently-on computer with a stable internet connection.
-+ A Bitcoin Core full node [configured](/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node) to use JoinMarket.
+You will need to:
++ Install JoinMarket.
++ [Create and name a Joinmarket wallet](/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet) using the command:
+`python wallet-tool.py generate`
++ List the addresses (/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet#funding) held in t nehiswly created Joinmarket wallet using the command `python wallet-tool.py yournewwallet.json` where "yournnewallet" is the name of the wallet you just created. Note a bitcoin address in the 0th level.
++ Send some Bitcoins to the address you noted. The more the better, as larger wallets are more scarce and can command a higher fee.
++ [Configure a Bitcoin full node](/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node) to use Joinmarket
++ Run a variant of yield-generator.py on a permanently-on computer with a stable internet connection.
 
 ## Running
 Open one of the files called yield-generator-*.py in a text editor and edit the configuration. Currently these are the fields. Most of them can just be left at the default values.
