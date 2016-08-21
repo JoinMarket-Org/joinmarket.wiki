@@ -1,4 +1,4 @@
-Yield generator is a JoinMarket bot which does market-making of CoinJoins to produce an income. The bot connects to the JoinMarket trading pit on an IRC channel, announces its offers and waits. Market takers will communicate with it to create a CoinJoin transaction.
+Yield generator is a JoinMarket bot which does market-making of CoinJoins to produce an income as a join "maker". The bot connects to the JoinMarket trading pit on an IRC channel, announces its offers and waits. Market "takers" will communicate with it to create a CoinJoin transaction.
 
 ## A few words
 First thing to understand is that this is not a bank account with a guaranteed interest rate. You are selling a product, namely coinjoins, and your customers can take it or leave it depending on your offered fee, range of available coinjoining, internet speed, latency and so on. Most of the actual decision-making is done by software bots rather than humans but the same principles apply. The algorithm for market takers remembers yield generators they previously dealt with and avoid those who did not offer a good experience. You have an incentive to be on your best behavior.
@@ -14,11 +14,11 @@ You will need to:
 + Install JoinMarket.
 + [Create and name a Joinmarket wallet](/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet) using the command:
 `python wallet-tool.py generate`
-+ [List the addresses](/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet#funding) held in this newly created Joinmarket wallet using the command `python wallet-tool.py yournewwallet.json` where "yournnewallet" is the name of the wallet you just created. Note a bitcoin address in the 0th level.
++ [List the addresses](/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet#funding) held in this newly created Joinmarket wallet using the command `python wallet-tool.py yournewwallet.json` where "yournewwallet" is the name of the wallet you just created. Note a bitcoin address in the 0th level.
 + Send some Bitcoins to the address you noted. The more the better, as larger wallets are more scarce and can command a higher fee.
 + [Configure a Bitcoin full node](/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node) to use Joinmarket.
 + Edit the yield-generator-*.py variant of your choice for your desired fees, then run this variant yield-generator.py on a permanently-on computer with a stable internet connection.
-+ Wait and be patient.
++ Wait and be patient. The volume of joins is always dependent on the number of takers. You should see a number of user names posting offers at least every few minutes in the IRC chat. A successful join may take a day or longer to appear.
 
 ## Running
 Open one of the files called yield-generator-*.py in a text editor and edit the configuration. Currently these are the fields. Most of them can just be left at the default values.
