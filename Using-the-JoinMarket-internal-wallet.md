@@ -28,7 +28,7 @@ Run wallet-tool.py with the 'generate' method. Write down the 12 word seed on pa
 
 <a name="funding" />
 ## Funding Wallet and Displaying Balance
-Run wallet-tool.py with the name of your wallet file as first argument. Bitcoins should be sent to empty external addresses (sometimes known as receive addresses.) Empty internal addresses (also known as change addresses) are hidden by default. Using 'displayall' as the second argument will show all addresses in wallet, including empty used ones.
+Run wallet-tool.py with the name of your wallet file as first argument. Bitcoins should be sent to empty external addresses (sometimes known as receive addresses.) **Note for Joinmarket 0.2** : read the instructions [here](https://github.com/JoinMarket-Org/joinmarket/wiki/Sourcing-commitments-for-joins) before funding the wallet. Empty internal addresses (also known as change addresses) are hidden by default. Using 'displayall' as the second argument will show all addresses in wallet, including empty used ones.
 
 	$ python wallet-tool.py wallet.json
 	Enter wallet decryption passphrase: 
