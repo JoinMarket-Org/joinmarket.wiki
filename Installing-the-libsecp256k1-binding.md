@@ -2,7 +2,7 @@ NOTE: This applies to version 0.2.0+. The other instructions will be deprecated 
 
 # Installing the libsecp256k1 binding on Linux/OSX
 
-Start by following the [README](https://Joinmarket-Org/joinmarket/README.md): `pip install requirements.txt`.
+Start by following the [README](https://Joinmarket-Org/joinmarket/README.md): `pip install -r requirements.txt`.
 
 In some cases, this will work (if you already have the libsecp256k1 shared library). For the large majority of people, this will not be the case, and you will see an installation failure. In that case, you have to prepare the packages required to build it; although, once you have, the pip installation will do the actual build under the hood. The requirements are listed at the project homepage [here](https://github.com/ludbb/secp256k1-py#installation-with-compilation); you shouldn't need the env variable settings mentioned. They are: 
 
@@ -13,7 +13,7 @@ On OS X the necessary homebrew packages are: `automake pkg-config libtool libffi
 
 # Installing the libsecp256k1 binding on Windows
 
-Start by following the instructions from the [README](https://Joinmarket-Org/joinmarket/README.md): `pip install requirements-windows.txt`.
+Start by following the instructions from the [README](https://Joinmarket-Org/joinmarket/README.md): `pip install -r requirements-windows.txt`.
 
  After you've done so, you will probably need one more step. To check, try the command `python` and then `import secp256k1`. If you see no error message, you can proceed.
 
