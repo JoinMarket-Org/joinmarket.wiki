@@ -1,4 +1,4 @@
-# Running JoinMarket with Bitcoin Core full node.
+# Running JoinMarket with a full node.
 
 JoinMarket can use different methods to interface with the bitcoin network and the blockchain, which is needed to find the balance of your wallet and broadcast transactions.
 
@@ -9,27 +9,27 @@ The default method is to query the blockr.io blockchain explorer web API. There 
 + Response time is slower as you will not be notified of new blocks immediately.
 + You are not able to hear bitcoin network [alerts](https://en.bitcoin.it/wiki/Alerts)
 
-If you use JoinMarket to improve privacy, blockr.io is clearly unacceptable.
+If you use JoinMarket to improve privacy and run efficiently, blockr.io is clearly unacceptable.
 
 ### Yield Generator 
 
-If you run a yield generator for the purpose of profit, using blockr.io will reduce your response time which will lead to a worse rating by market takers who are your customers, takers will start to avoid you in favour of faster makers. Bitcoin Core will also enable you to accurately estimate the required miner fee using the estimatefee RPC call, meaning you are less likely to overpay and so unnecessarily increase your costs.
+If you run a yield generator for the purpose of profit, using blockr.io will reduce your response time which will lead to a worse rating by market takers who are your customers, takers will start to avoid you in favour of faster makers. A full bitcoin node will also enable you to accurately estimate the required miner fee using the estimatefee RPC call, meaning you are less likely to overpay and so unnecessarily increase your costs.
 
 Read more about the internal reviewing of market makers here. https://github.com/chris-belcher/joinmarket/issues/57 (Which is not yet implemented)
 
-**Long story short, if you want to earn the highest possible profit, you must run a yield generator with Bitcoin Core.**
+**Long story short, if you want to earn the highest possible profit, you must run a yield generator with a full node.**
 
-Your bot will be immediately notified of new confirmations with Bitcoin Core, allowing your bitcoins to work as hard as possible for you.
+Your bot will be immediately notified of new confirmations with a full bitcoin client node, allowing your bitcoins to work as hard as possible for you.
 
 ## Requirements / How-to
 You will need:
 
-+ Bitcoin Core version 0.10 or above. The import watch-only address feature is required.
++ Any flavor of up-to-date bitcoin client full node software. Bitcoin Core version 0.10 or above, or equivalent Bitcoin Classic, XT or Unlimited version. The import watch-only address feature is required.
 + Fully downloaded and verified blockchain
 + The [json-rpc interface](https://en.bitcoin.it/wiki/API_reference_(JSON-RPC)#JSON-RPC) open (with server=1), with rpcuser/rpcpassword set in bitcoin.conf
 + [cURL](http://curl.haxx.se/) installed. Found on most platforms (linux, windows, etc) and easy to install if not there.
 
-## Notify Options - Needed so Bitcoin Core can notify JoinMarket of blockchain events
+## Notify Options - Needed so Bitcoin client can notify JoinMarket of blockchain events
 
 If you're only running the sendpayment.py you can skip this step.
 
@@ -75,7 +75,7 @@ The `blockchain_source parameter` can also be `json-rpc` which created a subproc
 
 ## Running / Checking it works
 
-With Bitcoin Core running, try using the wallet-tool.py from JoinMarket.
+With Bitcoin client software running, try using the wallet-tool.py from JoinMarket.
 
     $ python wallet-tool.py wallet.json
 
@@ -95,7 +95,7 @@ Run wallet-tool.py again to check all is well. It may take two or three rescans 
 
 Once the standard wallet-tool output is displayed the Bitcoin Core interface is correctly set up.
 
-## Tips and Tricks to Running Bitcoin Core
+## Tips and Tricks to Running A Full Bitcoin Node
 
 * Bandwidth consumption can be reduced using this guide: https://bitcoin.org/en/full-node#reduce-traffic
 
