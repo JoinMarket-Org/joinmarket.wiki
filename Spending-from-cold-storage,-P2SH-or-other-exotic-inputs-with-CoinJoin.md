@@ -6,6 +6,8 @@ Example uses are for spending from cold storage where the private key must not b
 
 Testnet is used for all examples here. It's highly recommended to get comfortable with them before trying this with real bitcoins. Read `python create-unsigned-tx.py --help` for a detailed view of the options and ordering of arguments. Many options are similar to ones used in `sendpayment.py`
 
+**TODO: The following sections are incorrect as of 0.2.0 (no auth utxo, but a different restriction applies).**
+
 ## Authentication UTXO
 
 In the JoinMarket protocol, communication is encrypted and authenticated between taker and maker. One of the pay-to-pubkey-hash inputs is used to authenticate the encrypted channel. The UTXO doesn't have to be worth much bitcoin but it and it's private key must be there. Note that the private key is prompted for on stdin to stop it appearing in `.bash_history` or `ps`.
