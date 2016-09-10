@@ -2,7 +2,7 @@ NB: this is completely re-written from earlier versions to account for pytest in
 
 ###What's needed before starting:
 
-Pretty much just one thing: an installation of Bitcoin Core (it doesn't have to be running or synchronized, as we only use regtest mode here).
+An installation of Bitcoin Core (it doesn't have to be running or synchronized, as we only use regtest mode here).
 
 You'll need to know the path to your `bitcoind` and `bitcoin-cli` commands (see below), although they will be picked up as default if you miss out the `btcroot` option.
 
@@ -14,6 +14,8 @@ rpcpassword=123456abcdef
 walletnotify=curl -sI --connect-timeout 0.1 http://localhost:62612/walletnotify?%s
 alertnotify=/usr/bin/wget -q --spider --timeout=0.5 --tries=1 http://localhost:62612/alertnotify?%s
 ```
+
+Also needed: an instance of `miniircd`, a lightweight IRC server. From within the joinmarket root directory (same level as README.md), do a git clone of https://github.com/Joinmarket-Org/miniircd. It will then be picked up automatically by the test setup script.
 
 ###Running tests
 
@@ -47,16 +49,12 @@ The tests are based on two key tools: miniircd and Bitcoin regtest. The former i
 * test_tx_serialize.py - testing bitcoin transaction serialization and deserialization
 * test_tx_creation.py - test correct complete construction of various Bitcoin transactions
 * test_keys.py - tests handling of WIF private keys
+* test_broadcast_method.py - tests broadcast via self. vs other bots
+* test_podle.py - tests creation of PoDLE style commitments used as of 0.2.0
 
 * conftest.py - special pytest file used for test setup (in particular, startup/shutdown of bitcoin regtest blockchain and miniircd IRC server)
 
 A number of test vectors are stored in *.json files in the test/ directory also.
-
-###Running tests for the legacy non-libsecp256k1 code
-
-A couple of tests don't support the old version of the code (it's either too much hassle or pointless to adjust them). So use `--ignore` like this to run the test suite in that case:
-
-    PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --btcroot=/path/to/bitcoin/bin/ --btcconf=/path/to/bitcoin.conf --btcpwd=123456abcdef --nirc=2 --ignore test/test_tumbler.py --ignore test/test_ecc_signing.py --ignore test/test_tx_creation.py
 
 ###Some features of pytest used:
 
