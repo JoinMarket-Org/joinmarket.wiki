@@ -11,7 +11,7 @@ As the risk is very low, the reward will also be low because of competition betw
 [Joinmarket-Qt](https://github.com/JoinMarket-Org/JMBinary) is currently not available unfortunately; it may return at a later point (or something similar). 
 
 ## How To Install From Source
-- Download the project and look in [README.md](https://github.com/JoinMarket-Org/joinmarket/blob/master/README.md) for installation instructions
+- Download the project and look in [README.md](https://github.com/JoinMarket-Org/joinmarket/blob/master/README.md#installation) for installation instructions
 - [Managing the JoinMarket internal wallet](https://github.com/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet)
 - [Send payments with CoinJoin](https://github.com/chris-belcher/joinmarket/wiki/Sending-payments-with-CoinJoin)
 - [Run a yield generator bot to create an income from held bitcoins](https://github.com/chris-belcher/joinmarket/wiki/Running-a-Yield-Generator)
