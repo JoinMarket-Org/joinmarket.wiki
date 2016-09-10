@@ -2,11 +2,11 @@ NOTE: This applies to version 0.2.0+. The other instructions will be deprecated 
 
 # Installing the libsecp256k1 binding on Linux/OSX
 
-Start by following the [README](https://Joinmarket-Org/joinmarket/README.md): `pip install -r requirements.txt`.
+Start by following the [README](https://github.com/JoinMarket-Org/joinmarket/blob/master/README.md#installation): `pip install -r requirements.txt`.
 
-In some cases, this will work (if you already have the libsecp256k1 shared library). For the large majority of people, this will not be the case, and you will see an installation failure. In that case, you have to prepare the packages required to build it; although, once you have, the pip installation will do the actual build under the hood. The requirements are listed at the project homepage [here](https://github.com/ludbb/secp256k1-py#installation-with-compilation); you shouldn't need the env variable settings mentioned. They are: 
+In some cases, this will work (if you already have the libsecp256k1 shared library). For the large majority of people, this will not be the case, and you will see an installation failure. In that case, you have to prepare the packages required to build it; although, once you have, the pip installation will do the actual build under the hood. The requirements are listed at the project homepage [here](https://github.com/ludbb/secp256k1-py#installation-with-compilation); you shouldn't need the env variable settings mentioned. I have added `python-dev` which seems to be an additional requirement. They are: 
 
-On Debian / Ubuntu: `build-essential automake pkg-config libtool libffi-dev libgmp-dev`
+On Debian / Ubuntu: `build-essential automake pkg-config libtool libffi-dev libgmp-dev python-dev`
 
 On OS X the necessary homebrew packages are: `automake pkg-config libtool libffi gmp`
 
