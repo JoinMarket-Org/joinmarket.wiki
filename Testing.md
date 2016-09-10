@@ -1,5 +1,3 @@
-NB: this is completely re-written from earlier versions to account for pytest inclusion. Testing has become much simpler to carry out and has much broader coverage, although it still needs a lot more work.
-
 ###What's needed before starting:
 
 An installation of Bitcoin Core (it doesn't have to be running or synchronized, as we only use regtest mode here).
