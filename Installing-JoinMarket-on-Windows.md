@@ -43,7 +43,7 @@ Exit the Python console with `exit()` or by pressing Ctrl+C. Now, make sure your
 
 7. Note that after doing this, you must run `pip install -r requirements-windows.txt` from the Joinmarket root directory (where the README.md file is) and should not get an error message (this will install/check the python packages libnacl and secp256k1(-transient)).
  
-8. Finally it should work! You can try running the script `python wallet-tool.py generate` to create a new wallet; then follow the guides from the Wiki home page.
+8. Finally it should work! You can try running the script `python wallet-tool.py generate` to create a new wallet; then follow the guides from the Wiki home page. *When you run the files you will get some annoying compiler warning messages at the start, these can safely be ignored (this should be cleaned up in a future rationalisation of this Byzantine process!).*
 
 ## If you are using bitcoinqt or bitcoind and yield-generator
 
