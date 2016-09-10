@@ -16,7 +16,7 @@ Some or all of this may or may not work for all versions of Windows. Reports app
     ....
     >>>
     ```
-Exit the Python console with `exit()` or by pressing Ctrl+C
+Exit the Python console with `exit()` or by pressing Ctrl+C. Now, make sure your version of pip is up to date: run the command: `python -m pip install --upgrade pip`.
 
 3. Install the libsecp256k1 binding.
 
