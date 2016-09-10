@@ -13,33 +13,7 @@ On OS X the necessary homebrew packages are: `automake pkg-config libtool libffi
 
 # Installing the libsecp256k1 binding on Windows
 
-Start by following the instructions from the [README](https://Joinmarket-Org/joinmarket/README.md): `pip install -r requirements-windows.txt`.
-
- After you've done so, you will probably need one more step. To check, try the command `python` and then `import secp256k1`. If you see no error message, you can proceed.
-
- In the likely case that you see an `Import Error: failed to load DLL`, this is because the libsecp256k1 binding for Windows depends on a libgcc dll shipped with MinGW. The name of the dll is `libgcc_s_dw2-1.dll`. You can solve the problem by simply getting a copy of that dll and putting it into your working joinmarket directory. I'd suggest installing MinGW itself from [here](https://sourceforge.net/projects/mingw/files/latest/download) or go to their website. There are some options here; this basic setup was reported working:
-
- From "Basic Setup":
-  * mingw-developer-toolkit
-  * mingw32-base
-  * mingw32-gcc-g++
-  * msys-base
-
- From "All Packages"
-  * msys-crypt
-
- Once that is complete, you should have this dll in the folder `C:\MinGW\bin` (default location).
-
- Next, you can either make sure `C:\MinGW\bin` is added to your `PATH` variable, or you can simply copy `libgcc_s_dw2-1.dll` into your local joinmarket folder, as described for libsodium.
-
- Sanity check: start `python` at a command prompt (in your joinmarket folder, so the dll gets picked up, if you copied it there), and type:
-
-    ```
-    >>> import secp256k1
-    >>>
-    ```
-
- i.e. you should see no warning or error message. This will guarantee that Joinmarket picks up the libsecp256k1 binding, and so Joinmarket will no longer show a warning message about it on startup.
+This should happen automatically if you follow the [Windows instructions](https://github.com/JoinMarket-Org/joinmarket/wiki/Installing-JoinMarket-on-Windows)
 
 
 # Installing the libsecp256k1 binding on TAILS
