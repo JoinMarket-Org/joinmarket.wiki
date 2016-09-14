@@ -20,12 +20,12 @@ Probably something along the lines of two hands shaking as if to suggest a deal 
 
 # Easy / Quick
 
-https://github.com/chris-belcher/joinmarket/issues?q=is%3Aopen+is%3Aissue+label%3A%22Easy+%2F+Quick%22
+https://github.com/JoinMarket-Org/joinmarket/issues?q=is%3Aopen+is%3Aissue+label%3A%22Easy+%2F+Quick+to+Implement%22
 
 # Medium
  
-https://github.com/chris-belcher/joinmarket/issues?q=is%3Aopen+is%3Aissue+label%3AMedium
+https://github.com/JoinMarket-Org/joinmarket/issues?q=is%3Aopen+is%3Aissue+label%3A%22Medium+difficulty+to+Implement%22
 
 # Hard / Long
  
-https://github.com/chris-belcher/joinmarket/issues?q=is%3Aopen+is%3Aissue+label%3A%22Hard+%2F+Long%22
+https://github.com/JoinMarket-Org/joinmarket/issues?q=is%3Aopen+is%3Aissue+label%3A%22Hard+%2F+Long+to+Implement%22
