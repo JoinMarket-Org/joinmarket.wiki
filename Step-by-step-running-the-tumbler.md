@@ -2,6 +2,14 @@ Tumbler is a JoinMarket bot which attempts to completely break the link between 
 
 Examples of users might be people who bought bitcoins with a very privacy-invading method, such as buying from an exchange, and wish to have privacy in all their purchases again. Some bitcoin users also just need it as a simple medium of exchange, buying bitcoins with traceable fiat and immediately spending them on goods and services. Example would be an anonymous buyer of a domain name, VPS hosting, email or VPN provisions. Users also might be those who engage in capital flight or want to store bitcoins without anyone knowing, tumbling them into cold storage. If bitcoin fungibility is ever attacked the messages *"Your coins are rejected because they were used for illegal or immoral activity X transactions ago"* then this bot can probably be used to solve the problem.
 
+#### Before going further: a few words on fees
+
+Because coinjoin transactions are larger than "normal" Bitcoin transactions, mining fees can get as high (or higher) as $0.50. Hence for 10 transactions, which is a realistic number when using default parameters and three destination addresses, you may pay about $5 *just* for Bitcoin transaction fees. Coinjoin fees are most likely negligible compared to this.
+
+That $5 total mining fee is independent of the amount you are tumbling, so you have to consider whether it will be worth it for amounts much smaller than, say, $100 (5% fee!). Note that you can pay smaller bitcoin mining fees by setting the field `tx_fees` in the `joinmarket.cfg` to a higher number than 3, e.g. 10 (it's the number of blocks you're targetting for confirmation). This will of course slow things down.
+
+For much larger amounts (~$1000) on the other hand, the balance shifts significantly and the coinjoin fees will tend to become more important. However, there are enough bots with fixed-size fees and ultra-low percentage fees and you will probably find that the fee won't be an issue. Paying less than 1% fee for the whole run would be normal in this case.
+
 ## Quick simple tumbling
 
 First [create a wallet](/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet) and send bitcoins to the zeroth mixing depth.
