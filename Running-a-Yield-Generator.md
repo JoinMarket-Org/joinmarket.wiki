@@ -3,11 +3,11 @@ Yield generator is a JoinMarket bot which does market-making of CoinJoins to pro
 ## A few words
 First thing to understand is that this is not a bank account with a guaranteed interest rate. You are selling a product, namely coinjoins, and your customers can take it or leave it depending on your offered fee, range of available coinjoining, internet speed, latency and so on. Most of the actual decision-making is done by software bots rather than humans but the same principles apply. The algorithm for market takers remembers yield generators they previously dealt with and avoid those who did not offer a good experience. You have an incentive to be on your best behavior.
 
-###Things to Avoid
-+ Not using a local Bitcoin client node with JoinMarket. Using a method that queries a third-party server (like blockr.io or electrum servers) is slower, is more likely to hang or crash and generally makes the user experience worse. **It also reveals your addresses to the server operator!**
-+ Slow, flaky internet connections. CoinJoins require multiple people to take part, if one yield generator times-out or is slow, the entire process is held up or must be restarted. The entire point of a market maker is to offer a deal immediately, without any waiting or hold-ups.
-+ A small range of coinjoin amounts. If you can only offer from zero to 10000 satoshi, you're unlikely to get many coinjoin deals.
-+ Not updating often enough. This software is still in the very early stages. Keep an eye out of updates.
+###Things You Need
++ A local Bitcoin client node running with JoinMarket. Using a method that queries a third-party server (like blockr.io or electrum servers) is slower, is more likely to hang or crash and generally makes the user experience worse. **It also reveals your addresses to the server operator!**
++ A reliable, relatively fast, always-on internet connection. CoinJoins require multiple people to take part, if one yield generator times-out or is slow, the entire process is held up or must be restarted. People are looking for joins 24/7, so you'll need to run Joinmarket all the time to make joins as well. The entire point of a market maker is to offer a deal immediately, without any waiting or hold-ups.
++ A wide range of coinjoin amounts. If you can only offer from zero to 10000 satoshi, you're unlikely to get many coinjoin deals. The bigger your balance, the better.
++ Update often. This software is still in the very early stages. Keep an eye out of updates.
 
 ## Requirements / How-to
 You will need to:
@@ -17,7 +17,7 @@ You will need to:
 + [List the addresses](/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet#funding) held in this newly created Joinmarket wallet using the command `python wallet-tool.py yournewwallet.json` where "yournewwallet" is the name of the wallet you just created. Note a bitcoin address in the 0th level.
 + Send some Bitcoins to the address you noted. The more the better, as larger wallets are more scarce and can command a higher fee.
 + [Configure a Bitcoin full node](/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node) to use Joinmarket.
-+ Edit the yield-generator-*.py variant of your choice for your desired fees, then run this variant yield-generator.py on a permanently-on computer with a stable internet connection.
++ Edit the yield-generator-*.py variant of your choice for your desired fees, then run this variant yield-generator.py on a permanently-on computer with a stable internet connection. Eg: 'python yield-generator-basic.py yournewwallet.json'
 + Wait and be patient. The volume of joins is always dependent on the number of takers. You should see a number of user names posting offers at least every few minutes in the IRC chat. A successful join may take a day or longer to appear.
 
 ## Running
@@ -31,7 +31,7 @@ Open one of the files called yield-generator-*.py in a text editor and edit the 
 	mix_levels = 5
 
 Meaning of fields:
-+ txfee. The yield generators contribution to the miner fee. Too low and your coins may be locked up unconfirmed for some time. Too high and your earnings will be low.
++ txfee. The yield generators contribution to the miner fee. Too low and your coins may be locked up unconfirmed for some time. Too high and your earnings will be low. You may wish to deliberately set this much lower than 0.2% to ensure you'll get a join sooner.
 + cjfee. Your offered coinjoin fee as a fraction of the coinjoin amount. Takers pay this to you.
 + nickname. Your IRC nickname. Leaving as the default random_nick() is fine.
 + nickserv_password. Used if you've registered with NickServ. Leave empty to skip login.
