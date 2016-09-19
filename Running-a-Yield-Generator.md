@@ -25,7 +25,6 @@ Open one of the files called yield-generator-*.py in a text editor and edit the 
 
 	txfee = 1000
 	cjfee = '0.002' # 0.2% fee
-	nickname = random_nick()
 	nickserv_password = ''
 	minsize = int(1.2 * txfee / float(cjfee)) #minimum size is such that you always net profit at least 20% of the miner fee
 	mix_levels = 5
@@ -33,7 +32,6 @@ Open one of the files called yield-generator-*.py in a text editor and edit the 
 Meaning of fields:
 + txfee. The yield generators contribution to the miner fee. Too low and your coins may be locked up unconfirmed for some time. Too high and your earnings will be low. You may wish to deliberately set this much lower than 0.2% to ensure you'll get a join sooner.
 + cjfee. Your offered coinjoin fee as a fraction of the coinjoin amount. Takers pay this to you.
-+ nickname. Your IRC nickname. Leaving as the default random_nick() is fine.
 + nickserv_password. Used if you've registered with NickServ. Leave empty to skip login.
 
 When you're ready simply run the yield-generate.py script with the wallet file as argument.
