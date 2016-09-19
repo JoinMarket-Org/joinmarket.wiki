@@ -24,14 +24,18 @@ You will need to:
 Open one of the files called yield-generator-*.py in a text editor and edit the configuration. Currently these are the fields. Most of them can just be left at the default values.
 
 	txfee = 1000
-	cjfee = '0.002' # 0.2% fee
+        cjfee_a = 2000
+	cjfee_r = '0.002' # 0.2% fee
+        ordertype = 'reloffer'
 	nickserv_password = ''
 	minsize = int(1.2 * txfee / float(cjfee)) #minimum size is such that you always net profit at least 20% of the miner fee
 	mix_levels = 5
 
 Meaning of fields:
 + txfee. The yield generators contribution to the miner fee. Too low and your coins may be locked up unconfirmed for some time. Too high and your earnings will be low. You may wish to deliberately set this much lower than 0.2% to ensure you'll get a join sooner.
-+ cjfee. Your offered coinjoin fee as a fraction of the coinjoin amount. Takers pay this to you.
++ ordertype. One of 'reloffer' or 'absoffer'.
++ cjfee_r. Your offered coinjoin fee as a fraction of the coinjoin amount (for 'reloffer'). Takers pay this to you.
++ cjfee_a. Your offered coinjoin fee as an absolute number of satoshis (for 'absoffer')
 + nickserv_password. Used if you've registered with NickServ. Leave empty to skip login.
 
 When you're ready simply run the yield-generate.py script with the wallet file as argument.
