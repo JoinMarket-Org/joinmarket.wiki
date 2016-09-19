@@ -24,9 +24,9 @@ You will need to:
 Open one of the files called yield-generator-*.py in a text editor and edit the configuration. Currently these are the fields. Most of them can just be left at the default values.
 
 	txfee = 1000
-        cjfee_a = 2000
+	cjfee_a = 2000
 	cjfee_r = '0.002' # 0.2% fee
-        ordertype = 'reloffer'
+	ordertype = 'reloffer'
 	nickserv_password = ''
 	minsize = int(1.2 * txfee / float(cjfee)) #minimum size is such that you always net profit at least 20% of the miner fee
 	mix_levels = 5
