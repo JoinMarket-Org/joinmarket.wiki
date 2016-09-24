@@ -12,7 +12,7 @@ For much larger amounts (~$1000) on the other hand, the balance shifts significa
 
 ## Quick simple tumbling
 
-First [create a wallet](/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet) and send bitcoins to the zeroth mixing depth.
+First [create a wallet](/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet) and send bitcoins to the zeroth mixing depth. **Don't neglect to read [this](https://github.com/JoinMarket-Org/joinmarket/wiki/Sourcing-commitments-for-joins) page**, otherwise you could encounter problems.
 
 You will need two or more addresses of your destination. If you use just one address, the spy could see X amount of bitcoins going in and then just search for an output of similar size to X. Using three or more addresses means you can split up payments into different sizes which together add up to X. Just make sure you don't then recombine them into one transaction of size X.
 
