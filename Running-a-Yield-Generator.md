@@ -42,6 +42,17 @@ When you're ready simply run the yield-generate.py script with the wallet file a
 
 	python yield-generator.py my-wallet-file.json
 
+## Keeping Track of Returns
+
+The [balance of the wallet can be viewed](/JoinMarket-Org/joinmarket/wiki/Using-the-JoinMarket-internal-wallet#funding-wallet-and-displaying-balance) to check how much money you've made
+
+	python wallet-tool my-wallet-file.json
+
+
+Also, the [history can be viewed](/JoinMarket-Org/joinmarket/wiki/Using-the-JoinMarket-internal-wallet#wallet-history)
+
+	python wallet-tool my-wallet-file.json history
+
 ## I deposited X btc into yield generator, why is it only offering Y (< X) btc in the market?
 
 Short answer: privacy
