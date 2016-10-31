@@ -24,7 +24,7 @@ Your bot will be immediately notified of new confirmations with a full bitcoin c
 ## Requirements / How-to
 You will need:
 
-+ Any flavor of up-to-date bitcoin client full node software. Bitcoin Core version 0.10 or above, or equivalent Bitcoin Classic, XT or Unlimited version. The import watch-only address feature is required.
++ Any flavor of up-to-date bitcoin client full node software. Bitcoin Core version 0.10 or above. The import watch-only address feature is required.
 + Fully downloaded and verified blockchain
 + The [json-rpc interface](https://en.bitcoin.it/wiki/API_reference_(JSON-RPC)#JSON-RPC) open (with server=1), with rpcuser/rpcpassword set in bitcoin.conf
 + [cURL](http://curl.haxx.se/) installed. Found on most platforms (linux, windows, etc) and easy to install if not there.
