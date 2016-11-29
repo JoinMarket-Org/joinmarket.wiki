@@ -42,8 +42,6 @@ When you're ready simply run the yield-generate.py script with the wallet file a
 
 	python yield-generator.py my-wallet-file.json
 
-Note that there are other yield-generator algorithms in a separate github repository: https://github.com/JoinMarket-Org/custom-scripts Many more people can work on them without the possibility of putting the main JoinMarket code in danger.
-
 ## Keeping Track of Returns
 
 The [balance of the wallet can be viewed](/JoinMarket-Org/joinmarket/wiki/Using-the-JoinMarket-internal-wallet#funding-wallet-and-displaying-balance) to check how much money you've made
@@ -63,3 +61,5 @@ Long answer: https://bitcointalk.org/index.php?topic=919116.msg11465848#msg11465
 
 ## Modifying the algorithm
 If you are a programmer you could try creating your own algorithm for the yield generator.
+
+Other yield-generator algorithms are in a separate github repository: https://github.com/JoinMarket-Org/custom-scripts Many more people can work on them without the possibility of putting the main JoinMarket code in danger.
