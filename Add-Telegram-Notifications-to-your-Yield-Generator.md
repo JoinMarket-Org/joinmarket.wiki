@@ -15,7 +15,10 @@
 
 ### 2. Edit the python script so send you notifications
 
- 1. Open `maker.py` in your favorite text editor
- 2. Copy the code from [this paste](http://pastebin.com/RECkjDAe)
- 3. Paste it between the lines `log.info('earned = ' + str(self.real_cjfee - self.txfee))` and `to_cancel, to_announce = self.maker.on_tx_confirmed(self, confirmations, txid)`. **Make sure all lines have the same indentation as the lines you pasted between**
- 4. Change the placeholders to your API-Key and chatID.
+ 1. Install telepot as a dependency using `pip install telepot`
+ 2. Open `maker.py` in your favorite text editor
+ 3. Add `import telepot` besides the other import statements at the top of the file
+ 4. Copy the code from [this paste](http://pastebin.com/RECkjDAe)
+ 5. Paste it between the lines `log.info('earned = ' + str(self.real_cjfee - self.txfee))` and `to_cancel, to_announce = self.maker.on_tx_confirmed(self, confirmations, txid)`. **Make sure all lines have the same indentation as the lines you pasted between**
+ 6. Change the placeholders to your API-Key and chatID.
+ 7. Restart the Yield Generator script
