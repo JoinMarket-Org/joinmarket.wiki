@@ -9,11 +9,6 @@ Before starting on an issue, it's worth asking around whether anyone else is wor
 
 1. Educate yourself about JoinMarket. Read all the written posts on the bitcointalk thread, subreddit and github issue tracker. Ask questions. Once you're ready, verify your understanding by making small transactions (with amounts you can afford to lose) and **report problems, including any surprising/unexpected aspects**.
 
-1. Create a logo to represent JoinMarket.
-Probably something along the lines of two hands shaking as if to suggest a deal being made, with the bitcoin logo somehow merging and splitting to allude to coinjoin 
-
-1. People prefer to trust systems they understand. If you're good with graphics, you can help the project by creating an infographic for how it all works. For example how coinjoin transactions in the joinmarket software are communicated, created, checked and signed.
-
 # Ongoing
 
 1. Test pull requests and comment in the pull request thread. **The importance of helping to test pull requests cannot be overstated** Ask around if you need testnet coins for this (or get them from a faucet). Even commenting that *"I ran the pull request and it seemed to work fine"* is incredibly helpful.
