@@ -32,6 +32,24 @@ The -w or --wait-time parameter controls how much the bot will wait for orders t
 
 Very similar to **sendpayment.py** but will act as a market maker for a given amount of time. If another bot starts a coinjoin, **patientsendpayment.py** will put the desired address as the destination. After the time limit is up, the bot will cancel its order and start a coinjoin with other market makers.
 
+To avoid address reuse, the bot can accept many addresses to send to. For example:
+
+    python patientsendpayment.py -w 4 wallet.json 1JPFmg1RSa2gtzcsow9fBjwdvWPsxcP3eX 1AaCpeMit59ExfSvP3M3bTnMkhXgecSPeY 1NmDrVbtk6kfAYbBVo7Miv8eCYHHefZkjs 1NKitLXm7FdgbHuENvFXRCxVH32N5XXMQ5 100000000
+
+Which sends 1 bitcoin (100000000 satoshi) to those four addresses, if it runs out of addresses it will loop back to the start. It will wait for 4 hours as a market maker, and if not finished by then will become a taker and send a final coinjoin to the destination.
+
+The bot also accepts BIP32 xpub keys instead of lists for addresses. It will start from the zeroth index unless an index is specified. For example:
+
+    python patientsendpayment.py -w 8 wallet.json xpub6Btm9LzaCFjWozatijp1sQ68a9eTAzfv2MS2SGei8NTyhCMc8UkqENm8xagcukVtZwDecgeBzn5zA4CKqq887Pp5u7F4ZG9S1DaDXH64dQT:10 150000000
+
+Which sends 1.5 bitcoin (150000000 satoshi) to the addresses from the given xpub key, starting from index 10. Note that **patientsendpayment.py** will print out the first few addresses so users can be sure they are correct. After 8 hours it will stop being a market maker and send the rest as a taker.
+
+**patientsendpayment.py** can also have multiple send jobs. It will send an amount of bitcoin to one destination and when that's done it can start sending to another. For example:
+
+    python patientsendpayment.py -w 0 wallet.json 1JPFmg1RSa2gtzcsow9fBjwdvWPsxcP3eX 1AaCpeMit59ExfSvP3M3bTnMkhXgecSPeY 1NmDrVbtk6kfAYbBVo7Miv8eCYHHefZkjs 1NKitLXm7FdgbHuENvFXRCxVH32N5XXMQ5 100000000 xpub6Btm9LzaCFjWozatijp1sQ68a9eTAzfv2MS2SGei8NTyhCMc8UkqENm8xagcukVtZwDecgeBzn5zA4CKqq887Pp5u7F4ZG9S1DaDXH64dQT:10 150000000 xpub6CbyR17RGdX3ZRnijcH9hH5TT1ErABfR66UzLWqGPRo6DJBo9xAKQAZrMHe57H2GbS5Qas33QLGkqbMy3KsZC9WBJQi73EfQCzmhHfTPkwg 200000000
+
+Which will send 1 bitcoin to the four addresses listed. After that's done it will send 1.5 btc to the given xpub key starting from the 10th index. After that it will send 2 btc to the given xpub key starting from the zeroth index. It will wait forever as a market maker, never becoming a taker.
+
 ## Sending from Bitcoin Core wallet
 
 Requires the blockchain source to be [Bitcoin Core with json-rpc](https://github.com/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node). The bot will use RPC commands like `listunspent`, `dumpprivkey` and `getrawchangeaddress` to access the required information.
