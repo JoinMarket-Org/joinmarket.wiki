@@ -12,11 +12,11 @@ First thing to understand is that this is not a bank account with a guaranteed i
 ## Requirements / How-to
 You will need to:
 + Install JoinMarket.
++ [Configure a Bitcoin full node](/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node) to use Joinmarket.
 + [Create and name a Joinmarket wallet](/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet) using the command:
 `python wallet-tool.py generate`
 + [List the addresses](/chris-belcher/joinmarket/wiki/Using-the-JoinMarket-internal-wallet#funding) held in this newly created Joinmarket wallet using the command `python wallet-tool.py yournewwallet.json` where "yournewwallet" is the name of the wallet you just created. Note a bitcoin address in the 0th level.
 + Send some Bitcoins to the address you noted. The more the better, as larger wallets are more scarce and can command a higher fee.
-+ [Configure a Bitcoin full node](/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node) to use Joinmarket.
 + Edit the yield-generator-*.py variant of your choice for your desired fees, then run this variant yield-generator.py on a permanently-on computer with a stable internet connection. Eg: 'python yield-generator-basic.py yournewwallet.json'
 + Wait and be patient. The volume of joins is always dependent on the number of takers. You should see a number of user names posting offers at least every few minutes in the IRC chat. A successful join may take a day or longer to appear.
 
