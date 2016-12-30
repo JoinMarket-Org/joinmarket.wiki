@@ -59,6 +59,12 @@ Short answer: privacy
 
 Long answer: https://bitcointalk.org/index.php?topic=919116.msg11465848#msg11465848
 
+## My bitcoins have been split up into many small UTXOs
+
+You may wish to change the input merging policy in `joinmarket.cfg`, see this page: https://github.com/JoinMarket-Org/joinmarket/wiki/Configuring-with-joinmarket.cfg#input-merging-policy
+
+The value of `gradual` or `greedy` is usually good for keeping the number of inputs from getting too large.
+
 ## Modifying the algorithm
 If you are a programmer you could try creating your own algorithm for the yield generator.
 
