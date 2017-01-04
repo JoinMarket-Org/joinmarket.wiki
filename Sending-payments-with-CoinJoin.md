@@ -30,6 +30,8 @@ The -w or --wait-time parameter controls how much the bot will wait for orders t
 
 ## Patient Send Payment
 
+###Note that this is in the as-yet unreleased version of JoinMarket
+
 Very similar to **sendpayment.py** but will act as a market maker for a given amount of time. If another bot starts a coinjoin, **patientsendpayment.py** will put the desired address as the destination. After the time limit is up, the bot will cancel its order and start a coinjoin with other market makers.
 
 To avoid address reuse, the bot can accept many addresses to send to. For example:
