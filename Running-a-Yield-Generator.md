@@ -32,7 +32,7 @@ Open one of the files called yield-generator-*.py in a text editor and edit the 
 	mix_levels = 5
 
 Meaning of fields:
-+ txfee. The yield generators contribution to the miner fee. Too low and your coins may be locked up unconfirmed for some time. Too high and your earnings will be low. You may wish to deliberately set this much lower than 0.2% to ensure you'll get a join sooner.
++ txfee. The yield generators contribution to the miner fee.
 + ordertype. One of 'reloffer' or 'absoffer'.
 + cjfee_r. Your offered coinjoin fee as a fraction of the coinjoin amount (for 'reloffer'). Takers pay this to you.
 + cjfee_a. Your offered coinjoin fee as an absolute number of satoshis (for 'absoffer')
