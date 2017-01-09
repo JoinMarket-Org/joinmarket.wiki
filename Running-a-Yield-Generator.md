@@ -21,7 +21,7 @@ You will need to:
 + Wait and be patient. The volume of joins is always dependent on the number of takers. You should see a number of user names posting offers at least every few minutes in the IRC chat. A successful join may take a day or longer to appear.
 
 ## Running
-Open one of the files called yield-generator-*.py in a text editor and edit the configuration. Currently these are the fields. Most of them can just be left at the default values.
+Open one of the two built-in yield generators: yield-generator-basic.py or yg-pe.py in a text editor and edit the configuration. Currently these are the fields. Most of them can just be left at the default values.
 
 	txfee = 1000
 	cjfee_a = 2000
