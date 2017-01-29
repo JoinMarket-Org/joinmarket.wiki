@@ -116,6 +116,16 @@ In the event of bitcoins stuck in the wallet use the -p command line flag to pri
 	for mixdepth=1 balance=0.00000000btc
 	$
 
+The above method still requires synchronizing the JoinMarket wallet. In the case where this isn't possible, individual private keys can still be exported.
+
+	$ python wallet-tool.py -H m/0/0/0/000 wallet.json dumpprivkey
+	Enter wallet decryption passphrase: 
+	Ky1bG7ba51yUE8rfvTTTUyZr1z4aKJEdfAbUo5iDLoTQK8HSJZNR
+
+	$ python wallet-tool.py -H m/0/0/0/001 wallet.json dumpprivkey
+	Enter wallet decryption passphrase: 
+	L3eKPoMrHbfK96Lp3jZNJgxzUyqceJ4JwD9dZ8hqLSxp2hrHwnCb
+
 <a name="history" />
 ## Wallet History
 The wallet transaction history can be displayed. Requires [running with a Bitcoin full node](https://github.com/JoinMarket-Org/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node). Prints a summary for every transaction. If you have numpy/scipy installed it also calculates the effective interest rate you achieved as if your yield-generator was a savings account.
