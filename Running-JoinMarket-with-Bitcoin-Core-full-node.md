@@ -87,7 +87,7 @@ First time using a new wallet requires several addresses to be imported. JoinMar
 
 If you're using an entirely new wallet, you can just run the wallet-tool.py command line again.
 
-If you're recovering an old wallet then Bitcoin Core must be restarted with -rescan option.
+If you're recovering a wallet from seed on a new Bitcoin Core instance then it must be restarted with -rescan option.
 
     $ bitcoind -rescan
 
