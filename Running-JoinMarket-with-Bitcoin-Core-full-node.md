@@ -53,8 +53,6 @@ Example [*bitcoin.conf*](https://en.bitcoin.it/wiki/Running_Bitcoin#Bitcoin.conf
     walletnotify=curl -sI --connect-timeout 1 http://localhost:62602/walletnotify?%s
     alertnotify=curl -sI --connect-timeout 1 http://localhost:62602/alertnotify?%s
 
-Note that if you keep your copy of the blockchain in a custom [data directory](https://en.bitcoin.it/wiki/Data_directory) other than the default one (~/.bitcoin on Ubuntu), then the [bitcoin.conf](https://en.bitcoin.it/wiki/Running_Bitcoin#Bitcoin.conf_Configuration_File) file has to be in your *datadir* folder.
-
 ## Configuring joinmarket.cfg
 
 In the `joinmarket.cfg` file set the `blockchain_source` parameter to `bitcoin-rpc`. Also set the configuration options required. For example
