@@ -88,7 +88,7 @@ The `showseed` command will display the mnemonic for an existing wallet file, in
 
 <a name="privkeys" />
 ## Recovering Private Keys
-In the event of bitcoins stuck in the wallet use the -p command line flag to print out private keys, which can be imported into another wallet.
+In the event of bitcoins stuck in the wallet, or simply wanting to use the features of a different wallet software, use the -p command line flag to print out private keys, which can be imported into another wallet. However, if you are running a full node as the backend to joinmarket, do not use the bitcoin core wallet that is used during that time because joinmarket stores the public keys of it's wallet in the bitcoin core wallet as watch-only addresses in an account named after the joinmarket wallet. If you import a private keys with a different account name in the same bitcoin core wallet, joinmarket will crash when it tries to sync on startup.
 
 	$ python wallet-tool.py -p wallet.json
 	Enter wallet decryption passphrase: 
