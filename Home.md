@@ -21,4 +21,4 @@ Key features:
 - Tumble your coins actively by [running the tumbler script](https://github.com/chris-belcher/joinmarket/wiki/Step-by-step-running-the-tumbler), which does repeated CoinJoins to restore privacy where it has been compromised.
  
 ## Binary distribution
-[Joinmarket-Qt](https://github.com/JoinMarket-Org/JMBinary) is not currently being maintained or updated.
+An updated [Joinmarket-Qt GUI binary](https://github.com/AdamISZ/joinmarket-clientserver/releases) and [python source version](https://github.com/AdamISZ/joinmarket-clientserver/tree/master/scripts) are in testing; these are an extension of the earlier versions (no longer supported) that were hosted [here](https://github.com/JoinMarket-Org/JMBinary).
