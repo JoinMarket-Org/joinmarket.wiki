@@ -1,4 +1,4 @@
-**create-unsigned-tx.py** is a bot that creates CoinJoin transactions that spend from user-given input UTXOs (Unspent Transaction Outputs). The script returns a partially-signed transaction which the user has to sign and broadcast themselves using other tools.
+`create-unsigned-tx.py` is a script that creates CoinJoin transactions that spend from user-given input UTXOs (Unspent Transaction Outputs). The script returns a partially-signed transaction which the user has to sign and broadcast themselves using other tools.
 
 Example uses are for spending from cold storage where the private key must not be on an internet-connected machine, or for spending from a p2sh multisig address where multiple people must sign the transaction. The script obtains transaction inputs and signatures from makers. Note that makers are under no obligation not to double-spend their inputs until they see a complete transaction broadcast on the bitcoin network. If those makers get another coinjoin deal, they may use the same UTXOs. Therefore a user of `create-unsigned-tx.py` must be quick in signing and broadcasting their transaction.
 
@@ -8,35 +8,59 @@ Testnet is used for all examples here. It's highly recommended to get comfortabl
 
 **TODO: The following sections are incorrect as of 0.2.0 (no auth utxo, but a different restriction applies).**
 
-## Authentication UTXO
+## Commitment UTXO
 
-In the JoinMarket protocol, communication is encrypted and authenticated between taker and maker. One of the pay-to-pubkey-hash inputs is used to authenticate the encrypted channel. The UTXO doesn't have to be worth much bitcoin but it and it's private key must be there. Note that the private key is prompted for on stdin to stop it appearing in `.bash_history` or `ps`.
+In the JoinMarket protocol, a taker must send a commitment hash of a UTXO to makers. For all the details see the article on [commitments to UTXOs](/JoinMarket-Org/joinmarket/wiki/Sourcing-commitments-for-joins). The quick version is that to use `create-unsigned-tx.py` you'll need a UTXO that lives on a pay-to-pubkey-hash address (that starts with 1) with a value at least 20% of the coinjoin amount you intend to send and it needs to have at least 5 confirmations.
+
+These commitments must be created using the `add-utxo.py` tool before using `create-unsigned-tx.py` in the `cmttools` directory in JoinMarket's root. They are stored in and read from the file `commitments.json` in the same directory.
 
 ## Example: Spending from Cold Storage
 
-For the auth UTXO we will use `0531dec28f2436787bb9c638779f8a46ffcb20fcc9360664a6353b57cbf7a2ad:2` which is on the address `myLumLZykEuvNhL4WP4HJ5wkGZLRc55wih` and has a corresponding private key `cPWeLjzahLWtx7Bq1ro7f5b2sikU7H3eJAFueGrWczanq4urg1Wr`.
+Say we have coins in cold storage that we want to spent without their private keys touching the internet. This section is how to spend from them with a coinjoin created by JoinMarket.
 
-We want to spend from the UTXO `d056b6160f7181f61f3d3f85a187432b1cd4ba3f1bb32e24d414e0b659227a47:1` from cold storage. We'll be sending 1btc to `mrooPrd91PauYzeW8ekLfEX9zdFwa8UBzk` with change going back to cold storage in `mnGeND9aE14sdaSGu2XauHqwu3C5x52HDh`. These UTXOs can be found using a web API or the `listunspent` command on many popular wallets like Bitcoin Core or Electrum.
+We have a coin on cold storage address `mwvrsQkPWQFdMfYShxZuUH76SMzFubrviF` and it's worth *1btc*. The corresponding private keys is `cQPsNTqsXpAdH9Z5qayUNTjxJRhLWXMmwZYfBi9F2Nf5ymiRWhMY`. We will spend this coin in the coinjoin and also use it to create a commitment hash. The UTXO can be found using the `listunspent` command on many popular wallets like Bitcoin Core or Electrum, or looked up with a blockchain explorer.
 
-Run the JoinMarket script.
+In our situation we use `listunspent` on Bitcoin Core having previously used `importaddress` with the cold storage address.
 
-    $ python create-unsigned-tx.py -N 1 0531dec28f2436787bb9c638779f8a46ffcb20fcc9360664a6353b57cbf7a2ad:2 100000000 mrooPrd91PauYzeW8ekLfEX9zdFwa8UBzk mnGeND9aE14sdaSGu2XauHqwu3C5x52HDh d056b6160f7181f61f3d3f85a187432b1cd4ba3f1bb32e24d414e0b659227a47:1
+    listunspent
+    [
+       {
+        "txid": "27fa37f165b7dabba079fa7ac2df83963fe4109d0bef9d182a4047dbaa02441e",
+        "vout": 0,
+        "address": "mwvrsQkPWQFdMfYShxZuUH76SMzFubrviF",
+        "account": "",
+        "scriptPubKey": "76a914b40777973aa73776a7a4d6d7bb5fa421a311f1c688ac",
+        "amount": 1.00000000,
+        "confirmations": 5,
+        "spendable": false,
+        "solvable": false
+      }
+    ]
 
-Input the private key of the auth UTXO when prompted.
+From there we see the UTXO is `27fa37f165b7dabba079fa7ac2df83963fe4109d0bef9d182a4047dbaa02441e:0`.
 
-    input private key for myLumLZykEuvNhL4WP4HJ5wkGZLRc55wih :cPWeLjzahLWtx7Bq1ro7f5b2sikU7H3eJAFueGrWczanq4urg1Wr
+On the cold storage machine we install JoinMarket and navigate to the `cmttools` directory.
+
+    joinmarket/cmttools$ echo "27fa37f165b7dabba079fa7ac2df83963fe4109d0bef9d182a4047dbaa02441e:0,cQPsNTqsXpAdH9Z5qayUNTjxJRhLWXMmwZYfBi9F2Nf5ymiRWhMY" | python add-utxo.py -r /dev/stdin
+    done
+    joinmarket/cmttools$
+
+Then we transfer the `commitments.json` file over to our internet-connected computer.
+
+We will send *0.75btc* to `n1V19zGgAMpgxrmPK6du2TCFAsyqPDkuV7` with leftover change sent back to cold storage at `mosvk9f5U7GPZZq5ha5nRXFWXE1QXqG3xk`.
+
+    $ python create-unsigned-tx.py -N 2 75000000 n1V19zGgAMpgxrmPK6du2TCFAsyqPDkuV7 mosvk9f5U7GPZZq5ha5nRXFWXE1QXqG3xk 27fa37f165b7dabba079fa7ac2df83963fe4109d0bef9d182a4047dbaa02441e:0
 
 Allow the bot to connect to the marketplace and create the coinjoin deal. Finally we see
 
-> [2015/10/03 19:14:23] timeout thread woken by notify(), makers responded in time
+> 2017-03-11 22:45:39,408 [MCThread    ] [INFO ]  all makers have sent their signatures
+> unsigned tx = 
 
-> unsigned tx =
+> 01000000094cd86a6077aafefc48762db5fd771011e092f8a834be3efc1a81338dee62ed7b010000006b483045022100eaa549d8b44c1b567a2f1b8bdd0edf56a55b0ac9377107b70c3ca6ddc3ce10890220028f9f099be8e58e339dbc9d9903c49a9f83d70b4e1dfd8222777c23100e40420121023a9a820a16de75760f43485af1eb15b3132118e9dec7322747c5d3ddc1c995feffffffffa21ae3213866166e73de8ca5acb910b0ea612b9ca81e85d6383a1e166dcc116c010000006a4730440220594ca551fb47a5341b3a4044f64b9862030accb4d6c866ccbd5d3311b3204d8802205f77c836fc4123ded8df77c7095157e335d053d56adb2714b2cef155f65651940121029b48b8a9685f9f781b82155fb76872e2a003eddbeb8f9fa45fe9eeac78d71be9ffffffff783a0a800be831af23cfe5d6ad74dd863fe5e6ae96adae94d20144699c7b1f62010000006b483045022100855548c321071bccad0d9cfeeb9798b39d7f4ebb22728b478aeafc8935bfeb20022013f0801b6fe4f8482e46710e82e0ee5f6a3c2c7c8396e640490d2372b33f3e32012102a4b0c25cb008ba02a251d237e56d171f6d302cf9db7c034756b4453ed76ef79cffffffff5c1830dd950bfd2acaf132a84a856cdbb881c0109928f577acd3c1de8fb030dd000000006b483045022100c736eb76546ee2c65b2c75d02e6b22977902f6227c036035100b6fde8826c09702200aaae019fbff84a1cdfaa07249a55421cbc7d0ab2364345840ddaf3f31598ad201210315353bfd96f199b8fec0dd591c40e3f9659353927ba5b280739be1b944dfcfd8ffffffffb17bec638799a1676559f01bc2e46ffcdf6e603615e99f77c6475de0de830831030000006a47304402205a5aac8b96aa91e89571e42833549a7398d37a22e23163a02f1202c7e3863f550220580a4c304d434f1286de9ac200132fa16e44eca45227401e62d1bcfafe70fd9701210326e17ae0136ccf2be0a6e434071d95aa6d54755e5fd75fcdd2cb0feed12617e2ffffffff0812fb7157a02af0dbc4d6573e89ed6b3c95cbf3b8144a1302072f9d6cb57464020000006b483045022100f05c53a530d731166d333aafb69bfe5de7b0b380cf19116e01535ba24c41054b022002e4ae263f5c8eefa3b5c97989ce19fa689fd83fc0bbcdaa8c94460e428f1e7d012102f5833b95f0e21fd636eb60184094ff7d9d5124b27d52f95005bf6f6416c0ad62ffffffff05a29f9d97a75a601d774ed6c776a8feeffb8fc750bf41fe5b8ed316c050a0bd020000006a4730440220294c5c3b029fed087879acb158f823b10e4fc44bc257c172ab2bf0d7956dd9f10220674ffad230fefca5586d58c0bfe9226996dade4da7862574d601cb1e4f0c465d012102fbb573270edcbce7d4cd867e8221843d63e72641260697f59a672cafc254e639ffffffff1e4402aadb47402a189def0b9d10e43f9683dfc27afa79a0bbdab765f137fa270000000000ffffffff2d0c39c4d35b574624cded4868e9ae59d4162d6acc2f24883ce7d0379bc070b8040000006b483045022100fc30c145a08edec81ffca414e3bc23e6996528aa08b03217275812784cd07e9e02200ae59dad61959008ebfbc955ea48cde5975eb4d131c55f29ab6750410a77426d01210218ffb4b509af6e298df1f0acc295a5d30240ac4bdd4537efe13b2cf76aa0e3acffffffff067f0a7a01000000001976a9145bb87291b8d83f474fb826b4f375f642e7b2d19688acc0687804000000001976a914817c1724fe00e3d93e38a7dbc41bc5c72817a2b088acc0687804000000001976a914f0089a83843f82adbef71a82ff45ba5311af9c0888ac1ea33d00000000001976a9148e0c50432ef4c9b4be6d5d7577063a061ed18a7d88acc0687804000000001976a914db04126aa9208e051b75587ab9b0c691080409b688acf0325519000000001976a9144f6aa4d85de93c632c5f59f406e587e5406c871288ac00000000
 
-> 0100000003ada2f7cb573b35a6640636c9fc20cbff468a9f7738c6b97b7836248fc2de3105040000006a473044022034516f89b849b97eb0ea373cc61563c193df77e2a8f1ceca6b83627cb41a71020220788495dc320076e6891ebd8b7ec27930f6f3ec71c24d369bf1eefb5e66877c46012102505afd8cf9f31b6fdd60d686a270a3fd1e2a9e5f266714184ac6c4e9d2f5db29ffffffffada2f7cb573b35a6640636c9fc20cbff468a9f7738c6b97b7836248fc2de3105020000006b483045022100fbd4235492e70ca10902046bdc98272d244d48010c2d603345cc0cca035bf775022062b8d5e979c34e71410351e202d8930d6d23b700ee0565dc68cc7099807792a8012102b6857d182cdf24ccd6d4e90590d846ec4fe8a4de3a1708b8c2c6d28f28c22465ffffffff477a2259b6e014d4242eb31b3fbad41c2b4387a1853f3d1ff681710f16b656d00100000000ffffffff0400e1f505000000001976a9147bd90691aa0c77ad65ca7258a4564ca02b9b9e4288ac00e1f505000000001976a9148796d5545d1141d44fa89b527f37112dc320719a88acd7cad802000000001976a9144a141758a37c5e39f97caef7becf5169fea27cd188ac3ac3a900000000001976a9140def9bc5fbcf0e103cc669f538ae73377f80e30688ac00000000
-	
-> [2015/10/03 19:14:23] created unsigned tx, ending
+> 2017-03-11 22:45:39,409 [MCThread    ] [INFO ]  created unsigned tx, ending
 
-That transaction hex string can be transfered to cold storage and signed in the usual way. After broadcasting the result is http://tbtc.blockr.io/tx/info/e5ec00488acee87927290d1fde9ac959d8ea0f2228ef581ec93ca3bf172a157f
+That transaction hex string can be transferred to the cold storage machine and signed in the usual way. After broadcasting the result is https://tbtc.blockr.io/tx/info/2c917842299070dd6e26128f24fc1692170fec9b5e71deb0b9bb0a2b271f6c69
 
 ## Example: Spending from a 2-of-3 Multisig Address.
 
