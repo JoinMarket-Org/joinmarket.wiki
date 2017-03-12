@@ -10,7 +10,7 @@ Testnet is used for all examples here. It's highly recommended to get comfortabl
 
 ## Commitment UTXO
 
-In the JoinMarket protocol, a taker must send a commitment hash of a UTXO to makers. For all the details see the article on [commitments to UTXOs](/JoinMarket-Org/joinmarket/wiki/Sourcing-commitments-for-joins). The quick version is that to use `create-unsigned-tx.py` you'll need a UTXO that lives on a pay-to-pubkey-hash address (that starts with 1) with a value at least 20% of the coinjoin amount you intend to send and it needs to have at least 5 confirmations.
+In the JoinMarket protocol, a taker must send a commitment hash of a UTXO to makers. For all the details see the article on [commitments to UTXOs](/JoinMarket-Org/joinmarket/wiki/Sourcing-commitments-for-joins). The quick summary is that to use `create-unsigned-tx.py` you'll need a UTXO that lives on a pay-to-pubkey-hash address (that starts with 1) with a value at least 20% of the coinjoin amount you intend to send and it needs to have at least 5 confirmations.
 
 These commitments must be created using the `add-utxo.py` tool before using `create-unsigned-tx.py` in the `cmttools` directory in JoinMarket's root. They are stored in and read from the file `commitments.json` in the same directory.
 
