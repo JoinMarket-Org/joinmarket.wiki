@@ -6,9 +6,9 @@ Example uses are for spending from cold storage where the private key must not b
 
 Testnet is used for all examples here. It's highly recommended to get comfortable with them before trying this with real bitcoins. Read `python create-unsigned-tx.py --help` for a detailed view of the options and ordering of arguments. Many options are similar to ones used in `sendpayment.py`
 
-## Commitment UTXO
+## PoDLE Commitment UTXO
 
-In the JoinMarket protocol, a taker must send a commitment hash of a UTXO to makers. For all the details see the article on [commitments to UTXOs](/JoinMarket-Org/joinmarket/wiki/Sourcing-commitments-for-joins). The quick summary is that to use `create-unsigned-tx.py` you'll need a UTXO that lives on a pay-to-pubkey-hash address (that starts with 1) with a value at least 20% of the coinjoin amount you intend to send and it needs to have at least 5 confirmations.
+In the JoinMarket protocol, a taker must send a PoDLE commitment hash of a UTXO to makers. For all the details see the article on [commitments to UTXOs](/JoinMarket-Org/joinmarket/wiki/Sourcing-commitments-for-joins). The quick summary is that to use `create-unsigned-tx.py` you'll need a UTXO that lives on a pay-to-pubkey-hash address (that starts with 1) with a value at least 20% of the coinjoin amount you intend to send and it needs to have at least 5 confirmations.
 
 These commitments must be created using the `add-utxo.py` tool before using `create-unsigned-tx.py` in the `cmttools` directory in JoinMarket's root. They are stored in and read from the file `commitments.json` in the same directory.
 
@@ -16,7 +16,7 @@ These commitments must be created using the `add-utxo.py` tool before using `cre
 
 Say we have coins in cold storage that we want to spent without their private keys touching the internet. This section is how to spend from them with a coinjoin created by JoinMarket.
 
-We have a coin on cold storage address `mwvrsQkPWQFdMfYShxZuUH76SMzFubrviF` and it's worth *1btc*. The corresponding private keys is `cQPsNTqsXpAdH9Z5qayUNTjxJRhLWXMmwZYfBi9F2Nf5ymiRWhMY`. We will spend this coin in the coinjoin and also use it to create a commitment hash. The UTXO can be found using the `listunspent` command on many popular wallets like Bitcoin Core or Electrum, or looked up with a blockchain explorer.
+We have a coin on cold storage address `mwvrsQkPWQFdMfYShxZuUH76SMzFubrviF` and it's worth *1btc*. The corresponding private keys is `cQPsNTqsXpAdH9Z5qayUNTjxJRhLWXMmwZYfBi9F2Nf5ymiRWhMY`. We will spend this coin in the coinjoin and also use it to create a PoDLE commitment hash. The UTXO can be found using the `listunspent` command on many popular wallets like Bitcoin Core or Electrum, or looked up with a blockchain explorer.
 
 In our situation we use `listunspent` on Bitcoin Core having previously used `importaddress` with the cold storage address.
 
@@ -75,13 +75,13 @@ We use the Bitcoin Core RPC console.
 
 We send 0.07 btc and 0.03 btc to the address `2NFyzzP4zZUystfEAjoPKyY9zC13scjfGxB` which results in UTXOs `2d5ad182e2bbfb7b69473a21ab11699f1ef48711f58ed8dc9ef0af00bd54e03c:0` and `0e5191c7ca9a7f2802ebcac8fd94758baaea60be351112f39cd0c3cdbcb996d7:0`.
 
-We also need to commitment hashes, get them from our normal joinmarket wallet.
+We also need to obtain PoDLE commitment hashes, get them from our normal joinmarket wallet.
 
 	$ python add-utxo.py -w testnet-wallet.json
 	done
 	$
 
-We want to send the entire amount to `mqZa1zbDg5RHVYbX6ea1QxPuuxAyuGVSoK`.
+We want to send the entire amount from the multisig address to `mqZa1zbDg5RHVYbX6ea1QxPuuxAyuGVSoK`.
 
 	$ python create-unsigned-tx.py -N 2 0 mqZa1zbDg5RHVYbX6ea1QxPuuxAyuGVSoK anything-here 2d5ad182e2bbfb7b69473a21ab11699f1ef48711f58ed8dc9ef0af00bd54e03c:0 0e5191c7ca9a7f2802ebcac8fd94758baaea60be351112f39cd0c3cdbcb996d7:0
 
