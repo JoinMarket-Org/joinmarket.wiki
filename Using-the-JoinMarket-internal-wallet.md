@@ -12,6 +12,7 @@ For many JoinMarket applications, like the tumbler, yield generator and patient 
 - 9. [What is the Gap Limit](#gaplimit)
 
 <a name="generate" />
+
 ## Creating a Wallet
 Run wallet-tool.py with the 'generate' method. Write down the 12 word seed on paper.
 
@@ -27,6 +28,7 @@ Run wallet-tool.py with the 'generate' method. Write down the 12 word seed on pa
 	$
 
 <a name="funding" />
+
 ## Funding Wallet and Displaying Balance
 Run wallet-tool.py with the name of your wallet file as first argument. Bitcoins should be sent to empty external addresses (sometimes known as receive addresses.) **Note for Joinmarket 0.2** : read the instructions [here](https://github.com/JoinMarket-Org/joinmarket/wiki/Sourcing-commitments-for-joins) before funding the wallet. Empty internal addresses (also known as change addresses) are hidden by default. Using 'displayall' as the second argument will show all addresses in wallet, including empty used ones.
 
@@ -59,6 +61,7 @@ Run wallet-tool.py with the name of your wallet file as first argument. Bitcoins
 The BIP32 xpub keys of each external branch are there to help users avoid address re-use.
 
 <a name="recover" />
+
 ## Recovering a Wallet from mnemonic
 In the event of loss of encrypted wallet file, use the 12 word seed to recover by running wallet-tool.py with 'recover' as first argument.
 
@@ -81,12 +84,14 @@ Another possible cause is you were running the tumbler script and it was stopped
 	$ python wallet-tool.py -m 15 my-wallet-file.json
 
 <a name="mnemonic" />
+
 ## Recovering a Wallet's Mnemonic Phrase
 The `showseed` command will display the mnemonic for an existing wallet file, in case you've forgotten it. **It is highly recommended to keep a written backup of this phrase, lest you forget it!**
 
 	$ python wallet-tool.py wallet.json showseed
 
 <a name="privkeys" />
+
 ## Recovering Private Keys
 In the event of bitcoins stuck in the wallet, or simply wanting to use the features of a different wallet software, use the -p command line flag to print out private keys, which can be imported into another wallet. However, if you are running a full node as the backend to joinmarket, do not use the bitcoin core wallet that is used during that time because joinmarket stores the public keys of it's wallet in the bitcoin core wallet as watch-only addresses in an account named after the joinmarket wallet. If you import a private keys with a different account name in the same bitcoin core wallet, joinmarket will crash when it tries to sync on startup.
 
@@ -127,6 +132,7 @@ The above method still requires synchronizing the JoinMarket wallet. In the case
 	L3eKPoMrHbfK96Lp3jZNJgxzUyqceJ4JwD9dZ8hqLSxp2hrHwnCb
 
 <a name="history" />
+
 ## Wallet History
 The wallet transaction history can be displayed. Requires [running with a Bitcoin full node](https://github.com/JoinMarket-Org/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node). Prints a summary for every transaction. If you have numpy/scipy installed it also calculates the effective interest rate you achieved as if your yield-generator was a savings account.
 
@@ -149,6 +155,7 @@ You can create a csv file for opening with spreadsheet software:
 	$ python wallet-tool.py --csv wallet.json history > history.csv
 
 <a name="importprivkeys" />
+
 ## Importing External Private Keys
 
 Individual private keys can be imported into JoinMarket wallets by using the 'importprivkey' method. Multiple private keys are imported by separating them with commas or spaces. Use the '-M' flag to control which mixing depth the private keys are imported into.
@@ -191,6 +198,7 @@ These keys now appear in the wallet in that mixing depth.
 	$
 
 <a name="structure" />
+
 ## What is the BIP32 wallet structure
 ### The Mixing Depth Concept
 
@@ -206,6 +214,7 @@ An example of the different identities being used is to not leak a lower limit o
     m/0/n/1/k - kth internal address, for mixing depth n
 
 <a name="gaplimit" />
+
 ## What is the Gap Limit?
 
 With a deterministic wallet you create a sequence of bitcoin addresses and private keys from an initial seed. This list is the same every time it's generated, it means the entire wallet can be backed up by saving only the initial seed.
