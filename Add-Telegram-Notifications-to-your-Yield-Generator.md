@@ -5,7 +5,7 @@
 # There are two steps to get YG notifications in Telegram:
 
 ### 1. Get a API-Key and figure out the ChatID between you and the Bot
- 1. In Telegram open a Chat with @GodFather
+ 1. In Telegram open a Chat with @BotFather
  2.  Type `/newbot` and follow the instructions
  3. Copy the http access token
  4. Find your chat ID
