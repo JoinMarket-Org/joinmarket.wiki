@@ -197,6 +197,12 @@ These keys now appear in the wallet in that mixing depth.
 	total balance = 0.00000000btc
 	$
 
+### Importing Non-Interactively
+
+By default, importing private keys is done interactively by the script asking for them via stdin, This avoids the key appearing in the `.bash_history` file or `ps` process. Despite this if you want to import private keys non-interactively this is possible.
+
+	$ python wallet-tool.py wallet.json importprivkey cli-import-WARNING-DANGEROUS-DONT-USE-WITHOUT-UNDERSTANDING KzHJDZrSmmwkZKdLNS8L91qGsL9By6b48deaZRExBg4vAiyiBE7V
+
 <a name="structure" />
 
 ## What is the BIP32 wallet structure
