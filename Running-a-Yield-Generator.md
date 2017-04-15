@@ -29,7 +29,6 @@ Open one of the two built-in yield generators: yield-generator-basic.py or yg-pe
 	ordertype = 'reloffer'
 	nickserv_password = ''
 	minsize = int(1.2 * txfee / float(cjfee)) #minimum size is such that you always net profit at least 20% of the miner fee
-	mix_levels = 5
 
 Meaning of fields:
 + txfee. The yield generators contribution to the miner fee.
