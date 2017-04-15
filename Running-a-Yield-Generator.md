@@ -3,7 +3,7 @@ Yield generator is a JoinMarket bot which does market-making of CoinJoins to pro
 ## A few words
 First thing to understand is that this is not a bank account with a guaranteed interest rate. You are selling a product, namely coinjoins, and your customers can take it or leave it depending on your offered fee, range of available coinjoining, internet speed, latency and so on. Most of the actual decision-making is done by software bots rather than humans but the same principles apply. The algorithm for market takers remembers yield generators they previously dealt with and avoid those who did not offer a good experience. You have an incentive to be on your best behavior.
 
-###Things You Need
+### Things You Need
 + A local Bitcoin full node running with JoinMarket. Using a method that queries a third-party server (like blockr.io or electrum servers) is slower, is more likely to hang or crash and generally makes the user experience worse. **It also reveals your addresses to the server operator!**
 + A reliable, relatively fast, always-on internet connection. CoinJoins require multiple people to take part, if one yield generator times-out or is slow, the entire process is held up or must be restarted. People are looking for joins 24/7, so you'll need to run Joinmarket all the time to make joins as well. The entire point of a market maker is to offer a deal immediately, without any waiting or hold-ups.
 + A wide range of coinjoin amounts. If you can only offer from zero to 10000 satoshi, you're unlikely to get many coinjoin deals. The bigger your balance, the better.
@@ -25,7 +25,7 @@ Open one of the two built-in yield generators: yield-generator-basic.py or yg-pe
 
 	txfee = 1000
 	cjfee_a = 2000
-	cjfee_r = '0.002' # 0.2% fee
+	cjfee_r = '0.0002' # 0.02% fee
 	ordertype = 'reloffer'
 	nickserv_password = ''
 	minsize = int(1.2 * txfee / float(cjfee)) #minimum size is such that you always net profit at least 20% of the miner fee
