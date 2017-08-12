@@ -111,6 +111,17 @@ It has simple options for changing the bitcoin network, blockchain source and ir
 When setting blockchain_source to `bitcoin-rpc` and using the rpc options, read this:
 See also: https://github.com/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node
 
+### Location of joinmarket.cfg and paths from which to execute JoinMarket scripts
+
+joinmarket.cfg should be placed in scripts subdirectory and JoinMarket scripts should be executed from the same location. For example, to show your default wallet's seed using wallet-tool.py, change to your JoinMarket's scripts subdirectory and run it from there, you may need to do something like this:
+
+```
+# cd ${YOUR-JOINMARKET-DIRECTORY}/scripts
+python wallet-tool.py wallet.json showseed
+```
+
+Wallet files are created and stored under scripts/wallets.
+
 ### Connecting with Tor
 
 You need Tor running locally. Change the host field to the cyberguerrilla onion, enable socks5 and ssl.
