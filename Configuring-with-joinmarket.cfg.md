@@ -111,16 +111,19 @@ It has simple options for changing the bitcoin network, blockchain source and ir
 When setting blockchain_source to `bitcoin-rpc` and using the rpc options, read this:
 See also: https://github.com/chris-belcher/joinmarket/wiki/Running-JoinMarket-with-Bitcoin-Core-full-node
 
-### Location of joinmarket.cfg and paths from which to execute JoinMarket scripts
+### Locations of joinmarket.cfg, wallet file(s) and paths from which to execute JoinMarket scripts
 
-joinmarket.cfg should be placed in scripts subdirectory and JoinMarket scripts should be executed from the same location. For example, to show your default wallet's seed using wallet-tool.py, change to your JoinMarket's scripts subdirectory and run it from there, you may need to do something like this:
+A default joinmarket.cfg is created on on install in JoinMarket directory. JoinMarket scripts should be executed from the same location. For example, to show your default wallet's seed using wallet-tool.py, first change to JoinMarket directory where the script is located and then execute it like so:
 
 ```
-# cd ${YOUR-JOINMARKET-DIRECTORY}/scripts
 python wallet-tool.py wallet.json showseed
 ```
 
-Wallet files are created and stored under scripts/wallets.
+Tips: 
+
+* If joinmarket.cfg is removed from JoinMarket directory, a default joinmarket.cfg will be re-created on first run (from this directory) with a valid wallet file.
+* When you execute wallet-tool.py from directory where this script is located, it will search for the wallet file in wallets subdirectory where ${YOUR-WALLET-NAME}.json can be found.
+* Running JoinMarket scripts from other locations may result in unpredictable behavior (such as errors).
 
 ### Connecting with Tor
 
