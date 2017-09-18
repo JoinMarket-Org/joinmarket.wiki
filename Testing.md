@@ -4,12 +4,12 @@ An installation of Bitcoin Core (it doesn't have to be running or synchronized, 
 
 You'll need to know the path to your `bitcoind` and `bitcoin-cli` commands (see below), although they will be picked up as default if you miss out the `btcroot` option.
 
-**Note: Commands prefaced with $ are run from the root joinmarket directory.**
+** Note: Commands prefaced with $ are command line commands and run from the main joinmarket dir **
 
-Create a default joinmarket config:  
+Create a default joinmarket config:
 `$ cp test/regtest_joinmarket.cfg joinmarket.cfg`
 
-Create a testing-specific bitcoin_test.conf: 
+Create a testing-specific bitcoin_test.conf in bitcoin core dir: 
 Linux:  
 `$ touch ~/.bitcoin/bitcoin.conf ~/.bitcoin/bitcoin_test.conf `
 
