@@ -4,16 +4,31 @@ An installation of Bitcoin Core (it doesn't have to be running or synchronized, 
 
 You'll need to know the path to your `bitcoind` and `bitcoin-cli` commands (see below), although they will be picked up as default if you miss out the `btcroot` option.
 
-You'll need to do `cp test/regtest_joinmarket.cfg joinmarket.cfg` from the root joinmarket directory. And if necessary, edit the `rpc_password` field in that file, to correspond with what you give for `--btcpwd` in the below (or just use the default given). Then you must also make sure that the same rpcpassword is set in your chosen `bitcoin.conf` file. You'll almost certainly want an independent `bitcoin.conf` kept in a separate location for the tests, in which you only really need to set the `rpcuser` and `rpcpassword` options, and don't forget to change the listening port to 62612 (not 62602, which is for regular joinmarket):
+**Note: Commands prefaced with $ are run from the root joinmarket directory.**
 
-```
-rpcuser=bitcoinrpc
-rpcpassword=123456abcdef
-walletnotify=curl -sI --connect-timeout 0.1 http://localhost:62612/walletnotify?%s
-alertnotify=/usr/bin/wget -q --spider --timeout=0.5 --tries=1 http://localhost:62612/alertnotify?%s
-```
+Create a default joinmarket config:  
+`$ cp test/regtest_joinmarket.cfg joinmarket.cfg`
 
-Also needed: an instance of `miniircd`, a lightweight IRC server. From within the joinmarket root directory (same level as README.md), do a git clone of https://github.com/Joinmarket-Org/miniircd. It will then be picked up automatically by the test setup script.
+Create a testing-specific bitcoin_test.conf: 
+Linux:  
+`$ touch ~/.bitcoin/bitcoin.conf ~/.bitcoin/bitcoin_test.conf `
+
+OSX:  
+`$ touch $HOME/Library/Application\ Support/Bitcoin/bitcoin_test.conf`
+
+Edit the above file to match your joinmarket.conf rpcuser and rpcpassword:  
+> #rpc_user value from joinmarket.conf  
+> rpcuser=bitcoinrpc  
+> #rpc_password value from joinmarket.conf  
+> rpcpassword=123456abcdef  
+> #testing-specific port  
+> rpcport=62612  
+> walletnotify=curl -sI --connect-timeout 0.1 http://localhost:62612/walletnotify?%s  
+> alertnotify=/usr/bin/wget -q --spider --timeout=0.5 --tries=1 http://localhost:62612/alertnotify?%s  
+
+
+Install miniircd (lightweight IRC server):  
+`$ git clone https://github.com/Joinmarket-Org/miniircd`
 
 ###Running tests
 
