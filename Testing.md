@@ -9,10 +9,9 @@ You'll need to know the path to your `bitcoind` and `bitcoin-cli` commands (see 
 Create a default joinmarket config:
 `$ cp test/regtest_joinmarket.cfg joinmarket.cfg`
 
-Create a testing-specific bitcoin_test.conf in bitcoin core dir: 
+Create a testing-specific bitcoin_test.conf in bitcoin core dir:  
 Linux:  
-`$ touch ~/.bitcoin/bitcoin.conf ~/.bitcoin/bitcoin_test.conf `
-
+`$ touch ~/.bitcoin/bitcoin.conf ~/.bitcoin/bitcoin_test.conf`  
 OSX:  
 `$ touch $HOME/Library/Application\ Support/Bitcoin/bitcoin_test.conf`
 
