@@ -6,7 +6,7 @@ You'll need to know the path to your `bitcoind` and `bitcoin-cli` commands (see 
 
 ** Note: Commands prefaced with $ are command line commands and run from the main joinmarket dir **
 
-Create a default joinmarket config:
+Create a default joinmarket config:  
 `$ cp test/regtest_joinmarket.cfg joinmarket.cfg`
 
 Create a testing-specific bitcoin_test.conf in bitcoin core dir:  
