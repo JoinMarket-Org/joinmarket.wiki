@@ -34,17 +34,17 @@ Install miniircd (lightweight IRC server):
 
 The command given in the main README runs a full test suite (*not* including tumbler - if you remove the "ignore" option it will include this, and take an extra 5-10 minutes):
 
-`$ PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --nirc=2 --btcconf=~/.bitcoin/bitcoin_test.conf --btcpwd=123456abcdef`
+`PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --nirc=2 --btcconf=~/.bitcoin/bitcoin_test.conf --btcpwd=123456abcdef --ignore test/test_tumbler.py`
 
 
 
 This (or similar) will show the coverage after the run:
 
-    open htmlcov/index.html
+`$ open htmlcov/index.html`
 
 Since a full test suite takes several minutes, you may want to just run individual tests (such as one you write); in that case, just do:
 
-    PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --btcroot=/path/to/bitcoin/bin/ --btcconf=/path/to/bitcoin.conf --btcpwd=123456abcdef --nirc=2 test/test_mytest.py
+`$ PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --btcroot=/path/to/bitcoin/bin/ --btcconf=/path/to/bitcoin.conf --btcpwd=123456abcdef --nirc=2 test/test_mytest.py`
 
 Note the `pytest` convention: test modules should start with test_* and test functions in test modules, likewise.
 
