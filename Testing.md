@@ -1,4 +1,4 @@
-###What's needed before starting:
+## What's needed before starting:
 
 An installation of Bitcoin Core (it doesn't have to be running or synchronized, as we only use regtest mode here).
 
@@ -30,7 +30,7 @@ Edit the above file to match your joinmarket.conf rpcuser and rpcpassword:
 Install miniircd (lightweight IRC server):  
 `$ git clone https://github.com/Joinmarket-Org/miniircd`
 
-###Running tests
+## Running tests
 
 The command given in the main README runs a full test suite (*not* including tumbler - if you remove the "ignore" option it will include this, and take an extra 5-10 minutes):
 
