@@ -6,10 +6,12 @@ You'll need to know the path to your `bitcoind` and `bitcoin-cli` commands (see 
 
 **Note: Commands prefaced with $ are command line commands and run from the main joinmarket dir**
 
-**OSX:**  
+___
+### OSX
+
 Create symlink to bitcoin core's data dir to simplify commands:  
 `$ sudo ln -s ~/Library/Application\ Support/Bitcoin/ ~/.bitcoin`
-**OSX:/**
+___
 
 Create a default joinmarket config:  
 `$ cp test/regtest_joinmarket.cfg joinmarket.cfg`
