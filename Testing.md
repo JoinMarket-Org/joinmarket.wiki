@@ -4,7 +4,7 @@ An installation of Bitcoin Core (it doesn't have to be running or synchronized, 
 
 You'll need to know the path to your `bitcoind` and `bitcoin-cli` commands (see below), although they will be picked up as default if you miss out the `btcroot` option.
 
-** Note: Commands prefaced with $ are command line commands and run from the main joinmarket dir **
+**Note: Commands prefaced with $ are command line commands and run from the main joinmarket dir**
 
 **OSX:**  
 Create symlink to bitcoin core's data dir to simplify commands:  
