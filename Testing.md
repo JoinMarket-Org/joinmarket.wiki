@@ -39,7 +39,7 @@ Restart bitcoind with the modified bitcoin.conf:
 `$ bitcoind`
 
 Run full test suite (*not* including tumbler saving 5-10 minutes):  
-`$ PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --nirc=2 --ignore test/test_tumbler.py --btcroot=/Users/carlcrott/Documents/python_projects/bitcoin/src/  --btcpwd=5aae1a8873b7eb8fef15742e45f60720 --btcconf=~/.bitcoin/bitcoin_test.conf`
+`$ PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --nirc=2 --ignore test/test_tumbler.py --btcroot=/path/to/bitcoin/bin/  --btcpwd=123456abcdef --btcconf=~/.bitcoin/bitcoin.conf`
 
 Note: Ensure --btcroot directory ends with a "/" or tests will fail.
 
@@ -48,7 +48,7 @@ This (or similar) will show the coverage after the run:
 
 Since a full test suite takes several minutes, you may want to just run individual tests (such as one you write); in that case, just do:
 
-`$ PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --btcroot=/path/to/bitcoin/bin/ --btcconf=/path/to/bitcoin.conf --btcpwd=123456abcdef --nirc=2 test/test_mytest.py`
+`$ PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --btcroot=/path/to/bitcoin/bin/ --btcconf=~/.bitcoin/bitcoin.conf --btcpwd=123456abcdef --nirc=2 test/test_mytest.py`
 
 Note the `pytest` convention: test modules should start with test_* and test functions in test modules, likewise.
 
