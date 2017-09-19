@@ -14,15 +14,15 @@ Create a default joinmarket config:
 `$ cp test/regtest_joinmarket.cfg joinmarket.cfg`
 
 Create a testing-specific bitcoin_test.conf in bitcoin core dir:  
-`$ touch ~/.bitcoin/bitcoin.conf ~/.bitcoin/bitcoin_test.conf`  
+`$ cp ~/.bitcoin/bitcoin.conf ~/.bitcoin/bitcoin_test.conf`  
 
-Edit the above file to match your joinmarket.conf rpcuser and rpcpassword:  
+Edit the above bitcoin_test.conf to match your joinmarket.conf rpcuser and rpcpassword:  
 > #rpc_user value from joinmarket.conf  
 > rpcuser=bitcoinrpc  
 > #rpc_password value from joinmarket.conf  
 > rpcpassword=123456abcdef  
 > #testing-specific port  
-> rpcport=62612  
+> rpcport=18332  
 > walletnotify=curl -sI --connect-timeout 0.1 http://localhost:62612/walletnotify?%s  
 > alertnotify=/usr/bin/wget -q --spider --timeout=0.5 --tries=1 http://localhost:62612/alertnotify?%s  
 
@@ -31,6 +31,12 @@ Install miniircd (lightweight IRC server):
 `$ git clone https://github.com/Joinmarket-Org/miniircd`
 
 ## Running tests
+
+Stop bitcoind if currently running:  
+`$ bitcoin-cli stop`
+
+Restart bitcoind with bitcoin_test.conf + run in background:
+`$ bitcoind -conf=~/.bitcoin/bitcoin_test.conf &`
 
 The command given in the main README runs a full test suite (*not* including tumbler - if you remove the "ignore" option it will include this, and take an extra 5-10 minutes):
 
