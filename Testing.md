@@ -13,10 +13,10 @@ Create symlink to bitcoin core's data dir to simplify commands:
 Create a default joinmarket config:  
 `$ cp test/regtest_joinmarket.cfg joinmarket.cfg`
 
-Create a testing-specific bitcoin_test.conf in bitcoin core dir:  
-`$ cp ~/.bitcoin/bitcoin.conf ~/.bitcoin/bitcoin_test.conf`  
+Backup default bitcoin.conf in bitcoin core dir:  
+`$ cp ~/.bitcoin/bitcoin.conf ~/.bitcoin/bitcoin_backup.conf`  
 
-Edit the above bitcoin_test.conf to match your joinmarket.conf:  
+Edit the above bitcoin.conf to match your joinmarket.conf:  
 > #rpc_user value from joinmarket.conf  
 > rpcuser=bitcoinrpc  
 > #rpc_password value from joinmarket.conf  
@@ -35,11 +35,11 @@ Install miniircd (lightweight IRC server):
 Stop bitcoind if currently running:   
 `$ bitcoin-cli stop`
 
-Restart bitcoind with bitcoin_test.conf + run in background:  
-`$ bitcoind -conf=~/.bitcoin/bitcoin_test.conf &`
+Restart bitcoind with the modified bitcoin.conf:  
+`$ bitcoind`
 
 Run full test suite (*not* including tumbler saving 5-10 minutes):  
-`$ PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --nirc=2 --btcconf=~/.bitcoin/bitcoin_test.conf --btcpwd=123456abcdef --ignore test/test_tumbler.py`
+`$ PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --nirc=2 --btcconf=~/.bitcoin/bitcoin.conf --btcpwd=123456abcdef --ignore test/test_tumbler.py`
 
 This (or similar) will show the coverage after the run:  
 `$ open htmlcov/index.html`
