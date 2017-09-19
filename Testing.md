@@ -39,7 +39,12 @@ Restart bitcoind with the modified bitcoin.conf:
 `$ bitcoind`
 
 Run full test suite (*not* including tumbler saving 5-10 minutes):  
-`$ PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --nirc=2 --btcconf=~/.bitcoin/bitcoin.conf --btcpwd=123456abcdef --ignore test/test_tumbler.py`
+`$ PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --nirc=2 --ignore test/test_tumbler.py \
+	--btcroot=/Users/carlcrott/Documents/python_projects/bitcoin/src/ \
+	--btcpwd=123456abcdef \
+	--btcconf=~/.bitcoin/bitcoin.conf`
+
+Note: Ensure --btcroot directory ends with a "/" or tests will fail.
 
 This (or similar) will show the coverage after the run:  
 `$ open htmlcov/index.html`
