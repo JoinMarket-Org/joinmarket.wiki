@@ -16,7 +16,7 @@ Create a default joinmarket config:
 Create a testing-specific bitcoin_test.conf in bitcoin core dir:  
 `$ cp ~/.bitcoin/bitcoin.conf ~/.bitcoin/bitcoin_test.conf`  
 
-Edit the above bitcoin_test.conf to match your joinmarket.conf rpcuser and rpcpassword:  
+Edit the above bitcoin_test.conf to match your joinmarket.conf:  
 > #rpc_user value from joinmarket.conf  
 > rpcuser=bitcoinrpc  
 > #rpc_password value from joinmarket.conf  
@@ -32,13 +32,13 @@ Install miniircd (lightweight IRC server):
 
 ## Running tests
 
-Stop bitcoind if currently running:  
+Stop bitcoind if currently running:   
 `$ bitcoin-cli stop`
 
-Restart bitcoind with bitcoin_test.conf + run in background:
+Restart bitcoind with bitcoin_test.conf + run in background:  
 `$ bitcoind -conf=~/.bitcoin/bitcoin_test.conf &`
 
-The command given in the main README runs a full test suite (*not* including tumbler - if you remove the "ignore" option it will include this, and take an extra 5-10 minutes):
+The command given in the main README runs a full test suite (*not* including tumbler - if you remove the "ignore" option it will include this, and take an extra 5-10 minutes):  
 
 `$ PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --nirc=2 --btcconf=~/.bitcoin/bitcoin_test.conf --btcpwd=123456abcdef --ignore test/test_tumbler.py`
 
