@@ -38,14 +38,10 @@ Stop bitcoind if currently running:
 Restart bitcoind with bitcoin_test.conf + run in background:  
 `$ bitcoind -conf=~/.bitcoin/bitcoin_test.conf &`
 
-The command given in the main README runs a full test suite (*not* including tumbler - if you remove the "ignore" option it will include this, and take an extra 5-10 minutes):  
-
+Run full test suite (*not* including tumbler saving 5-10 minutes):  
 `$ PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --nirc=2 --btcconf=~/.bitcoin/bitcoin_test.conf --btcpwd=123456abcdef --ignore test/test_tumbler.py`
 
-
-
-This (or similar) will show the coverage after the run:
-
+This (or similar) will show the coverage after the run:  
 `$ open htmlcov/index.html`
 
 Since a full test suite takes several minutes, you may want to just run individual tests (such as one you write); in that case, just do:
