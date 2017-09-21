@@ -35,6 +35,8 @@ Install miniircd (lightweight IRC server):
 
 ## Running tests
 
+Note: The test suite will instantiate bitcoind in -regtest mode. Bitcoind doesn't need to be running prior to starting the tests.
+
 Run full test suite (*not* including tumbler saving 5-10 minutes):  
 `$ PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --nirc=2 --ignore test/test_tumbler.py --btcroot=/path/to/bitcoin/bin/  --btcpwd=123456abcdef --btcconf=~/.bitcoin/bitcoin.conf`
 
