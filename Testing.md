@@ -35,12 +35,6 @@ Install miniircd (lightweight IRC server):
 
 ## Running tests
 
-Stop bitcoind if currently running:   
-`$ bitcoin-cli stop`
-
-Restart bitcoind with the modified bitcoin.conf:  
-`$ bitcoind`
-
 Run full test suite (*not* including tumbler saving 5-10 minutes):  
 `$ PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --nirc=2 --ignore test/test_tumbler.py --btcroot=/path/to/bitcoin/bin/  --btcpwd=123456abcdef --btcconf=~/.bitcoin/bitcoin.conf`
 
@@ -134,3 +128,6 @@ A very unobvious point, related to pytest: pytest **does** provide coverage of s
                 ygp.wait()
 
 
+## Troubleshooting
+> error: couldn't connect to server: unknown (code -1)
+Among other causes a bound port can cause the above failure, preventing bitcoind from starting. Run a port check on 18444 to verify that another process isn't currently occupying the port bitcoind would be using.  
