@@ -34,13 +34,28 @@ Install miniircd (lightweight IRC server):
 `$ git clone https://github.com/Joinmarket-Org/miniircd`
 
 ## Running tests
+**Notes:**  
+1. The test suite will instantiate bitcoind in -regtest mode. Bitcoind doesn't need to be running prior to starting the tests.
+2. Use fully expanded filepaths for all flags. Using "~/" may cause issues.
+3. Ensure --btcroot directory ends with a "/" or tests will fail.
 
-Note: The test suite will instantiate bitcoind in -regtest mode. Bitcoind doesn't need to be running prior to starting the tests.
+
+___
+### Method 1 (jmvenv located inside joinmarket dir):  
+`$ PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --nirc=2 --ignore test/test_tumbler.py --btcroot=/path/to/bitcoin/bin/  --btcpwd=123456abcdef --btcconf=/Users/username/.bitcoin/bitcoin.conf`
+
+### Method 2 (jmvenv located inside ~/.virtualenvs dir):  
+If method 1 fails to work, it could be due to recursive test running.  This is solved by relocating the virtualenv outside the joinmarket directory:  
+`$ mkdir ~/.virtualenvs`  
+`$ mv jmvenv ~/.virtualenvs`  
+`$ source ~/.virtualenvs/jmvenv/bin/activate #reactivate the jmvenv`
 
 Run full test suite (*not* including tumbler saving 5-10 minutes):  
-`$ PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --nirc=2 --ignore test/test_tumbler.py --btcroot=/path/to/bitcoin/bin/  --btcpwd=123456abcdef --btcconf=~/.bitcoin/bitcoin.conf`
+`$ python -m pytest --cov-report html --nirc=2 --ignore test/test_tumbler.py --btcroot=/Users/username/python_projects/bitcoin/src/ --btcpwd=123456abcdef --btcconf=/Users/username/.bitcoin/bitcoin.conf`
 
-Note: Ensure --btcroot directory ends with a "/" or tests will fail.
+___
+
+
 
 This (or similar) will show the coverage after the run:  
 `$ open htmlcov/index.html`
@@ -48,6 +63,10 @@ This (or similar) will show the coverage after the run:
 Since a full test suite takes several minutes, you may want to just run individual tests (such as one you write); in that case, just do:
 
 `$ PYTHONPATH=.:$PYTHONPATH py.test --cov-report html --btcroot=/path/to/bitcoin/bin/ --btcconf=~/.bitcoin/bitcoin.conf --btcpwd=123456abcdef --nirc=2 test/test_mytest.py`
+
+or
+
+`$ python -m pytest --cov-report html --nirc=2 --ignore test/test_tumbler.py --btcroot=/Users/username/python_projects/bitcoin/src/ --btcpwd=123456abcdef --btcconf=/Users/username/.bitcoin/bitcoin.conf test/test_mytest.py`
 
 Note the `pytest` convention: test modules should start with test_* and test functions in test modules, likewise.
 
@@ -132,4 +151,5 @@ A very unobvious point, related to pytest: pytest **does** provide coverage of s
 
 ## Troubleshooting
 > error: couldn't connect to server: unknown (code -1)
-Among other causes a bound port can cause the above failure, preventing bitcoind from starting. Run a port check on 18444 to verify that another process isn't currently occupying the port bitcoind would be using.  
+Among other causes a bound port can cause the above failure, preventing bitcoind from starting. Run a port check on 18444 to verify that another process isn't currently occupying the port bitcoind would be using.
+
