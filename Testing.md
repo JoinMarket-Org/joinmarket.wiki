@@ -35,7 +35,7 @@ Install miniircd (lightweight IRC server):
 
 ## Running tests
 **Notes:**  
-1. The test suite will instantiate bitcoind in -regtest mode. Bitcoind doesn't need to be running prior to starting the tests.
+1. The test should not conflict with a running bitcoind, as the testing bitcoind is run in regtest mode.
 2. Use fully expanded filepaths for all flags. Using "~/" may cause issues.
 3. Ensure --btcroot directory ends with a "/" or tests will fail.
 
