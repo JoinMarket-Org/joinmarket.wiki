@@ -20,7 +20,7 @@ The tumbler.py application can be made to ask you for a new address just before 
 
 **Warning: This step is very important. You CANNOT use just a single address and expect good privacy.**
 
-Run tumbler.py with your wallet file and at least one address. Ex:
+Run tumbler.py with your wallet file and at least one OUTPUT address. Ex:
 
 `$ python tumbler.py wallet.json HASH1 HASH2 HASH3`
 
