@@ -1,3 +1,6 @@
+**The main code has temporarily moved to:** https://github.com/JoinMarket-Org/joinmarket-clientserver
+
+
 JoinMarket improves the privacy and fungibility possible using Bitcoin. A market, complete with orders and fees, incentivizes liquidity by allowing some users to charge for the use of their bitcoin while others pay for access to this supply of mixable coins.
  
 JoinMarket's use of CoinJoin allows funds to stay safe with private keys never leaving a user's control.
