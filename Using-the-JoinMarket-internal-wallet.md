@@ -131,6 +131,8 @@ The above method still requires synchronizing the JoinMarket wallet. In the case
 	Enter wallet decryption passphrase: 
 	L3eKPoMrHbfK96Lp3jZNJgxzUyqceJ4JwD9dZ8hqLSxp2hrHwnCb
 
+Remember that if you want to import/sweep a private key into Electrum, you have to supply the correct prefix for the address type (typically `p2wpkh-p2sh:` for 0.3.0+ wallets).
+
 <a name="history" />
 
 ## Wallet History
