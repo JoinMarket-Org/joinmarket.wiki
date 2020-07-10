@@ -1,3 +1,5 @@
+**NOTE: Although the approach described in this guide is still doable, it was written for an early version of joinmarket, and the code is not updated for the latest version**
+
 **NOTE: This Guide is for advanced users. If you have never touched code or know how to indent python you should not be doing this. While the risk of losing coins is basically zero touching code and changing things is never a good idea if you don't know what you are doing.**
 
 ![This is how it looks](http://i.imgur.com/62BtkJy.png)
