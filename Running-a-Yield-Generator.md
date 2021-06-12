@@ -21,13 +21,14 @@ You will need to:
 + Wait and be patient. The volume of joins is always dependent on the number of takers. You should see a number of user names posting offers at least every few minutes in the IRC chat. A successful join may take a day or longer to appear.
 
 ## Running
-Open one of the two built-in yield generators: yield-generator-basic.py or yg-pe.py in a text editor and edit the configuration. Currently these are the fields. Most of them can just be left at the default values.
+Open one of the two built-in yield generators: joinmarket.cfg in a text editor and edit the configuration. Currently, these are the fields. Most of them can just be left at the default values.
 
-	txfee = 1000
-	cjfee_a = 2000
-	cjfee_r = '0.0002' # 0.02% fee
+	txfee = 100
+	cjfee_a = 50
+	cjfee_r = 0.00002
 	ordertype = 'reloffer'
-	minsize = int(1.2 * txfee / float(cjfee)) #minimum size is such that you always net profit at least 20% of the miner fee
+	minsize = 100000 - [satoshis, any integer] / minimum size of your cj offer. Lower cj amounts will be disregarded
+
 
 Meaning of fields:
 + txfee. The yield generators contribution to the miner fee.
