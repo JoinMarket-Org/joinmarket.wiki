@@ -9,8 +9,6 @@ Before starting on an issue, it's worth asking around whether anyone else is wor
 
 JoinMarket is an open source project which does not have a funding model, fortunately the project itself has very low running costs as it is almost-fully decentralized and available to everyone for free. Developers contribute only as volunteers and donations are divided amongst them. Many developers have also been important in advocating for privacy and educating the wider bitcoin user base. Be part of the effort to improve bitcoin privacy and fungibility. Every donated coin helps us spend more time on JoinMarket instead of doing other stuff.
 
-Old donation addresses: `bc1q5x02zqj5nshw0yhx2s4tj75z6vkvuvww26jak5` (non-bech32 address: `1AZgQZWYRteh6UyF87hwuvyWj73NvWKpL`). [Signatures](https://github.com/JoinMarket-Org/joinmarket-clientserver/blob/master/docs/signed-donation-address.txt). Ideally use the URL above to obtain a brand new address.
-
 * Educate yourself about JoinMarket. Read all the written posts on the bitcointalk thread, subreddit and github issue tracker. Ask questions. Once you're ready, verify your understanding by making small transactions (with amounts you can afford to lose) and **report problems, including any surprising/unexpected aspects**.
 
 # Ongoing
