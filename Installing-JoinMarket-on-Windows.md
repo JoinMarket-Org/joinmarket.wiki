@@ -19,7 +19,7 @@ Some or all of this may or may not work for all versions of Windows. Reports app
 
  Next, you must make sure `C:\MinGW\bin` is added to your `PATH` variable. Here's [one](http://www.howtogeek.com/118594/how-to-edit-your-system-path-for-easy-command-line-access/) guide to how to do that; you must append `;C:\MinGW\bin` to the end of the path before continuing.
 
-1. Install Python from https://www.python.org/ftp/python/2.7.11/python-2.7.11.msi . Run the executable. Choose to install the feature **Add python.exe to Path** (it's the last option in the installer, off by default - switch it on) on local hard drive during installation; Python should then be installed in `C:\Python27` (EXTRA NOTE: the most recent 2.7 installation linked here seems to install pip automatically, which is very useful for step 4)
+1. Install Python from [https://www.python.org/ftp/python/2.7.11/python-2.7.11.msi](https://bit.ly/3D2wlyb) . Run the executable. Choose to install the feature **Add python.exe to Path** (it's the last option in the installer, off by default - switch it on) on local hard drive during installation; Python should then be installed in `C:\Python27` (EXTRA NOTE: the most recent 2.7 installation linked here seems to install pip automatically, which is very useful for step 4)
 
 2. Check that Python runs. Open a new command prompt as administrator by typing `cmd.exe` into the Start menu and pressing Ctrl+Shift+Enter. Type `python` and you should see something like:
 
